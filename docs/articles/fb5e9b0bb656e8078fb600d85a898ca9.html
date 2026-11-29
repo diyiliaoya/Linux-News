@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreeBSD 15.2-RC1 带来最后一刻的修复 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年11月29日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>FreeBSD 15.2-RC1 带来最后一刻的修复</h1>
+
+  <div class="article-summary">FreeBSD 15.2-RC1 作为唯一计划中的候选版本发布，带来多项最后修复，包括 EC2 镜像在最大 Intel Xeon 裸金属实例上的启动修复、声卡与 USB MIDI 驱动问题修复、TCP 幽灵 ACK/SACK/BBR 修复、星期计算修正、DVD 镜像改用 release 包集，以及 OpenZFS、ACPI SRAT 和 arm64 ELF 加载器修复。若一切顺利，正式版将于12月8日发布。</div>
+
+  <div class="article-body"><p>FreeBSD 15.2-RC1 带来最后一刻的修复</p><p>发布于 2026年11月28日 下午03:14 EST。</p><p>如果一切顺利，FreeBSD 15.2 稳定版应于12月8日发布，而今天是计划中的最后一个测试版本。</p><p>FreeBSD 15.2-RC1 现已发布，这是唯一计划中的候选版本。如果没有意外，FreeBSD 15.2-RELEASE 构建将于下周开始，随后于8日发布官方公告。</p><p>FreeBSD 15.2-RC1 带来了一些最后一刻的修复，涉及 Amazon EC2 镜像在最大的 Intel Xeon 裸金属实例上启动的修复、各种内核驱动错误修复、DVD 镜像现在包含来自正确包集的软件包等：</p><p>- 修复了若干 sound(4) 错误，包括 snd_cmi(4) 和 snd_emu10k1(4) 加载失败，以及无音频接口的 USB MIDI 设备导致的 panic。</p><p>- EC2 镜像现在启用 IOMMU 进行中断重映射，修复了在最大的 Intel“裸金属”实例类型上的启动问题。</p><p>- 修复了与幽灵 ACK 处理、SACK 和 BBR 栈相关的 TCP 错误。</p><p>- 星期几的计算现在正确完成。</p><p>- DVD 现在包含来自“release”包集而非“quarterly”的软件包。</p><p>- 修复了与 OpenZFS、ACPI SRAT 解析和 arm64 ELF 加载器相关的内核错误。</p><p>总体而言，FreeBSD 15.2 引入了在 Linux 和 macOS 主机上交叉构建基础系统软件包的实验性支持。FreeBSD 15.2 在笔记本电脑上新增了“backlight_enable” rc.conf 选项，允许在重启之间保存和恢复背光亮度，以及硬件方面的其他笔记本电脑支持增强。</p><p>在 FreeBSD 15.2 中，Clang 现在默认使用 LLVM 链接器（ld.lld），除非明确覆盖。FreeBSD 15.2 引入了 LLVM 21.1.8。还有许多其他软件包更新，如 OpenSSH 10.4p1、OpenZFS 2.4.4、XZ 5.8.4 等。</p><p>对于在 Amazon AWS 云中使用 FreeBSD 的用户，FreeBSD 的 EC2 桌面 AMI 现在启动到启用了 XRDP 的 KDE 桌面。</p><p>最后，还有各种硬件驱动修复和新硬件 ID 添加。正在进行的发布说明概述了许多有趣的 FreeBSD 15.2 变更。</p><p>想要尝试 FreeBSD 15.2 候选版本的用户可以在 FreeBSD 网站上找到今天的详细信息。</p><p>FreeBSD 15.2 Beta 3 在17个安全公告后发布</p><p>FreeBSD 桌面安装选项推迟到明年随 FreeBSD 15.3 推出</p><p>FreeBSD 15.2 Beta 2 提供更新的 OpenSSH 和错误修复</p><p>FreeBSD 在调查开发者后着手制定 AI 政策</p><p>HyprBSD 提供基于 Wayland 的桌面，构建于 FreeBSD 之上，并包含 Steam 游戏</p><p>FreeBSD 15.2 Beta 1 允许在 Linux/macOS 上实验性交叉构建基础软件包</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于2004年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过20,000篇文章，涵盖 Linux 硬件支持、Linux 性能、图形驱动和其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他：</p><p>Linus Torvalds：“告诉你的 AI 伙伴端正态度”</p><p>提醒：黑色星期五优惠与今年不幸的广告网络状况</p><p>Linux 7.4-rc4 发布：“它很大。真是个惊喜。”</p><p>CachyOS 2026年11月版发布，支持 EAC Linux v2，新增恢复工具</p><p>XNU Linux 让 macOS 用户空间进程在 Linux 上运行</p><p>Ladybird 网页浏览器/引擎达到 Alpha 阶段</p><p>GNU Linux-Libre 庆祝旧 802.11 b/g WiFi 芯片组的逆向工程固件</p><p>Debian 13.8 发布，包含150多个安全更新</p><p>同时享受无广告浏览、单页文章查看</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026，保留所有权利。所有使用的商标均为其各自所有者的财产。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/FreeBSD-15.2-RC1" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

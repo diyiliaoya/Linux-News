@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SquashFS 迎来大量补丁活动以应对 AI 带来的困扰 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年11月29日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>SquashFS 迎来大量补丁活动以应对 AI 带来的困扰</h1>
+
+  <div class="article-summary">SquashFS 只读文件系统代码近期收到大量补丁，主要针对 AI 生成的代码报告所揭示的问题。原始开发者 Phillip Lougher 提交了大型补丁系列，修复变量溢出、算术溢出、符号性及缺乏健全性检查等问题，其中部分补丁直接修复 AI 报告的问题，其余为人工审查发现。AI 生成的大量报告也引发开发者摩擦，Andrew Morton 将补丁输入 AI 分析后，Lougher 表达了强烈不满，称 AI 缺乏上下文和洞察力，并警告不要盲目相信 AI 结论。</div>
+
+  <div class="article-body"><p>SquashFS 迎来大量补丁活动以应对 AI 带来的困扰</p><p>2026年11月28日下午4:35（美国东部时间）。</p><p>如今，Linux 内核中没有任何领域能免受 AI/LLM 驱动的错误报告和补丁的影响。最近补丁大量涌现的领域之一便是 SquashFS 只读文件系统代码。</p><p>SquashFS 原始开发者 Phillip Lougher 一直在处理一个大型补丁系列，以解决大量 AI 生成的问题，从缺陷到编码风格问题。Phillip 在最近的一篇帖子中解释道：</p><p>“这个大型补丁集受到近期大量 AI 生成代码报告的启发。其中四个补丁直接修复了 AI 报告的问题，其余则是通过通读代码和测试手动发现的。</p><p>在所有情况下（补丁 1-8、18-20 除外），这些补丁处理的是与变量溢出、算术溢出、变量符号性或仅缺乏对从磁盘读取数据的健全性检查相关的疏忽。这些问题可能导致代码失败，并可能被用作潜在漏洞。</p><p>补丁 18、19 和 20 修复了潜在的内存过度使用漏洞。相关代码编写于 Squashfs 文件系统还很小的早期，但对于非常大的文件系统，它可能尝试分配超过 4 MiB、最高达 64 MiB 的内存。”</p><p>那个最近的补丁系列已经催生了一个中间补丁系列，以减少 Sashiko AI 产生的噪音。</p><p>所有 AI 生成的噪音已在 Linux 内核开发者之间引发了一些摩擦。长期 Linux 开发者和“MM”维护者 Andrew Morton 也将这些 SquashFS 补丁输入 Claude Fable，以获取其对补丁的 AI 视角。这导致 Phillip Lougher 回应道：</p><p>“天哪，我绝不会说你烦人。但 AI 辅助的挑错能力令人疲惫不堪。</p><p>AI 会放大问题，因为它缺乏上下文和洞察力。请不要说你已经相信 AI 说的一切都是正确的，因为根据分析的深度，它可能是自相矛盾的，这意味着你将陷入无尽的不可能循环。</p><p>以下部分内容正是如此。</p><p>对不起 Andrew，但你完全把我惹火了。</p><p>从今天起，我不想让你处理 Squashfs。</p><p>由于你无休止的欺凌，我几乎到了辞去 Linux 内核 Squashfs 维护者职务的地步。</p><p>但我不会，因为那样的话就是你赢了。”</p><p>虽然 AI/LLM 可以提供很多帮助，但它们也继续给过度工作的开源开发者带来沉重负担。</p><p>看起来 AI Agent Skills 将提交给 Linux 7.5</p><p>Linux 7.4 为 Intel Panther Lake 的 Arc B390 显卡带来一些性能提升</p><p>GNU Linux-Libre 庆祝旧款 802.11 b/g WiFi 芯片组的逆向工程固件</p><p>Linux 7.4 禁用 LLVM Profi 使用以避免性能损失和病态构建时间</p><p>Linux 7.4-rc4 发布：“它很大。真是个惊喜。”</p><p>Linux 7.5 将可选阻止 /proc/kcore 访问以提升安全性</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他：</p><p>Linus Torvalds：“告诉你的 AI 伙伴，让它规矩点”</p><p>提醒：黑色星期五优惠及今年不幸的广告网络状况</p><p>Linux 7.4-rc4 发布：“它很大。真是个惊喜。”</p><p>CachyOS 2026 年 11 月版发布，支持 EAC Linux v2，新增恢复工具</p><p>XNU Linux 让 macOS 用户空间进程在 Linux 上运行</p><p>Ladybird 网页浏览器/引擎达到 Alpha 阶段</p><p>GNU Linux-Libre 庆祝旧款 802.11 b/g WiFi 芯片组的逆向工程固件</p><p>Debian 13.8 发布，包含 150+ 安全更新</p><p>同时拥有无广告浏览，</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/SquashFS-AI-Patches" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
