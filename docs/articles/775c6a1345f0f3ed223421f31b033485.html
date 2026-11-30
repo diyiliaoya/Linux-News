@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux 全面修订内核安全漏洞报告文档 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年11月30日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>Linux 全面修订内核安全漏洞报告文档</h1>
+
+  <div class="article-summary">Linux 7.4-rc5 发布前，Willy Tarreau 全面修订了内核安全漏洞报告文档，使其更清晰易读。新文档涵盖安全漏洞定义、报告准备、AI 使用规范、联系人识别、报告提交、漏洞披露与保密处理及 CVE 分配等内容，并建议首次报告者先只提交一份报告，同时说明了无响应处理、抄送安全团队时机、禁止公开漏洞复现程序等注意事项。</div>
+
+  <div class="article-body"><p>在 Linux 7.4-rc5 发布前几分钟，一份关于报告内核安全漏洞的文档修订被合并进来。</p><p>Willy Tarreau 全面修订了该文档，内容涵盖：什么构成安全漏洞、为上游内核开发者准备安全漏洞报告、在发现漏洞时负责任地使用 AI、确定合适的开发者联系人/维护者，以及提交报告。文档还涉及漏洞披露和保密信息的处理，以及 CVE 分配。</p><p>这些主题大多在现有的安全漏洞文档中已有涉及，但此次修订使文档不那么令人困惑，且更易读。</p><p>更新后的文档还建议首次报告者最初只提交一份报告。这样做是为了避免给维护者带来不必要的压力，避免安全团队不得不处理每一份报告，同时也是为了检验首次报告者是否阅读了这份提出该特定要求的文档。</p><p>更新后的文档还涵盖了以下情况：如果报告未得到回复该怎么办、何时在报告上抄送安全团队、绝不发布具有安全影响的漏洞的复现程序、不要在邮件中发送压缩包或二进制附件，以及其他建议。</p><p>更新后的安全漏洞文档已通过 [链接] 合入 Linux 7.4 Git。想了解 Linux 安全漏洞更新后文档全文的人可以在这里找到 [链接]。</p><p>若干 Linux 内核漏洞被意外发布到公开内核邮件列表</p><p>分支目标重用（BTR）：针对 JIT 编译器的新型 Spectre V2 攻击</p><p>Linux 7.3 中的 AppArmor 增加对用户空间压缩策略的支持</p><p>Linux 修复安全 RET 中断漏洞</p><p>Linux 在内核锁定模式下意外留下了传统 I/O 和内存处理程序开放</p><p>高通 QCE 驱动因比 Armv8 加密扩展慢约 48 倍而面临淘汰</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过 [链接] 关注他。</p><p>Linus Torvalds：“告诉你的 AI 伙伴，让它振作起来”</p><p>提醒：黑色星期五优惠及今年不幸的广告网络状况</p><p>Linux 7.4-rc4 发布：“它很大。真令人惊讶。”</p><p>CachyOS 2026 年 11 月版发布，支持 EAC Linux v2，新增恢复工具</p><p>XNU Linux 让 macOS 用户空间进程在 Linux 上运行</p><p>Ladybird 网页浏览器/引擎达到 Alpha 阶段</p><p>GNU Linux-Libre 庆祝为旧 802.11 b/g WiFi 芯片组逆向工程固件</p><p>Linux 因 AI/LLM 噪音而放弃最后一批 1980 年代 VersaModular Eurocard “VME” vme_user 代码</p><p>享受无广告浏览、单页文章查看</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026，[链接]</p><p>所有使用的商标均为其各自所有者的财产。保留所有权利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Linux-7.4-Security-Bugs-Doc" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

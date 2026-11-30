@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>以更低成本提升Linux技能：面向学习者的黑色星期五和网络星期一优惠 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年11月30日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>以更低成本提升Linux技能：面向学习者的黑色星期五和网络星期一优惠</h1>
+
+  <div class="article-summary">本文汇总了面向Linux学习者的黑色星期五和网络星期一优惠，包括Linux Foundation认证考试最高65%折扣、iximiuz Labs实验平台55%折扣等。文章提醒读者在购买前确认总价、续费价格和退款政策，并建议根据实际学习需求选择课程、实验平台或认证考试。</div>
+
+  <div class="article-body"><p>以更低成本提升Linux技能：面向学习者的黑色星期五和网络星期一优惠</p><p>现在还有时间获取面向Linux学习者的云和DevOps课程、实验、认证考试和电子书优惠。时间紧迫。</p><p>黑色星期五和网络星期一是投资技能而非仅购买小工具的好时机。</p><p>课程、电子书和认证考试都能以相当不错的折扣获得，从长远来看能帮你省钱。</p><p>如果你一直想认真对待Linux、DevOps实验、Ubuntu认证或数据技能，这些是我现在会关注的学习者优惠。</p><p>我从我们更广泛的Linux用户黑色星期五优惠列表中整理了这些内容，并补充了更多专注于学习的优惠。我收到了一些读者的邮件，要求提供更多此类信息，因此我创建了这个新页面。</p><p>如果有更新的学习者优惠出现，我会更新此页面。如果你知道Linux初学者或管理员应该看到的课程或实验优惠，请告诉我，我可以添加。</p><p>此处部分链接是联盟链接。如果你通过它们购买，It's FOSS可能会赚取佣金，而你无需额外付费。这不会改变价格或你的退款权利。请阅读我们的购买优惠检查清单。</p><p>从你真正想学的内容开始。如果你需要终端练习，实验平台会有帮助。如果你需要徽章，认证考试会有帮助。如果你还在探索，广泛的课程目录会有帮助。</p><p>检查全额预付款，而不仅仅是每月等值金额，并在订阅前阅读续费价格。以下一些折扣有退款排除条款，因此付款前请自行核实这些条款。</p><p>✅ 寻找退款保证。如果你做出了冲动购买决定，它可以节省开支。</p><p>✅ 检查是否为订阅以及是否自动续费。如果你不想续费，购买后在订阅期前取消。你也可以在年度周期很久之前就取消。</p><p>✅ 确认结账时是否需要输入优惠码才能享受折扣。例如，Linux Foundation折扣仅通过优惠码实现。错过它，你将支付全价。始终仔细检查你支付的价格。</p><p>最适合职业发展者：Linux Foundation认证（最高65%折扣）</p><p>Linux Foundation是Linux、Kubernetes、MCP和许多其他此类项目背后的官方组织，正在举办年度最大折扣活动。</p><p>如果你希望成为Linux、DevOps或云工程师，你应该利用这个机会，以折扣价预订认证考试。</p><p>认证仍然是向招聘人员展示你确实掌握了那项前沿技能的最佳方式。</p><p>网络周价格是全年最低的：</p><p>$223 而非 $445（优惠码</p><p>$223 而非 $445（优惠码</p><p>CKA + CKAD + CKS 捆绑包：$498 而非 $1,245（优惠码</p><p>$998 而非 $1,995（优惠码</p><p>MCPA + AGNTCon/MCPCon 通行证：$399 而非 $650（优惠码），如果上面的MCP文章引起了你的兴趣，这很匹配</p><p>最好的事情是你不需要今天就准备好。购买后你有12个月的时间参加考试，所以现在以折扣价购买，在接下来的几个月里准备。大多数考试还允许如果你第一次尝试不顺利，可以免费重考。</p><p>12月4日 23:59 UTC。所有优惠码和捆绑包都列在这里。</p><p>Linux Foundation优惠</p><p>最适合技能提升：iximiuz Labs（55%折扣）</p><p>如果你通过动手实践而非观看视频学得更多，iximiuz Labs为你提供Linux、Docker、Kubernetes和网络的实际操作游乐场。你可以在浏览器中实验或通过SSH连接，有动手挑战和教程指导你。</p><p>我去年购买了它的终身优惠。如果你计划继续学习，那是我会再次选择的选项，因为你一次性付费而不是续订订阅。完整捆绑包包括增强的游乐场和官方内容集合。</p><p>这最适合那些想用类似现实世界的挑战来测试技能的人。所以那些是i</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/black-friday-linux-learners-2026/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

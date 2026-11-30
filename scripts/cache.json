@@ -23637,5 +23637,126 @@
     "title_zh": "digiKam 9.2 照片管理器新增对索尼和佳能新相机的支持",
     "summary_zh": "digiKam 9.2 开源专业照片管理器现已开放下载，新增对索尼 ARW6 CRAW HQ 格式、索尼 ILCE-7M5 以及佳能 R50 V 相机的支持。",
     "fulltext_zh": "digiKam 9.2 开源专业照片管理器现已开放下载，新增对索尼 ARW6 CRAW HQ、索尼 ILCE-7M5 以及佳能 R50 V 相机的支持。"
+  },
+  "5dc4cdccdf3ae4f85c72e4328d7e8aa0": {
+    "id": "5dc4cdccdf3ae4f85c72e4328d7e8aa0",
+    "source": "OMG! Ubuntu",
+    "url": "https://www.omgubuntu.co.uk/2026/11/jetbrains-gpu-rendering-on-wayland",
+    "title_en": "JetBrains IDEs now use GPU rendering by default on Wayland",
+    "summary_en": "JetBrains has enabled GPU-accelerated rendering by default for its IDEs, including IntelliJ IDEA and PyCharm, when running natively on Wayland. Version 2026.3 uses Vulkan to move more drawing work to your GPU, rather than your CPU, which has handled it by default since JetBrains’&#160;first Wayland preview builds in 2024. This doesn&#8217;t affect IDEs running on X11 or via XWayland. The move should resolve lag when scrolling, typing and resizing windows, especially on systems where fractional s",
+    "pub_date": "Mon, 30 Nov 2026 04:28:00 +0000",
+    "title_zh": "JetBrains IDE 现已在 Wayland 上默认使用 GPU 渲染",
+    "summary_zh": "JetBrains 已为旗下 IDE（包括 IntelliJ IDEA 和 PyCharm）在原生 Wayland 环境下默认启用 GPU 加速渲染，使用 Vulkan 将更多绘图工作转移到 GPU。此举旨在解决滚动、输入和窗口缩放时的卡顿，并降低功耗。该变更不影响 X11 或 XWayland 环境。目前仍存在高 GPU 负载等问题，用户可通过添加 VM 选项禁用 Vulkan 渲染器。",
+    "fulltext_zh": "JetBrains 已为旗下 IDE（包括 IntelliJ IDEA 和 PyCharm）在原生 Wayland 环境下默认启用 GPU 加速渲染。\n\n该功能使用 Vulkan 将更多绘图工作转移到 GPU，而非默认由 CPU 处理——自 JetBrains 于 2024 年推出首批 Wayland 预览版本以来，CPU 一直承担此任务。这不会影响在 X11 或通过 XWayland 运行的 IDE。\n\nJetBrains 表示，此举应能解决滚动、输入和调整窗口大小时出现的卡顿，尤其是在启用了分数缩放的系统上，并有助于降低功耗。\n\n该公司未说明性能提升幅度，因为这取决于 GPU、驱动、桌面环境和工作负载。但总体而言，随着 Linux 生态日益全面拥抱 Wayland，任何提升无论多小都值得欢迎。\n\n在 Ubuntu 上（默认使用 Wayland，且 26.04+ 版本的 GNOME 桌面不再包含 X11/Xorg 会话），如果你的 GPU 和驱动支持 Vulkan，更新后即可受益于新的渲染方式。\n\n问题犹存，包括高 GPU 负载\n\nJetBrains 表示原生 Wayland 版本仍存在问题，但已有修复方案正在推进，以解决彩色 emoji 和缩放显示器上字体模糊的问题。该公司还指出部分系统可能会遇到高 GPU 负载。\n\n使用远程开发连接另一台设备上 IDE 的用户也需等待。JetBrains 计划在即将发布的错误修复更新中为该模式添加 Vulkan 支持。\n\n如果 Vulkan GPU 渲染器的问题造成太多困扰，你可以将其关闭。前往“帮助 > 编辑自定义 VM 选项”，添加以下行，然后重启 IDE：\n\n-Dsun.java2d.vulkan=false\n\n该行仅禁用 Vulkan 渲染器，IDE 仍将在 Wayland 上原生运行。回到软件渲染可能会重新引入此切换所帮助解决的问题，例如滚动、输入、窗口缩放卡顿等。\n\nUbuntu 用户可以通过 Snap 获取 IntelliJ IDEA 和其他 JetBrains 工具。如果你已在使用，请检查是否已升级到 v2026.3。"
+  },
+  "7ec13a85b90055896f815f3bfb1246a2": {
+    "id": "7ec13a85b90055896f815f3bfb1246a2",
+    "source": "OMG! Ubuntu",
+    "url": "https://www.omgubuntu.co.uk/2026/11/ubuntu-2704-monthly-snapshot-1-released",
+    "title_en": "First Ubuntu 27.04 monthly snapshot released for testing",
+    "summary_en": "The first monthly development snapshot of Ubuntu 27.04 &#8216;Tenacious T-Rex&#8216; is now available for download, testing and prodding about in. There&#8217;ll be at least 4 more of these &#8216;throwaway artefacts&#8217; until the stable version of Ubuntu 27.04 is released on 22 April 2027. Monthly snapshots are not alpha releases, and not any more stable, reliable or tested than a regular 27.04 daily build. Their purpose is to allow Canonical&#8217;s engineers to grease the pipes on a new(er",
+    "pub_date": "Sun, 29 Nov 2026 19:51:38 +0000",
+    "title_zh": "首个 Ubuntu 27.04 月度快照发布供测试",
+    "summary_zh": "Ubuntu 27.04 的首个月度开发快照现已开放下载测试，在2027年4月22日正式版发布前还将有至少4个此类快照。这些快照并非Alpha版本，稳定性与常规每日构建相当，主要用于让Canonical工程师磨合新的构建流程。首个快照仍搭载GNOME 51和Linux 7.3，无官方支持且可能存在缺陷。下一个快照将于2026年12月17日发布。",
+    "fulltext_zh": "首个 Ubuntu 27.04 月度开发快照现已可供下载、测试和探索。\n\n在 Ubuntu 27.04 稳定版于 2027 年 4 月 22 日发布之前，至少还会有 4 个这样的“一次性产物”。\n\n月度快照不是 Alpha 版本，其稳定性、可靠性或测试程度并不比常规的每日构建更高。它们的目的是让 Canonical 的工程师们磨合新的构建流程。\n\n“在此之前，祝测试愉快——无需联网，只管继续跳跃”，Canonical 的 Utkarsh Gupta 表示（这是对 Chrome 恐龙游戏的引用）。\n\n不要急于下载并期待重大变化。Ubuntu 开发周期的第一阶段是合并窗口。这第一个 Tenacious 快照仍搭载 GNOME 51 和 Linux 7.3。\n\n不言而喻，但我还是要说：这些快照不提供支持或保证，会存在缺陷、怪问题和缺失功能。软件更新可能会导致软件包冲突，使系统无法启动。\n\n你可以从 Ubuntu CD Image 服务器下载 Ubuntu 27.04 快照 1。该镜像服务器还提供各种 Ubuntu 风味版本的快照 ISO。向上翻几个目录即可找到并尝试它们。\n\n下一个快照将于 2026 年 12 月 17 日发布。\n\n由于这已是第三个使用它们的发布周期，我本以为相关流程早已磨合完毕。我想，就像 Canonical 的许多东西一样，如果能花比所需更长的时间来完成，那就一定会这样 ;)。"
+  },
+  "f00856cbd75cbe15e8960f1b3a830543": {
+    "id": "f00856cbd75cbe15e8960f1b3a830543",
+    "source": "It's FOSS News",
+    "url": "https://itsfoss.com/news/black-friday-linux-learners-2026/",
+    "title_en": "Upgrade Linux Skills for Less: Black Friday and Cyber Monday Offers for Learners",
+    "summary_en": "There is still some time left to get cloud and devops courses, labs, certification exams, and ebook deals for Linux learners. The clock is ticking.",
+    "pub_date": "Sun, 29 Nov 2026 08:33:48 GMT",
+    "title_zh": "以更低成本提升Linux技能：面向学习者的黑色星期五和网络星期一优惠",
+    "summary_zh": "本文汇总了面向Linux学习者的黑色星期五和网络星期一优惠，包括Linux Foundation认证考试最高65%折扣、iximiuz Labs实验平台55%折扣等。文章提醒读者在购买前确认总价、续费价格和退款政策，并建议根据实际学习需求选择课程、实验平台或认证考试。",
+    "fulltext_zh": "以更低成本提升Linux技能：面向学习者的黑色星期五和网络星期一优惠\n\n现在还有时间获取面向Linux学习者的云和DevOps课程、实验、认证考试和电子书优惠。时间紧迫。\n\n黑色星期五和网络星期一是投资技能而非仅购买小工具的好时机。\n\n课程、电子书和认证考试都能以相当不错的折扣获得，从长远来看能帮你省钱。\n\n如果你一直想认真对待Linux、DevOps实验、Ubuntu认证或数据技能，这些是我现在会关注的学习者优惠。\n\n我从我们更广泛的Linux用户黑色星期五优惠列表中整理了这些内容，并补充了更多专注于学习的优惠。我收到了一些读者的邮件，要求提供更多此类信息，因此我创建了这个新页面。\n\n如果有更新的学习者优惠出现，我会更新此页面。如果你知道Linux初学者或管理员应该看到的课程或实验优惠，请告诉我，我可以添加。\n\n此处部分链接是联盟链接。如果你通过它们购买，It's FOSS可能会赚取佣金，而你无需额外付费。这不会改变价格或你的退款权利。请阅读我们的购买优惠检查清单。\n\n从你真正想学的内容开始。如果你需要终端练习，实验平台会有帮助。如果你需要徽章，认证考试会有帮助。如果你还在探索，广泛的课程目录会有帮助。\n\n检查全额预付款，而不仅仅是每月等值金额，并在订阅前阅读续费价格。以下一些折扣有退款排除条款，因此付款前请自行核实这些条款。\n\n✅ 寻找退款保证。如果你做出了冲动购买决定，它可以节省开支。\n\n✅ 检查是否为订阅以及是否自动续费。如果你不想续费，购买后在订阅期前取消。你也可以在年度周期很久之前就取消。\n\n✅ 确认结账时是否需要输入优惠码才能享受折扣。例如，Linux Foundation折扣仅通过优惠码实现。错过它，你将支付全价。始终仔细检查你支付的价格。\n\n最适合职业发展者：Linux Foundation认证（最高65%折扣）\n\nLinux Foundation是Linux、Kubernetes、MCP和许多其他此类项目背后的官方组织，正在举办年度最大折扣活动。\n\n如果你希望成为Linux、DevOps或云工程师，你应该利用这个机会，以折扣价预订认证考试。\n\n认证仍然是向招聘人员展示你确实掌握了那项前沿技能的最佳方式。\n\n网络周价格是全年最低的：\n\n$223 而非 $445（优惠码\n\n$223 而非 $445（优惠码\n\nCKA + CKAD + CKS 捆绑包：$498 而非 $1,245（优惠码\n\n$998 而非 $1,995（优惠码\n\nMCPA + AGNTCon/MCPCon 通行证：$399 而非 $650（优惠码），如果上面的MCP文章引起了你的兴趣，这很匹配\n\n最好的事情是你不需要今天就准备好。购买后你有12个月的时间参加考试，所以现在以折扣价购买，在接下来的几个月里准备。大多数考试还允许如果你第一次尝试不顺利，可以免费重考。\n\n12月4日 23:59 UTC。所有优惠码和捆绑包都列在这里。\n\nLinux Foundation优惠\n\n最适合技能提升：iximiuz Labs（55%折扣）\n\n如果你通过动手实践而非观看视频学得更多，iximiuz Labs为你提供Linux、Docker、Kubernetes和网络的实际操作游乐场。你可以在浏览器中实验或通过SSH连接，有动手挑战和教程指导你。\n\n我去年购买了它的终身优惠。如果你计划继续学习，那是我会再次选择的选项，因为你一次性付费而不是续订订阅。完整捆绑包包括增强的游乐场和官方内容集合。\n\n这最适合那些想用类似现实世界的挑战来测试技能的人。所以那些是i"
+  },
+  "a44a780a2bf0cf01f79d22cd683628b5": {
+    "id": "a44a780a2bf0cf01f79d22cd683628b5",
+    "source": "DistroWatch",
+    "url": "https://distrowatch.com/13053",
+    "title_en": "DistroWatch Weekly, Issue 1201",
+    "summary_en": "The DistroWatch news feed is brought to you by TUXEDO COMPUTERS.  This week in DistroWatch Weekly: \nReview: Why the increase in ISO sizes?\nNews: Canonical shows off new AI agent, System76 introduces drawing tablet support, Debian running on a Steam Deck\nQuestions and answers: Riding out the storm of patches\nReleased last week: Pop!_OS 26.04, Peppermint OS 2026 \"Void\", Proxmox 9.3 \"Virtual....",
+    "pub_date": "",
+    "title_zh": "DistroWatch周刊第1201期",
+    "summary_zh": "本期DistroWatch周刊探讨了ISO镜像体积增长的原因，报道了Canonical展示新AI代理、System76为Pop!_OS引入绘图板支持、Debian在Steam Deck上运行等新闻，并发布了Pop!_OS 26.04、Peppermint OS 2026 \"Void\"等多个发行版更新。此外，还介绍了面向网络安全教育的CarotOS发行版，以及关于实时发行版与安装版性能对比、Fedora Rawhide使用技巧等问答和教程内容。",
+    "fulltext_zh": "DistroWatch周刊第1201期（DistroWatch.com新闻）\nDistroWatch.com由以下赞助商支持\n新闻/观点/评论 ▼\n发布公告\nDW周刊/评论存档\n访客评分与评论\n项目评分排名\n播客、新闻通讯与评论\n跨发行版比较软件包\n显示所有发行版的软件包版本\n搜索发行版 - 高级\n已停止的发行版\n教程与学习 ▼\n搜索文章\n问答专栏\n技巧与提示专栏\n误区与误解专栏\n简化手册页\n其他操作系统\n发行版验证密钥\n可视化发行版家族树\n常见问题\n我们的捐赠计划\n小型企业电话系统\nDebian在Steam Deck上运行\nPop!_OS引入绘图板支持和自动更新\nUbuntu展示新的AI桌面工具\nDebian发布13.8媒体\nCalyxOS概述当前和计划中的功能\nDebian的APT精简旧功能\nPeppermint迁移到XLibre\nPlasma按需运行XWayland\nPurism计划推出RISC-V手机\nFreeBSD讨论AI，测试x11appjail\n易于使用的PBX - 托管或自管理\nLinux电话系统\n免费实时聊天解决方案\n集成呼叫中心软件\n联络中心软件\n远程工作应用：iOS或Android\n免费视频会议\n3CX的VoIP/PBX操作指南\n不要措手不及，制定灾难恢复计划！\n essential实时聊天报告和统计\n导致呼叫欺诈的常见错误\nWhatsApp Business与3CX WhatsApp API集成\n3CX StartUP的5个杀手级功能\n不要成为“那种”人 第1卷：保管复杂凭证\n不要成为“那种”人 第2卷：呼叫欺诈\n不要成为“那种”人 第3卷：四大安全提示\n不要成为“那种”人 第4卷：监控你的实例\nFull Circle杂志第235期\nRed Hat周五五件事 - 2026年11月27日\nUbuntu每周新闻通讯第971期\nDistrohoppers' Digest\nFull Circle每周新闻\nFedora项目播客\nProjets Libres播客\n最新新闻和更新\n新闻过滤选项\nDistroWatch周刊第1201期\n评论：为什么ISO体积在增加？\n新闻：Canonical展示新AI代理，System76引入绘图板支持，Debian在Steam Deck上运行\n问答：渡过补丁风暴\n上周发布：Pop!_OS 26.04、Peppermint OS 2026 \"Void\"、Proxmox 9.3 \"Virtual Environment\"、Clonezilla Live 3.3.5-3、Lilidog 26.11.25\n种子角落：Proxmox 9.3 \"Virtual Environment\"\n民意调查：你下载的最后一个ISO文件有多大？\n网站新闻：捐赠和赞助商\n阅读本周DistroWatch周刊的更多内容...\nCarotOS是一个专业的基于Debian的Linux发行版，主要设计用于课堂网络安全教育。它包含许多安全工具，涵盖网络扫描、流量分析、Web和密码测试以及防火墙配置，以及一些用Python编写并根据通用公共许可证第3版发布的自定义应用程序。主要学习工具称为CarotOS Poligon，是一个学生/教师应用程序对，用于在隔离的本地课堂环境中练习渗透测试。CarotOS启动到定制的Xfce桌面，默认语言为土耳其语，但可以从欢迎向导或设置管理器中选择英语，应用程序界面提供两种语言。\n问答：实时发行版与安装发行版的性能对比\n技巧与提示：运行Fedora \"Rawhide\"\n技巧与提示：使用UNetbootin创建可启动USB驱动器\n问答：寻求长期使用的发行版\n问答：检查文件系统碎片\n问答：软件更新的重要性\n技巧与提示：Basename、for循环、dirname、别名、bash历史、xsel剪贴板\n问答：带加密的双启动\n问答：对驱动器进行映像并压缩\n误区与误解：ZFS\n版权所有 © 2001 - 2026 Atea Ataroa Limited。保留所有权利。所有商标均为其各自所有者的财产。\n更改隐私"
+  },
+  "31dcec1d252b86401bc01d28ad8a5343": {
+    "id": "31dcec1d252b86401bc01d28ad8a5343",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Linux-7.4-rc5-Released",
+    "title_en": "Linux 7.4-rc5 Released: \"Another Huge RC\" With All The AI Activity",
+    "summary_en": "Linux 7.4-rc5 is now available and the stable Linux 7.4 kernel release will hopefully be out in three weeks...",
+    "pub_date": "Sun, 29 Nov 2026 17:38:25 -0500",
+    "title_zh": "Linux 7.4-rc5 发布：“又一个巨大的 RC”，AI 活动频繁",
+    "summary_zh": "Linux 7.4-rc5 已发布，稳定版预计三周后推出。本周期大量 bug 修复由 AI/LLM 活动驱动，部分维护者将次要修复推迟到 7.5 合并窗口以减少代码变动。主要更新包括重写安全漏洞报告文档、HID 子系统支持更多硬件、禁用 LLVM Profi 以优化 Auto FDO 构建、移除过时的 VME vme_user 代码，以及新增网络维护者。Linus Torvalds 称此 RC 因 ext4 自测噪音显得异常，但整体正常，只是规模远大于往常。",
+    "fulltext_zh": "Linux 7.4-rc5 发布：“又一个巨大的 RC”，AI 活动频繁 - Phoronix\nLinux 7.4-rc5 发布：“又一个巨大的 RC”，AI 活动频繁\n2026年11月29日 下午05:38 EST。\nLinux 7.4-rc5 现已可用，稳定内核版本有望在三周后发布。\n在 Linux 7.4-rc5 中，继续有大量 bug 修复，其中很大一部分由 AI/LLM 活动驱动。AI 方面没有放缓迹象，但至少一些维护者正在将更多不太紧迫的修复推迟到 Linux v7.5 合并窗口，以减少后期代码变动。\n至于 Linux 7.4-rc5 的新内容，包括：提交 Linux 内核安全漏洞报告文档的全面修订；HID 子系统启用了一些额外硬件；为使用 Clang 的 Auto FDO 内核构建禁用 LLVM Profi 使用；以及移除非常过时的 VersaModular Eurocard “VME” vme_user 代码，因为它已不再使用，并且是 AI 生成 bug 报告的反复来源。\nLinux 网络本周还正式新增了一位维护者，应有助于应对持续大量的 AI/LLM 活动。此外还有一个大型 EXT4 拉取请求让 Linus Torvalds 感到不满。\nLinus Torvalds 在今天的公告中评论道：\n“又一个巨大的 rc——7.4 本来就是一个大版本，但所有 rc 也都很大。这个版本表面上看起来奇怪，是因为所有 ext4 自测的噪音，但如果你忽略这一点——以及移除 vme_user 暂存驱动——其余部分看起来相当正常。只是在这个时间点比正常情况大得多。\n驱动（GPU、网络和 USB 占主导，但各种都有）、网络和 BPF、架构更新（主要是 KVM）、文档更新（主要是试图安抚一些 AI 读者）、文件系统（那个 ext4 的事，但也有 btrfs、smb 和 ntfs）。\n换句话说，每样都有一点。或者更准确地说，不是‘一点’。没有什么看起来特别奇怪——有*很多*针对错误路径等的小修复。那些 LLM 非常擅长捕捉，而现实中很少触发……但一旦触发，能正确处理就太好了……”\n查看 Linux 7.4 功能概览，了解更多关于这个将于12月底首次亮相的重大内核版本的信息。\nLinux 7.4 在 System76 Thelio Prime 上展示的 I/O 性能提升\nSquashFS 为应对 AI 滋扰而出现大量补丁活动\n看起来 AI 代理技能将提交给 Linux 7.5\nLinux 7.4 为 Intel Panther Lake 的 Arc B390 显卡带来一些性能提升\nGNU Linux-Libre 庆祝旧 802.11 b/g WiFi 芯片组的逆向工程固件\nLinux 7.4 禁用 LLVM Profi 使用以避免性能损失和病态构建时间\nMichael Larabel 是 Phoronix.com 的主要作者，于2004年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过20,000篇文章，涵盖 Linux 硬件支持状况、Linux 性能、显卡驱动和其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他：\nLinus Torvalds：“告诉你的 AI 伙伴端正态度”\n提醒：黑色星期五优惠与今年不幸的广告网络状况\nLinux 7.4-rc4 发布：“它很大。真意外。”\nCachyOS 2026年11月版发布，支持 EAC Linux v2，新增恢复工具\nXNU Linux 让 macOS 用户空间进程在 Linux 上运行\nLadybird 网页浏览器/引擎达到 Alpha 阶段\nGNU Linux-Libre 庆祝旧 802.11 b/g WiFi 芯片组的逆向工程固件\nLinux 因 AI/LLM 噪音而移除最后一批 1980 年代 VersaModular Eurocard “VME” vme_user 代码\n享受无广告浏览、单页文章查看\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "775c6a1345f0f3ed223421f31b033485": {
+    "id": "775c6a1345f0f3ed223421f31b033485",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Linux-7.4-Security-Bugs-Doc",
+    "title_en": "Linux Overhauls Documentation For Reporting Kernel Security Bugs",
+    "summary_en": "Merged minutes ago ahead of the Linux 7.4-rc5 release due out later today is an overhaul to the documentation on reporting kernel security bugs...",
+    "pub_date": "Sun, 29 Nov 2026 16:02:56 -0500",
+    "title_zh": "Linux 全面修订内核安全漏洞报告文档",
+    "summary_zh": "Linux 7.4-rc5 发布前，Willy Tarreau 全面修订了内核安全漏洞报告文档，使其更清晰易读。新文档涵盖安全漏洞定义、报告准备、AI 使用规范、联系人识别、报告提交、漏洞披露与保密处理及 CVE 分配等内容，并建议首次报告者先只提交一份报告，同时说明了无响应处理、抄送安全团队时机、禁止公开漏洞复现程序等注意事项。",
+    "fulltext_zh": "在 Linux 7.4-rc5 发布前几分钟，一份关于报告内核安全漏洞的文档修订被合并进来。\n\nWilly Tarreau 全面修订了该文档，内容涵盖：什么构成安全漏洞、为上游内核开发者准备安全漏洞报告、在发现漏洞时负责任地使用 AI、确定合适的开发者联系人/维护者，以及提交报告。文档还涉及漏洞披露和保密信息的处理，以及 CVE 分配。\n\n这些主题大多在现有的安全漏洞文档中已有涉及，但此次修订使文档不那么令人困惑，且更易读。\n\n更新后的文档还建议首次报告者最初只提交一份报告。这样做是为了避免给维护者带来不必要的压力，避免安全团队不得不处理每一份报告，同时也是为了检验首次报告者是否阅读了这份提出该特定要求的文档。\n\n更新后的文档还涵盖了以下情况：如果报告未得到回复该怎么办、何时在报告上抄送安全团队、绝不发布具有安全影响的漏洞的复现程序、不要在邮件中发送压缩包或二进制附件，以及其他建议。\n\n更新后的安全漏洞文档已通过 [链接] 合入 Linux 7.4 Git。想了解 Linux 安全漏洞更新后文档全文的人可以在这里找到 [链接]。\n\n若干 Linux 内核漏洞被意外发布到公开内核邮件列表\n分支目标重用（BTR）：针对 JIT 编译器的新型 Spectre V2 攻击\nLinux 7.3 中的 AppArmor 增加对用户空间压缩策略的支持\nLinux 修复安全 RET 中断漏洞\nLinux 在内核锁定模式下意外留下了传统 I/O 和内存处理程序开放\n高通 QCE 驱动因比 Armv8 加密扩展慢约 48 倍而面临淘汰\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过 [链接] 关注他。\nLinus Torvalds：“告诉你的 AI 伙伴，让它振作起来”\n提醒：黑色星期五优惠及今年不幸的广告网络状况\nLinux 7.4-rc4 发布：“它很大。真令人惊讶。”\nCachyOS 2026 年 11 月版发布，支持 EAC Linux v2，新增恢复工具\nXNU Linux 让 macOS 用户空间进程在 Linux 上运行\nLadybird 网页浏览器/引擎达到 Alpha 阶段\nGNU Linux-Libre 庆祝为旧 802.11 b/g WiFi 芯片组逆向工程固件\nLinux 因 AI/LLM 噪音而放弃最后一批 1980 年代 VersaModular Eurocard “VME” vme_user 代码\n享受无广告浏览、单页文章查看\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026，[链接]\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "47eeda05d9fdae06cf27c2e8808a1a20": {
+    "id": "47eeda05d9fdae06cf27c2e8808a1a20",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/NVDRIVER-0.1",
+    "title_en": "AI Generated, Reverse Engineered NVDRIVER v0.1 Released With Lofty Goals",
+    "summary_en": "In addition to the official NVIDIA Linux graphics driver stack that is with modern open-source kernel modules and the rest of the stack proprietary, the upstream but featured limited Nouveau kernel driver, and the in-development but not yet complete Rust-written Nova driver, there is now yet another NVIDIA Linux driver option... NVDRIVER is reverse engineered with the help of AI and Rust-based while promising great performance -- in some cases even better than the official NVIDIA driver -- and d",
+    "pub_date": "Sun, 29 Nov 2026 12:58:10 -0500",
+    "title_zh": "AI生成、逆向工程的NVDRIVER v0.1发布，目标远大",
+    "summary_zh": "NVDRIVER v0.1是一款借助AI逆向工程、基于Rust编写的开源NVIDIA Linux内核驱动，支持从Maxwell到Rubin架构的GPU，承诺高性能和与NVIDIA用户态库的即插即用兼容性。目前主要在Tesla V100上测试，性能接近官方R580驱动，内存受限测试中最高快1.23倍。",
+    "fulltext_zh": "除了官方的NVIDIA Linux图形驱动栈（采用现代开源内核模块，其余部分为专有）、上游但功能有限的内核驱动Nouveau，以及仍在开发中尚未完成的Rust编写的Nova驱动之外，现在又有了另一个NVIDIA Linux驱动选项……NVDRIVER是在AI帮助下逆向工程、基于Rust编写的，承诺出色的性能——在某些情况下甚至优于官方NVIDIA驱动——并且与NVIDIA用户态库即插即用兼容，还支持最新的GPU，一直回溯到GSP之前的NVIDIA图形处理器。\n\nNVDRIVER v0.1于今日发布，这是面向NVIDIA GPU（从Maxwell到Rubin）的开源Rust内核驱动。不过需要承认，迄今为止大部分测试仅在搭载Tesla V100卡的NVIDIA Volta上进行，而较新的Blackwell和Rubin以及回溯至Maxwell的型号仍需在实际硬件上测试。\n\n至少Tesla V100的基准测试显示，性能从略低于NVIDIA R580驱动到在内存受限测试中比NVIDIA Linux驱动快1.23倍不等。\n\n即插即用的用户态兼容性可与NVIDIA CUDA库（libcuda.so）、nvidia-smi工具、PyTorch、cuDNN、Llama.cpp等配合工作。\n\n对NVDRIVER感兴趣的人可以通过以下链接找到这款实验性的逆向工程驱动。这是一项有趣的AI尝试，值得关注它在各种NVIDIA显卡上的实际表现。\n\nNouveau驱动为旧NVIDIA GPU带来视频加速修复\nJensen Huang重新担任NVIDIA CEO兼董事会董事\nNVIDIA 620.73.04 Linux驱动发布，修复错误\nNVIDIA强调其基于Nova构建的开源vGPU上游化工作\nNVIDIA NvRoot与ForgePtr漏洞针对Linux驱动公布，另有25个即将发布\nNVIDIA CEO Jensen Huang辞职\nMichael Larabel是Phoronix.com的主要作者，于2004年创立该网站，专注于丰富Linux硬件体验。Michael已撰写超过20,000篇文章，涵盖Linux硬件支持状况、Linux性能、图形驱动及其他主题。Michael还是Phoronix Test Suite、Phoromatic和OpenBenchmarking.org自动化基准测试软件的首席开发者。可通过以下方式关注他。\nLinus Torvalds：“告诉你的AI伙伴，让它振作起来”\n提醒：黑色星期五优惠与今年不幸的广告网络状况\nLinux 7.4-rc4发布：“它很大。真是个惊喜。”\nCachyOS 2026年11月版发布，支持EAC Linux v2，新增恢复工具\nXNU Linux让macOS用户态进程在Linux上运行\nLadybird网页浏览器/引擎达到Alpha阶段\nGNU Linux-Libre庆祝旧802.11 b/g WiFi芯片组的逆向工程固件\nLinux因AI/LLM噪音放弃最后一批1980年代VersaModular Eurocard“VME”vme_user代码\n同时享受无广告浏览、单页文章查看\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "a07a14f6acb8a2c6465e646f6e75813b": {
+    "id": "a07a14f6acb8a2c6465e646f6e75813b",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Linux-7.4-System76-Thelio-Prime",
+    "title_en": "Linux 7.4's I/O Performance Gains Shown On The System76 Thelio Prime",
+    "summary_en": "With the recently redesigned System76 Thelio Prime AMD-powered SFF PC, I ran some benchmarks exploring the performance of the upcoming Linux 7.4 kernel on this Linux desktop computer...",
+    "pub_date": "Sun, 29 Nov 2026 11:30:00 -0500",
+    "title_zh": "Linux 7.4 在 System76 Thelio Prime 上展现 I/O 性能提升",
+    "summary_zh": "在搭载 AMD Ryzen 7 9800X3D 的 System76 Thelio Prime 小型台式机上，对比 Linux 7.3 稳定版与 Linux 7.4 Git 的性能测试显示，Linux 7.4 主要带来 I/O 性能提升，包括 IO_uring 顺序读写性能增强、网络吞吐量提高且延迟降低。由于 NVIDIA 驱动尚未支持 Linux 7.4 Git，未进行图形测试。Linux 7.4 稳定版预计12月底发布。",
+    "fulltext_zh": "随着最近重新设计的 System76 Thelio Prime AMD 小型台式机发布，我运行了一些基准测试，探索即将到来的 Linux 7.4 内核在这台 Linux 桌面电脑上的性能表现。\n\n出于对 Linux 7.4 在这台 AMD Ryzen 台式小型机上能带来何种益处的兴趣，我在 Linux 7.3 稳定版与 Linux 7.4 Git 上测试了 System76 Thelio Prime 评测机。\n\n这台台式机运行的是 Ubuntu 26.10，配备 Ryzen 7 9800X3D 和通过三星 9100 PRO 1TB 固态硬盘提供的 PCIe Gen4 NVMe 存储。\n\n由于评测机配置了 NVIDIA GeForce RTX 5060 Ti 显卡，很遗憾没有进行 Linux 7.4 的图形测试。当前 NVIDIA Linux 驱动版本尚未支持 Linux 7.4 Git，而这块显卡也无法在 Nouveau 内核驱动下工作。\n\n对于 Linux 7.3 和 Linux 7.4，即使使用最新的 linux-firmware.git 状态，Nouveau 在初始化 GPU 系统处理器（GSP）时也失败了。因此，在不运行 NVIDIA 官方 Linux 驱动的情况下，要让系统启动并显示画面需要……\n\n就 Linux 7.4 内核在其他方面的性能而言，观察到的大部分提升集中在 I/O 性能上——与我之前在其他系统上展示的情况类似。\n\n通过 FIO 测量的 IO_uring 顺序读取性能在这套系统的 Linux 7.4 上获得了不错的提升。\n\n在这个即将发布的内核版本上，顺序写入性能看起来也不错。\n\n与我在其他系统上使用 Linux 7.4 时看到的情况类似，网络吞吐量往往有所改善，同时延迟降低。\n\n在更典型的 CPU 工作负载中，我没有观察到这台 AMD Ryzen 7 9800X3D 台式机从 Linux 7.3 稳定版迁移到 Linux 7.4 Git 后出现任何性能变化。但在性能之外，Linux 7.4 还有许多新特性值得期待。Linux 7.4 稳定版内核应在12月底之前发布。\n\nLinux 7.4-rc5 发布：“又一个巨大的 RC”，伴随所有 AI 活动\n\nSquashFS 迎来大量补丁活动以应对 AI 滋扰\n\n看起来 AI 代理技能将提交给 Linux 7.5\n\nLinux 7.4 为 Intel Panther Lake 的 Arc B390 显卡带来一些性能提升\n\nGNU Linux-Libre 庆祝旧款 802.11 b/g WiFi 芯片组的逆向工程固件\n\nLinux 7.4 禁用 LLVM Profi 使用以避免性能损失和病态构建时间\n\nMichael Larabel 是 Phoronix.com 的主要作者，于2004年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过20,000篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他：\n\nLinus Torvalds：“告诉你的 AI 伙伴，让它振作起来”\n\n提醒：黑色星期五优惠及今年不幸的广告网络状况\n\nLinux 7.4-rc4 发布：“它很大。真是个惊喜。”\n\nCachyOS 2026年11月版发布，支持 EAC Linux v2，新增恢复工具\n\nXNU Linux 让 macOS 用户空间进程在 Linux 上运行\n\nLadybird 网页浏览器/引擎进入 Alpha 阶段\n\nGNU Linux-Libre 庆祝旧款 802.11 b/g WiFi 芯片组的逆向工程固件\n\nLinux 因 AI/LLM 噪音而移除最后一批 1980 年代 VersaModular Eurocard “VME” vme_user 代码\n\n同时享受无广告浏览、单页文章查看\n\n法律免责声明、隐私政策、Cookie\n\n版权所有 © 2004 - 2026，保留所有权利。\n\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "70836893d6249cae6b216f98ee6a19c2": {
+    "id": "70836893d6249cae6b216f98ee6a19c2",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/AMD-GAIA-0.27",
+    "title_en": "AMD Releases GAIA 0.27 With gaiacpp Lightweight Alternative To Python Code",
+    "summary_en": "AMD released GAIA 0.27 this weekend as the newest version of their \"Generative AI is Awesome\" project for building AI agents on your PC whether it's Windows, Linux, or macOS...",
+    "pub_date": "Sun, 29 Nov 2026 09:51:22 -0500",
+    "title_zh": "AMD 发布 GAIA 0.27，推出 gaiacpp 作为 Python 代码的轻量级替代方案",
+    "summary_zh": "AMD 发布 GAIA 0.27 版本，新增 gaiacpp 测试版，作为 Python 版 GAIA 的轻量级替代方案。gaiacpp 为原生 C++ 二进制，体积仅 7MB，启动快、内存占用低，但不支持全部工具和功能。GAIA 0.27 还针对 16GB 内存系统默认使用小型 Qwen 3.5 模型，并新增加密凭据保管库、更多邮件集成功能及多项 AI 代理技能。",
+    "fulltext_zh": "AMD 于本周六发布了 GAIA 0.27，这是其“Generative AI is Awesome”项目的最新版本，用于在 Windows、Linux 或 macOS 电脑上构建 AI 代理。\n\nGAIA 0.27 的一大变化是引入了测试版的 gaiacpp，作为其 Python 版本的“快速轻量”替代方案。gaiacpp 版本将旗舰工具打包为单个原生二进制文件，被称为“快速轻量”版本。在设置过程中或设置界面中，可以在 GAIA Python“gaiapy”代理和 gaiacpp 之间切换。\n\ngaiapy 版本大小为 412MB，而 gaiacpp 仅 7MB。Gaiapy 支持所有工具和功能，经过最多测试，但代价是内存占用更大、启动更慢。gaiacpp 原生 C++ 代理可以“在几分之一秒内启动，仅使用几兆字节内存”，但不支持 Gaiapy 的所有工具和功能。在 GAIA 0.27 中，gaiacpp 被视为测试版。\n\nGAIA 0.27 还改善了仅配备 16GB 内存的系统的体验，默认使用小型 Qwen 3.5 模型，以便为其他应用保留更多系统内存。\n\nGAIA 0.27 还新增了加密凭据保管库、更多邮件集成功能，以及新的 AI 代理技能：office-docs、slide-decks、report-from-sources 和 log-triage。\n\n可通过以下链接下载并了解 AMD GAIA 0.27 大版本的更多详情。"
+  },
+  "e8e652fad6d4ba2aeaa29773bca87ffc": {
+    "id": "e8e652fad6d4ba2aeaa29773bca87ffc",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/marknote-1-7-wysiwyg-note-taking-app-brings-a-revamped-rich-text-editor",
+    "title_en": "Marknote 1.7 WYSIWYG Note-Taking App Brings a Revamped Rich Text Editor",
+    "summary_en": "Marknote 1.7 open-source WYSIWYG note-taking application is now available for download with a revamped rich text editor, improvements to tables and code blocks, and more.\nThe post Marknote 1.7 WYSIWYG Note-Taking App Brings a Revamped Rich Text Editor appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Sun, 29 Nov 2026 17:14:07 +0000",
+    "title_zh": "Marknote 1.7 所见即所得笔记应用带来全新富文本编辑器",
+    "summary_zh": "Marknote 1.7 开源所见即所得笔记应用现已开放下载，本次更新包含全新设计的富文本编辑器，并对表格和代码块进行了改进，还有其他多项优化。",
+    "fulltext_zh": "Marknote 1.7 开源所见即所得笔记应用现已开放下载，本次更新包含全新设计的富文本编辑器，并对表格和代码块进行了改进，还有其他多项优化。\n\n文章《Marknote 1.7 所见即所得笔记应用带来全新富文本编辑器》首次发布于 9to5Linux - 未经许可不得转载本文。本 RSS 源面向读者，而非爬虫。"
+  },
+  "0f259ed1fef4b48b17ca7748b6598761": {
+    "id": "0f259ed1fef4b48b17ca7748b6598761",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/9to5linux-weekly-roundup-november-29th-2026",
+    "title_en": "9to5Linux Weekly Roundup: November 29th, 2026",
+    "summary_en": "9to5Linux Weekly Roundup for November 29th 2026, brings news about Pop!_OS 26.04 LTS, Firefox 161, CachyOS's November ISO, digiKam 9.2, KaOS 2026.11, PipeWire 1.6.12, Clonezilla Live 3.3.5, DXVK 3.2, NixOS 26.11, Proton 11.0-3, Peppermint OS Void, Qt Creator 21, IPFire 2.29 Core Update 206, Thunderbird 161, Lutris 0.5.23, qBittorrent 5.3.1, and more.\nThe post 9to5Linux Weekly Roundup: November 29th, 2026 appeared first on 9to5Linux - do not reproduce this article without permission. This RSS fee",
+    "pub_date": "Sun, 29 Nov 2026 15:59:26 +0000",
+    "title_zh": "9to5Linux 每周综述：2026年11月29日",
+    "summary_zh": "本期综述汇总了2026年11月29日当周Linux领域的重要更新，涵盖Pop!_OS 26.04 LTS、Firefox 161、CachyOS十一月ISO、digiKam 9.2、KaOS 2026.11、PipeWire 1.6.12、Clonezilla Live 3.3.5、DXVK 3.2、NixOS 26.11、Proton 11.0-3、Peppermint OS Void、Qt Creator 21、IPFire 2.29 Core Update 206、Thunderbird 161、Lutris 0.5.23、qBittorrent 5.3.1等软件与发行版的最新动态。",
+    "fulltext_zh": "9to5Linux 2026年11月29日每周综述，带来关于 Pop!_OS 26.04 LTS、Firefox 161、CachyOS 十一月 ISO、digiKam 9.2、KaOS 2026.11、PipeWire 1.6.12、Clonezilla Live 3.3.5、DXVK 3.2、NixOS 26.11、Proton 11.0-3、Peppermint OS Void、Qt Creator 21、IPFire 2.29 Core Update 206、Thunderbird 161、Lutris 0.5.23、qBittorrent 5.3.1 等更多内容的新闻。\n\n帖子《9to5Linux 每周综述：2026年11月29日》首次出现在 9to5Linux - 未经许可请勿转载本文。此 RSS 源"
   }
 }
