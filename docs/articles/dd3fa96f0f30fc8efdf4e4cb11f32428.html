@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>发行版发布：4MLinux 53.0 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月01日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">DistroWatch</span>
+  </div>
+
+  <h1>发行版发布：4MLinux 53.0</h1>
+
+  <div class="article-summary">4MLinux 53.0 已发布并标记为稳定版，带来改进的图形支持、防火墙对 Samba 的更好集成及暴力破解防护，新增 GNU Screen、pamixer、xzgv、x11vnc 等工具，并首次包含一套定制壁纸。系统软件全面升级，包括 LibreOffice 26.8.3、Firefox 160.0、Mesa 26.1.6 等。</div>
+
+  <div class="article-body"><p>发行版发布：4MLinux 53.0（DistroWatch.com 新闻）</p><p>DistroWatch.com 由以下赞助商支持</p><p>新闻/观点/评测 ▼</p><p>发布公告</p><p>DW 周刊 / 评测存档</p><p>访客评分与评测</p><p>项目评分排名</p><p>播客、新闻通讯与评测</p><p>跨发行版比较软件包</p><p>显示所有发行版的软件包版本</p><p>搜索发行版 - 高级</p><p>已停止的发行版</p><p>教程与学习 ▼</p><p>搜索文章</p><p>问答专栏</p><p>技巧与提示专栏</p><p>误区与误解专栏</p><p>简化手册页</p><p>其他操作系统</p><p>发行版验证密钥</p><p>可视化发行版家族树</p><p>常见问题</p><p>我们的捐赠计划</p><p>小型企业电话系统</p><p>openSUSE 在所有服务中推出单点登录</p><p>MidnightBSD 测试新终端</p><p>Debian 可在 Steam Deck 上运行</p><p>Pop!_OS 引入绘图板支持和自动更新</p><p>Ubuntu 展示新的 AI 桌面工具</p><p>Debian 发布 13.8 媒体</p><p>CalyxOS 概述当前和计划中的功能</p><p>Debian 的 APT 精简旧功能</p><p>Peppermint 迁移到 XLibre</p><p>Plasma 按需运行 XWayland</p><p>易于使用的 PBX - 托管或自管理</p><p>Linux 电话系统</p><p>免费实时聊天解决方案</p><p>集成呼叫中心软件</p><p>联络中心软件</p><p>远程工作应用：iOS 或 Android</p><p>免费视频会议</p><p>3CX 的 VoIP / PBX 操作指南</p><p>不要措手不及，制定灾难恢复计划！</p><p>必要的实时聊天报告和统计</p><p>导致呼叫欺诈的常见错误</p><p>WhatsApp Business 与 3CX WhatsApp API 集成</p><p>3CX StartUP 的 5 大杀手级功能</p><p>不要成为“那种”人 第1卷：保管复杂凭证</p><p>不要成为“那种”人 第2卷：呼叫欺诈</p><p>不要成为“那种”人 第3卷：四大安全提示</p><p>不要成为“那种”人 第4卷：监控你的实例</p><p>PCLinuxOS 杂志 2026 年 12 月</p><p>Armbian 新闻通讯 2026 年 11 月</p><p>Full Circle 杂志 235 期</p><p>Red Hat 周五五件事 - 2026 年 11 月 27 日</p><p>Ubuntu 每周新闻通讯 971</p><p>Projets Libres 播客</p><p>Distrohoppers' Digest</p><p>Full Circle 每周新闻</p><p>Fedora 项目播客</p><p>最新新闻和更新</p><p>新闻过滤选项</p><p>发行版发布：4MLinux 53.0</p><p>该项目发布了这个极简多用途发行版的新版本。4MLinux 53.0 包含改进的图形支持、一个新游戏，防火墙工具现在可与 Samba 配合工作。该项目的发布公告提供了更多细节：“4MLinux 53.0 系列的状态已更改为稳定版。使用 LibreOffice 26.8.3 和 GNOME Office（AbiWord 3.0.8、GIMP 3.2.8、Gnumeric 1.12.61）编辑文档，使用 Firefox 160.0 或 Chrome 158.0 上网，并通过 Thunderbird 153.8 发送电子邮件。使用 Audacious 4.6.1 欣赏音乐收藏，使用 mpv 0.41.0 或 VLC 3.0.24 观看喜爱的视频，并玩由 Mesa 26.1.6 驱动的游戏。你还可以设置一个非常轻量级的 HTTP/FTP 服务器（基于 BusyBox 1.38.0）。MariaDB 11.8.8、PHP 8.5.9、Perl 5.42.2、Python 3.14.6 和 Ruby 3.4.10 也可用。一如既往，新的主要版本有一些新功能。4MLinux 防火墙已改进（更好的 Samba 集成和暴力破解防护）。此外，4MLinux 中的 Mesa 捆绑包现在为旧版 Intel 显卡提供更好的支持。GNU Screen（终端复用器）、pamixer（PulseAudio 命令行混音器）、xzgv（图像查看器）、x11vnc（VNC 服务器）及其图形前端（Grdc）现已开箱即用。游戏 Robombs（用 Java 编写的 Bomberman 3D 克隆）可作为可下载扩展使用。最后，这是第一个包含一套受 4MLinux 系统启发的定制壁纸的版本。”</p><p>4MLinux-53.0-64bit.iso</p><p>近期相关新闻和发布</p><p>发行版发布：4MLinux 53.0</p><p>发行版发布：4Mlinux 52.0</p><p>发行版发布：4MLinux 51.0</p><p>发行版发布：4MLinux 50.0</p><p>发行版发布：4MLinux 49.0</p><p>发行版发布：4MLinux 48.0</p><p>4MLinux 是一个微型 Linux 发行版，专注于四项能力：维护（作为系统救援 live CD）、多媒体（用于播放视频 DVD 和其他多媒体文件）、迷你服务器（使用 inetd 守护进程）和神秘（提供若干</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://distrowatch.com/13054" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

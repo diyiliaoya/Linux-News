@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>为保障用户安全，Raspberry Pi OS 移除预装浏览器，转向每日构建 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #10b9811a; color: #10b981;
+    border: 1px solid #10b98130;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月01日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">软件应用</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>为保障用户安全，Raspberry Pi OS 移除预装浏览器，转向每日构建</h1>
+
+  <div class="article-summary">Raspberry Pi OS 从11月30日起的新镜像不再预装 Chromium 和 Firefox 浏览器，仅 Full 和 Legacy 镜像保留。官方称浏览器漏洞是近期大部分攻击来源，且旧镜像含已知缺陷，因此改为每日重建镜像以确保最新修复。用户仍可通过设置向导或浏览器选择应用安装浏览器。</div>
+
+  <div class="article-body"><p>为保障用户安全，Raspberry Pi OS 移除预装浏览器，转向每日构建</p><p>Chromium 和 Firefox 已从新的标准镜像中移除，而 Full 和 Legacy 镜像仍附带浏览器。下载镜像现在每天重建。</p><p>Raspberry Pi 已停止在其最新的 OS 镜像中预装浏览器，称近期出现的大部分漏洞利用源于浏览器中的安全缺陷。</p><p>该变更适用于 11 月 30 日及之后的镜像。这样一来，任何想在 Pi 上浏览网页的人开箱即用时都没有安装浏览器。</p><p>Raspberry Pi 表示，下载镜像现在每天重建，而过去每隔几个月才发布一次。他们担心旧镜像带有已知缺陷，而新下载的镜像则从最新修复开始。</p><p>并非所有镜像都做了此变更。Full 镜像仍列为其 10 月 6 日的构建版本并仍附带浏览器，附带桌面环境并运行在 Debian 12 上的 Legacy 镜像也是如此。</p><p>预计其他镜像也将获得此变更，但我认为他们很快就会完成。</p><p>风险本身是真实的。Mozilla 上月底发布的公告列出了 100 多个已修复的 CVE，其中许多是高影响的沙箱逃逸漏洞。</p><p>Chromium 在 6 月修复了 28 个可能导致代码执行、拒绝服务或信息泄露的缺陷。在这些修复落地之前构建的镜像将不包含它们。</p><p>定期更新可以弥补大部分差距，移除浏览器看起来更像是一种预防措施而非修复。</p><p>浏览器是主要问题的说法更难证实。公告称浏览器是大多数漏洞出现的地方，但没有引用任何独立评估。</p><p>后来它又谈到漏洞利用，而那是不同的衡量标准。</p><p>我的猜测是，每个镜像中浏览器漏洞的数量超出了团队能够轻松跟上的速度，而移除浏览器是更简单的途径。</p><p>定期更新仍然是防御任何镜像上漏洞或缺陷的主要手段。Raspberry Pi 建议每日更新，使用桌面上的更新图标或在终端中运行以下两条命令：</p><p>sudo apt update</p><p>sudo apt full-upgrade</p><p>别担心，如果你想要浏览器，仍有办法安装。</p><p>新的设置向导有一个浏览器页面，提供 Chromium 或 Firefox。如果你不想安装其中任何一个，可以在那里跳过。</p><p>向导和桌面提示。</p><p>如果你跳过了向导或从未看到它，一个小型浏览器选择应用会介入。打开任何链接或点击浏览器快捷方式，它会询问你想要两者中的哪一个。</p><p>你的选择会被下载，然后链接会在其中打开。通过预配置的镜像会跳过向导，因此它们依赖桌面提示。</p><p>以更低成本提升 Linux 技能：面向学习者的黑五和网络星期一优惠</p><p>还有时间获取面向 Linux 学习者的云和 devops 课程、实验、认证考试和电子书优惠。时间紧迫。</p><p>喜欢这个更新？支持独立的 Linux 新闻报道</p><p>It's FOSS 在过去 14 年里一直帮助人们使用 Linux。帮助我们保持独立于大型科技公司。成为 Plus 会员，享受无广告阅读并获得 5 本电子书。</p><p>一次付费，永久享受</p><p>任意金额，无承诺</p><p>跳过 Google 结果中的 AI 垃圾和 SEO 垃圾</p><p>告诉 Google 你偏好 It's FOSS，它会在你搜索时更频繁地显示我们由经验丰富的 Linux 用户创建的 Linux 新闻和教程。只需点击一下。</p><p>设为偏好来源</p><p>🐧 今天就来玩 Tuxdle——每日 Linux 单词谜题 →</p><p>在收件箱中获取 FOSS Weekly</p><p>一份健康的 Linux 新闻通讯，包含最新发布、相关新闻、技巧和教程、冷知识、模因、测验和面向桌面 Linux 用户的优惠。每周免费。</p><p>一个热衷于开源软件、定制 PC 装机、赛车运动并探索这个世界无限可能的技术迷。</p><p>忽略 Linux 内核维护者 7 天，你的安全报告将被丢弃</p><p>GKH 从 Linux 内核中删除了一个驱动程序，因为 AI 不断发现</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/raspberry-pi-os-browser-removal/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GKH 从 Linux 内核中删除驱动，因 AI 不断在其代码中发现“漏洞” — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月01日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>GKH 从 Linux 内核中删除驱动，因 AI 不断在其代码中发现“漏洞”</h1>
+
+  <div class="article-summary">Greg Kroah-Hartman 在 Linux 7.4-rc5 中删除了 vme_user 驱动及相关代码，共涉及 16 个文件、8931 行代码。他在拉取请求中解释称，该驱动无人使用，且大语言模型不断提交无用的安全漏洞报告，因此选择直接删除代码以免浪费时间。Linus Torvalds 当天合并了该请求，并在合并信息中保留了这一解释。此事与近期其他 AI 相关内核维护决策形成对比。</div>
+
+  <div class="article-body"><p>Greg Kroah-Hartman 表示没有人使用 vme_user，因此他在 Linux 7.4-rc5 中将其删除，因为 AI 不断发送无用的漏洞报告。</p><p>Greg Kroah-Hartman 提交了一个只包含单个补丁的拉取请求，而该补丁只做一件事：删除代码。它移除了该驱动，涉及 16 个文件、8931 行代码。被删除的代码包括内核暂存区中的支持代码，以及为用户空间提供访问该驱动的代码。</p><p>删除的 8931 行代码，没有新增任何行。删除中最大的两个文件分别是 2643 行和 1977 行。最大的头文件又占了 1392 行。一个 297 行的文件也被删除，同时还有暂存区的相关行以及某个文件中的 VME 部分。PowerPC 配置文件里遗留的 VME 选项也被清理掉了。</p><p>补丁发布当天即被接受。该移除补丁将暂存区中的 VME 用户空间驱动称为“孤儿”，并表示 Greg 希望直接删除它们，而不是继续修补。他在同一天到达邮件列表，表示一旦他待处理的 rc1 拉取请求进入 Linus 的代码树，他就会将此补丁排队。随后该提交在他的暂存树中停留了大约一个月。</p><p>他在 11 月 27 日发送了拉取请求，标题中指明是为某个版本移除一个暂存驱动。该补丁是其中唯一的变更，Greg 还表示它先经过了测试，没有收到问题报告。</p><p>Linus 当天就合并了该拉取请求，两天后该提交随 Linux 7.4-rc5 发布。发布说明中列出了它，从补丁到主线总共用了五周多一点的时间。</p><p>补丁本身没有提到 AI。这部分来自 Greg 的拉取请求。他在其中写道，没有人使用该驱动，而 LLM 不断试图在其中寻找安全漏洞。他的回应是删除代码，这样就不必有人继续花时间在上面。Linus 在合并信息中保留了这一解释，如今它已留在内核历史中。</p><p>两份文档都没有显示 LLM 实际标记了什么，从这些讨论串中也无法判断那些报告本身。</p><p>Greg 在八月份对 Moxa 硬件的旧串口驱动也做出了类似决定。他当时的理由同样指向 AI 工具在检查无人运行的代码。</p><p>同一个候选版本中的两种回应。Linus 的 rc5 公告将自测变更和该移除列为在差异看起来正常之前需要搁置的两件事。他还表示 rc5 中许多小的错误路径修复是 LLM 擅长捕捉的类型。</p><p>rc5 中的 ext4 变更包括来自 Theodore Ts'o 的改动。他将新增代码描述为主要是针对 AI 生成补丁的测试，并表示其中大部分错误修复也是 AI 生成的。</p><p>Linus 反对其规模和时机，并表示这样的拉取请求应该属于合并窗口。Ts'o 回答说测试位于单独的分支上，并提出可以不带测试重新发送。Linus 表示他仍然部分反对，但还是保留了合并。</p><p>与 VME 移除相比，这表明维护者以不同方式处理 AI 工作带来的工作量。Greg 删除了 LLM 不断追踪的代码。Linus 在反对其到达方式后，仍将一大批主要是 AI 生成的修复保留在树中。两者都像是个人决定，而非标准化方法。</p><p>Greg 的拉取请求只谈论这一个驱动。再经过几个开发周期，我们就能看出内核是否会形成处理此类 AI 驱动问题的通用方式。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/linux-vme-user-driver-removal/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

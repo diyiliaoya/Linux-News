@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>无视Linux内核维护者7天，你的安全报告将被丢弃 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月01日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>无视Linux内核维护者7天，你的安全报告将被丢弃</h1>
+
+  <div class="article-summary">Linux内核修改安全漏洞报告规则，以应对AI快速发现漏洞的新形势。新规要求首次报告单独发送并抄送安全团队，7天内未回复的报告可能被丢弃。AI发现的漏洞按公开流程处理，取消禁运期，修复公开但复现器保持私有。此举旨在避免禁运拖延修复，让所有用户更快受益。</div>
+
+  <div class="article-body"><p>无视Linux内核维护者7天，后果自负</p><p>无视Linux内核维护者7天，你的安全报告将被丢弃</p><p>AI发现相同漏洞的速度如此之快，以至于保密只会拖延所有人的修复。因此Linux内核重写了安全漏洞报告规则。AI发现的漏洞现在走公开流程。没有禁运期。</p><p>并非只有一份文档指引人们前往安全邮件列表。netdev文档和补丁提交指南也列出了其地址，并表示这可以解释为什么发送到那里的许多报告显示文档从未被阅读。在Linus Torvalds为Linux 7.4-rc5合并的版本中，这两处引用都已消失。Tarreau表示，该批次其余补丁整理了安全漏洞文档，因为六个月的小幅增量编辑导致某些主题在不同章节中的结构不一致。他补充说，最大的补丁只是重新排列段落以解决该问题，措辞未动，其他13个补丁各只涉及一个段落。</p><p>报告者现在必须做什么</p><p>首次报告现在必须单独发出，抄送安全团队，报告者必须暂缓发送任何其他报告，直到有人确认其状态良好。无视这一点可能意味着完全得不到回复。</p><p>安全团队和维护者希望他们的问题在7天内得到答复。悬而未决超过7天的报告最有可能被丢弃，7天也是保持问题私密的通常期限。</p><p>一周内未获回复的报告可以纯文本形式重发，抄送安全团队，并去掉附件。重发还应说明这是一次重发。</p><p>触发漏洞的代码或步骤不能以压缩包、二进制文件或PDF形式发出。当内容过大无法放入邮件时，必须以纯文本源文件形式发送，并附带生成较重内容（如文件系统镜像）的脚本。</p><p>修复公开，复现器保持私有</p><p>对于任何可能具有安全影响的漏洞，复现器永远不会发布到邮件列表。修复仍像往常一样发出，其提交信息不包含漏洞如何被利用的说明。</p><p>发布到列表的许多修复在合并前会经过测试。多个子系统运行CI并暂缓修复直到通过，自动化审查工具也查看帖子。</p><p>私下移交的修复跳过所有这些，然后无论如何都会发布到列表。AI辅助发现的漏洞从一开始就遵循此轨道，报告者必须将其视为公开。</p><p>该文档的前提是，以这种方式发现的漏洞往往在一天内被多位研究人员发现。其他人可能已经在开发利用程序，禁运只会拖延修复。</p><p>这就是为什么修复及其描述发布到列表，而报告和复现器私下发送给维护者，并附上补丁指针以便他们配对。遵循此程序的报告者永远不会因此受到指责。</p><p>在列表上发布修复同时保持复现器私有，似乎是解决内核如何处理以安全为中心的漏洞的好方法。Greg Kroah-Hartman移除针对单个驱动程序的LLM发现漏洞报告的回复，而这次重写为每个此类漏洞提供了书面程序。</p><p>其效果如何，将在再发布几个版本后见分晓。</p><p>喜欢这篇更新？支持独立的Linux新闻报道</p><p>It's FOSS过去14年一直在帮助人们使用Linux。帮助我们保持独立于大型科技公司。成为Plus会员，享受无广告阅读并获得5本电子书。</p><p>一次付费，永久享受</p><p>任意金额，无承诺</p><p>跳过Google结果中的AI垃圾和SEO垃圾</p><p>告诉Google你更喜欢It's FOSS，搜索时它会更频繁地显示我们由经验丰富的Linux用户创建的Linux新闻和教程。只需点击一下。</p><p>设为首选来源</p><p>🐧 玩今天的Tuxdle——每日Linux单词谜题 →</p><p>在收件箱获取FOSS Weekly</p><p>一份健康的Linux通讯，包含最新发布、发布</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/linux-kernel-security-bug-reporting-rules/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
