@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux 应用发布综述（2026年11月） — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月02日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">OMG! Ubuntu</span>
+  </div>
+
+  <h1>Linux 应用发布综述（2026年11月）</h1>
+
+  <div class="article-summary">2026年11月Linux应用发布综述，涵盖Blender 5.3新增原生高斯泼溅、Liferea全新应用图标、High Tide音乐播放器快速迭代至v1.13等更新，以及独立浏览器alpha版等小型发布。</div>
+
+  <div class="article-body"><p>十二月来了，十二月来了，而降临节的第一天带来了对2026年11月发布的一些较小Linux应用的回顾。</p><p>一如既往，这些综述涵盖当月没有获得专属文章和过度设计的头图的应用发布。</p><p>许多更新确实入选了，包括独立网络浏览器的alpha版本、一个对光学媒体友好的……</p><p>你们中有不少人联系表达了对本站报道某应用的担忧，鉴于其创始人的政治观点以及来自DHH的资助。我在发布前并不知情。我在文章中加了一句话谈及这些问题。</p><p>但既然2026年11月已经真正感恩并给予了，让我们清盘看看还端上了哪些美味小菜。</p><p>Blender 5.3获得原生高斯泼溅</p><p>开源3D软件Blender在11月发布了5.3版本。这是一个大更新，一如既往地为建模爱好者添加了大量新滤镜、工具和设置供其把玩。</p><p>Blender 5.3新增对高斯泼溅的支持，用于从静态照片重建3D场景。它可以从PLY和SPZ文件导入泼溅，将其存储在点云中，在几何节点中处理，并且显然可以渲染输出。</p><p>控制材质对光反应的“原理化BSDF”现在提供了一个色散设置。当与玻璃材质一起使用时，它可以产生宝石将白光分解成彩色时看到的折射彩虹。</p><p>Blender的实时渲染器EEVEE获得了新的光照节点来控制光照行为，并支持全景相机。Vulkan后端现在在Windows和Linux用户上默认开启，不过其最低要求已降低。</p><p>波纹编辑和改版后的……工具现在可在……中使用，后者还为时间线中的场景、文本、遮罩和影片剪辑条添加了缩略图。</p><p>添加了一个启用硬件解码的选项，但由于在某些情况下可能使性能变差，默认关闭。</p><p>5.3还增加了对OpenTimelineIO导入/导出的初步支持。</p><p>除了这些亮点之外还有很多。v5.3的官方发布说明深入介绍了此更新中的所有新内容，你可以播放本节顶部的视频查看许多变化的实际效果。</p><p>……，有适用于Windows、macOS和Linux的安装程序。</p><p>Liferea改版了应用图标</p><p>Liferea：新图标，经典外观</p><p>Liferea带来了一些（总是受欢迎的）错误修复，但更好的是，由Hylke Bons（很棒的是，他免费为开源项目制作图标）创作的全新应用图标。</p><p>新图标背后的概念是杂志/报纸架，这更适合一个将不同来源和主题结合在一处的新闻阅读器。让我知道你是喜欢新的，还是会怀念旧的地球和报纸图案。</p><p>其他变化包括支持将应用关闭到托盘图标（当然，如果支持托盘图标的话）。修复了各种订阅源处理和同步问题，包括损坏的WebDAV，字体大小更改现在也会在会话之间保留。</p><p>是Linux的开源软件。源代码可在Codeberg上获取。</p><p>High Tide一路高歌</p><p>团队中有一位新开发者，得益于AI编码，它正大量产出发布。我刚发布v1.8（增加了Chromecast和DLNA流媒体），v1.9、1.10、1.11、1.12和1.13就来了——跟上，好吗！</p><p>汇编变更日志的一些亮点：</p><p>主页视图可自定义，因此你可以隐藏不需要的行</p><p>Flatpak构建现在可以使用JACK</p><p>切换隐藏AI艺术家/曲目</p><p>添加TIDAL的播放键盘快捷键</p><p>暂停和播放时淡入淡出选项</p><p>离线下载支持</p><p>关闭时打开上次使用的视图</p><p>该应用开始感觉有点迟缓，UI不一致性也在蔓延。这在氛围编码中经常发生。开发者们兴奋不已，花更多时间按……而不是花时间看看这一切如何契合和协同工作。</p><p>如果你是TIDAL的忠实粉丝，……在Linux上提供最佳体验。在没有官方客户端的情况下，它尽可能接近……</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.omgubuntu.co.uk/2026/12/linux-app-release-roundup-november-2026" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

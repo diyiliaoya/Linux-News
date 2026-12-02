@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux Mint 已有 KDE 和 GNOME 版本，但暂时不会提供 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月02日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>Linux Mint 已有 KDE 和 GNOME 版本，但暂时不会提供</h1>
+
+  <div class="article-summary">Linux Mint 负责人 Clement Lefebvre 在测试版公告评论中透露，团队为本次发布尝试了 GNOME 和 KDE 桌面环境，效果不错，还花时间开发了轻量级 Wayland 版本，但仅停留在原型阶段。他表示有兴趣明年继续推进，之后团队需决定是否满意结果并维护额外版本。不过目前这并非重点，用户不应催促。</div>
+
+  <div class="article-body"><p>Linux Mint 多年前就放弃了 KDE。但看起来 Mint 的 GNOME-KDE 版本有可能出现（但不确定）。</p><p>在测试版公告评论中关于 GNOME 和 KDE 版本的讨论里，Linux Mint 负责人 Clement Lefebvre 表示，团队为本次发布尝试了这两个桌面环境，并且它们看起来不错。</p><p>他还花时间开发了一个最小化、轻量级的 Wayland 版本，但同样没有通过原型阶段。不过他说他非常有兴趣完成它。</p><p>当然，这些目前都不是他们关注的中心，但 Clem 希望明年继续这项工作。</p><p>届时团队将不得不决定他们是否对结果满意，如果满意，是否愿意维护额外的版本。</p><p>Clem 到目前为止说了什么</p><p>月度更新已经提到他们正在原型设计新版本，但没有指定具体的桌面环境。</p><p>后来，一位读者在十月月度新闻下询问是否可能推出 KDE Plasma 版本。Clem 表示他不喜欢在事情准备好之前谈论它们。</p><p>他无法确定这是否会发生或在 Linux Mint 27 发布时完成，但表示团队正在考虑新版本。他补充说，任何 KDE 或 GNOME 版本都将是原汁原味的，作为 Linux Mint 用户，这意味着你将获得原版体验，而不会应用任何发行版特定的桌面定制。</p><p>Mint 曾经有过 KDE 版本</p><p>Mint 确实曾经有过 KDE 版本。</p><p>“”是最后一个提供 KDE 的版本，那是在 2017 年。</p><p>原因是 KDE 的发展方向与 Mint 的其他工作不同，从其应用程序到它所基于的 Qt 工具包。</p><p>他写道，Mint 不仅仅是发布上游软件。团队将其视为一个完整的桌面操作系统。这意味着构建缺失的部分并调整不合适的部分。</p><p>Mint 不会为了吸引更多用户而试图提供尽可能多的版本</p><p>Linux Mint 27 的现状</p><p>11 月 27 日。一旦稳定版发布，你将获得一个基于 Ubuntu 26.04 LTS 的 LTS 版本，支持到 2031 年，并提供三个版本：</p><p>升级可以从测试版到稳定版，以及从 Linux Mint 22.3 进行。</p><p>该版本还将 Cinnamon 的 Wayland 会话从实验状态中移除，换上了 LMDE 已经在使用的实时安装程序，并恢复了休眠功能。</p><p>Linux Mint 曾经放弃 KDE 以保持专注。Clem 的“可能”目前最好就当作“可能”对待。不要缠着他要那两个版本；让他慢慢来。</p><p>圣诞节即将来临，Linux Mint 27 也即将到来！查看</p><p>该版本的新功能</p><p>这是今年圣诞节 Linux Mint 27 的所有新功能</p><p>这是一个花了一年时间开发的版本，带来了重大变化，比如不再处于实验状态的 Wayland 会话。</p><p>喜欢这个更新？支持独立的 Linux 新闻报道</p><p>It's FOSS 在过去 14 年里一直帮助人们使用 Linux。帮助我们保持独立于大型科技公司。成为 Plus 会员，享受无广告阅读并获得 5 本电子书。</p><p>一次付费，永久享受</p><p>任意金额，无承诺</p><p>跳过 Google 结果中的 AI 垃圾和 SEO 垃圾</p><p>告诉 Google 你更喜欢 It's FOSS，它会在你搜索时更频繁地显示我们由经验丰富的 Linux 用户创建的 Linux 新闻和教程。只需点击一下。</p><p>设为首选来源</p><p>🐧 玩今天的 Tuxdle——每日 Linux 单词谜题 →</p><p>在收件箱中获取 FOSS Weekly</p><p>一份健康的 Linux 新闻通讯，包含最新版本、相关新闻、技巧和教程、琐事和模因、测验和桌面 Linux 用户的优惠。每周免费。</p><p>一个热衷于开源软件、定制 PC 组装、赛车运动以及探索这个世界无限可能性的书呆子。</p><p>为了保障用户安全，Raspberry Pi OS 放弃预装浏览器，转向每日构建</p><p>忽略 Linux 内核维护者 7 天，你的安全报告将被丢弃</p><p>GKH 删除了一个驱动程序</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/linux-mint-kde-gnome-prototypes/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
