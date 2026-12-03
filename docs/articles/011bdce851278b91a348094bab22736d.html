@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ubuntu 将登陆 RTX Spark 笔记本电脑，提供专用优化镜像 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月03日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>Ubuntu 将登陆 RTX Spark 笔记本电脑，提供专用优化镜像</h1>
+
+  <div class="article-summary">Canonical 为搭载 NVIDIA RTX Spark 芯片的笔记本电脑推出了 Ubuntu 概念镜像，兼容华硕、戴尔、惠普、联想和微星五家厂商的八款机型。该镜像仅供开发者实验和评估使用，不建议用于生产环境。安装需在预装系统上先更新固件并关闭设备加密，再通过 USB 驱动器写入镜像进行安装。</div>
+
+  <div class="article-body"><p>Ubuntu 为 RTX Spark 笔记本电脑提供镜像</p><p>Ubuntu 将登陆 RTX Spark 笔记本电脑，提供专用优化镜像</p><p>该概念镜像兼容来自华硕、戴尔、惠普、联想和微星的八款笔记本电脑。</p><p>Ubuntu 早已不再局限于桌面。它现在拥有面向数据中心的 Ubuntu Server、针对 AWS、Azure 和 Google Cloud 的优化镜像，以及面向物联网设备的 Ubuntu Core。</p><p>但他们并未止步于此；Canonical 现在正将其产品扩展到 NVIDIA 的 RTX Spark 笔记本电脑上。</p><p>Canonical 警告称，该镜像尚未达到生产就绪状态，仅应用于实验和评估目的。</p><p>概念镜像发布</p><p>该镜像让开发者可以直接在硬件上运行 Linux。Canonical 表示，该镜像并非用于生产环境，而是供人们在自有硬件上进行试用和评估。</p><p>该公司建议在做出任何更改前备份数据，并准备好笔记本制造商提供的恢复选项。它还建议保留出厂预装的操作系统。</p><p>已经使用 Ubuntu 配合 CUDA 的开发者应该会对此感到熟悉，因为它与他们已在使用的操作系统和包管理相同。</p><p>这并非首个依赖 Ubuntu 的 Spark 产品。</p><p>NVIDIA DGX Spark 平台的操作系统同样基于 Ubuntu 构建。</p><p>RTX Spark 是一款面向笔记本电脑和紧凑型台式机的超级芯片，结合了 Grace CPU 和 Blackwell GPU，两者共享内存。它有三种版本，在核心数、内存和功耗上有所不同。</p><p>顶配笔记本版本拥有</p><p>最高 128 GB 内存</p><p>最高 32 GB 内存</p><p>桌面版本在核心数和内存上与顶配笔记本版本相同，但额定功耗更高。</p><p>NVIDIA 将顶配笔记本和桌面版本的 AI 性能额定为</p><p>，较低配笔记本版本为</p><p>三款均使用 LPDDR5X 内存，CPU 和 GPU 将其作为单一内存池共享，笔记本版本还额外配备了桌面版本所没有的 NPU。Windows 11 是三款推荐的操操作系统选择。</p><p>也许 Ubuntu 能通过他们的概念镜像改变最后这一点？让我们拭目以待！</p><p>MSI Prestige N16 Flip AI+</p><p>联想 Yoga 9n 二合一</p><p>戴尔 XPS 16 Creator Edition</p><p>安装需从预装操作系统（通常是 Windows 11）开始，先进行固件更新，然后禁用设备加密。</p><p>随后需要将镜像写入 USB 驱动器，然后可以与现有操作系统并行安装。</p><p>RTX Spark 在我们的愿望清单上</p><p>用于本地 AI 基准测试项目。帮助我们实现它？</p><p>喜欢这篇更新？支持独立的 Linux 新闻报道</p><p>It's FOSS 在过去 14 年里一直帮助人们使用 Linux。帮助我们保持独立于大型科技公司。成为 Plus 会员，享受无广告阅读并获得 5 本电子书。</p><p>一次付费，永久享受</p><p>任意金额，无承诺</p><p>跳过 Google 结果中的 AI 垃圾和 SEO 垃圾</p><p>告诉 Google 你偏好 It's FOSS，它会在你搜索时更频繁地展示我们由经验丰富的 Linux 用户创建的 Linux 新闻和教程。只需点击一下。</p><p>设为首选来源</p><p>🐧 玩今天的 Tuxdle——每日 Linux 单词谜题 →</p><p>在收件箱中获取 FOSS Weekly</p><p>一份健康的 Linux 新闻通讯，包含最新发布、相关新闻、技巧和教程、冷知识、表情包、测验和桌面 Linux 用户的优惠。每周免费。</p><p>一个热衷于开源软件、自定义 PC 装机、赛车运动以及探索这个世界无限可能的技术爱好者。</p><p>Proton 为小团队提供免费密码管理器，支持共享保险库</p><p>SlashVibe 在 Kickstarter 上为照看 AI 代理的小屏幕筹集了 19.6 万美元</p><p>Linux Mint 已有 KDE 和 GNOME 版本，但你还不能马上获得</p><p>为保障用户安全，Raspberry Pi OS 移除预装浏览器，转向每日构建</p><p>无视 Linux 内核维护者 7 天，你的安全报告将被丢弃</p><p>成为更好的 Linux 用户</p><p>通过 FOSS Weekly 新闻通讯，学习实用的 Linux 技巧、发现应用程序、探索新发行版，并随时了解 Linux 世界的最新动态</p><p>太好了！你已成功注册。</p><p>欢迎</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/ubuntu-concept-image-rtx-spark/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

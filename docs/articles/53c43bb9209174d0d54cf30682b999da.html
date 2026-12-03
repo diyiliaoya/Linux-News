@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>回顾2026年底的AMD Ryzen AI Max+ Strix Halo：HP ZBook Ultra G1a评测 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月03日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>回顾2026年底的AMD Ryzen AI Max+ Strix Halo：HP ZBook Ultra G1a评测</h1>
+
+  <div class="article-summary">本文回顾了2026年底HP ZBook Ultra G1a笔记本在Linux下的表现，该笔记本搭载AMD Ryzen AI Max+ PRO 395处理器。尽管发布已一年半，其性能依然领先，摄像头在最新Linux发行版下可开箱即用。但受内存和存储价格上涨影响，其售价大幅上涨。文章通过基准测试展示了其性能演变。</div>
+
+  <div class="article-body"><p>回顾2026年底的AMD Ryzen AI Max+ Strix Halo：HP ZBook Ultra G1a评测 - Phoronix</p><p>回顾2026年底的AMD Ryzen AI Max+ Strix Halo：HP ZBook Ultra G1a</p><p>2026年12月3日 下午01:02 EST。</p><p>在Phoronix评测Linux硬件超过22年，鉴于行业创新的持续步伐，产品在发布1年多后仍令人兴奋的情况非常罕见。然而，在当今时代，一个经久不衰的例外是Ryzen AI Max+平台。2025年5月，我评测了搭载Ryzen AI Max+ PRO 395的HP ZBook Ultra G1a，发现它在Linux上提供了令人难以置信的性能。一年半后，它在当今环境中仍然是一款出色的产品。以下是HP ZBook Ultra G1a在2026年底Linux下的表现。</p><p>虽然2025年上半年这款旗舰Strix Halo笔记本首次发布时进行了大量Linux测试，但之后测试停止了，因为惠普在测试后需要收回评测样品。在Phoronix，我们会随着每个新的Ubuntu Linux版本发布或重要的Linux软件更新发布，以及添加新的/更新的基准测试时，对所有笔记本电脑进行重新测试。遗憾的是，我无法从Linux笔记本的角度提供任何关于Strix Halo性能的见解。自2025年下半年以来，新的Linux笔记本评测/基准测试中最常见的读者抱怨之一就是缺乏Strix Halo的数据……众所周知它会领先，但领先多少？尤其是自那时以来英特尔Panther Lake等产品已经发布，还有其他有趣的笔记本上市。但是，当失去硬件访问权限时，随着最新Linux版本和新/更新基准测试进行频繁重新测试并不容易。</p><p>幸运的是，AMD现在意识到了这个空白，最近提出寄给我一台新的ZBook Ultra G1a笔记本，以便我能在Linux上提供全新的视角，并将其用于其他Strix Halo笔记本形式的Linux重新基准测试。我一直在让搭载Ryzen AI Max+ PRO 395的HP ZBook Ultra G1a重新接受Linux基准测试的考验，一年半后它的表现令人难以置信地好。Strix Halo仍然是一款令人难以置信的硅片，HP ZBook Ultra G1a是一款制作精良的笔记本。</p><p>除了仍然提供领先性能外，HP ZBook Ultra G1a现在的另一个好处是网络摄像头开箱即用。最初HP ZBook Ultra G1a的主要限制是网络摄像头在主线Linux内核上无法工作，原因是新的AMD ISP4驱动程序的复杂性尚未合并以及内核中的其他依赖项。现在，如果运行像Ubuntu 26.10这样的现代Linux发行版，网络摄像头可以开箱即用。</p><p>现在，搭载Ryzen AI Max+ PRO 395的HP ZBook Ultra G1a在Linux上提供了无缝且精致的体验。由于Ryzen AI Max+ Gorgon Halo只是Strix Halo的增量升级，而Strix Halo在即将展示的大多数基准测试中都比英特尔酷睿Ultra系列3（Panther Lake）更快，因此一年半后测试一款笔记本仍然对其潜力印象深刻，这很罕见。</p><p>2026年底HP ZBook Ultra G1a的唯一缺点之一是行业范围内的内存和存储价格问题……搭载Ryzen AI Max+ PRO 395、128GB内存的ZBook Ultra G1a旗舰型号的标价为8,250美元，尽管在2025年上半年促销时售价为3000~3500美元。截至撰写本文时，惠普将旗舰G1a型号标价为18,706美元。自首次发布以来标价上涨了1万美元。截至撰写本文时，有一个“网络周特惠”将其价格降至5,898美元。这比2025年上半年看到的促销价高出约2千美元。</p><p>最终，鉴于今年PC组件价格的上涨，这并不太令人惊讶。</p><p>今天的文章中有一些基准测试，考察了HP ZBook Ultra G1a自2025年上半年在U上原始测试以来性能的演变。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/review/hp-zbook-ultra-g1a-2026" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

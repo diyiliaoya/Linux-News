@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SlashVibe在Kickstarter上众筹19.6万美元，推出可照看AI代理的小屏幕 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #10b9811a; color: #10b981;
+    border: 1px solid #10b98130;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月03日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">软件应用</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>SlashVibe在Kickstarter上众筹19.6万美元，推出可照看AI代理的小屏幕</h1>
+
+  <div class="article-summary">SlashVibe是一款带可拆卸控制器的小型桌面显示器，能一目了然地展示Claude Code、Codex等AI代理会话，在需要批准时提醒用户，并将语音转为清晰提示。软件和固件将在设备发货前开源。Kickstarter早鸟价189美元，零售价249美元，预计2027年3月发货。</div>
+
+  <div class="article-body"><p>SlashVibe在Kickstarter上众筹19.6万美元，推出可照看AI代理的小屏幕</p><p>这是一款带可拆卸控制器的小型桌面显示器。它能一目了然地展示你的Claude Code、Codex及其他AI代理会话，在某个代理需要批准时提醒你，并将你的语音转为清晰的提示。软件和固件将在设备发货前开源。</p><p>如果你使用AI代理，你熟悉这套流程。你在Claude Code中启动一个任务，在Codex中启动另一个，然后不断切换标签页查看哪个卡住了、在等你回复“是的，继续”。</p><p>这正是SlashVibe想要解决的问题。它是一款小型桌面设备，自带显示屏和可拆卸手持控制器，由一家人体工学键盘公司的创始人打造，他注意到自己打字越来越少、与AI对话越来越多。</p><p>它并不试图取代你的电脑。可以把它看作一个伴侣，补充你现有的AI工作流。你可以用它监视代理，或用它进行AI辅助的语音笔记。</p><p>团队计划以AGPL-3.0许可证发布其软件和固件，这对我们开源爱好者来说始终是个好消息。</p><p>SlashVibe在Kickstarter上</p><p>处理器/内存/存储：</p><p>暂无相关信息。它是一款USB外设，繁重的工作在你的电脑上完成。</p><p>可拆卸手持控制器，通过2.4GHz无线链路连接显示单元</p><p>凯华超薄型机械开关（1.8毫米行程，52克力），专用语音键，发送/取消操作键</p><p>双轴，每侧2毫米行程</p><p>控制器内置500mAh电池，额定续航20小时</p><p>通过USB-C连接电脑供电和传输数据</p><p>喷砂阳极氧化铝显示外壳和底座；软触感ABS+PC控制器</p><p>组装后尺寸4.13 x 3.52 x 0.82英寸，重9.70盎司</p><p>初期支持macOS和Windows，Linux稍后支持。</p><p>SlashVibe+桌面应用，开放SDK，支持20多种AI代理</p><p>桌面应用、设备固件、通信协议和SDK均采用GNU AGPL-3.0许可证</p><p>零售价249美元，Kickstarter早鸟价189美元</p><p>预计2027年3月发货，全球配送（运费请与SlashVibe确认）。</p><p>SlashVibe定价249美元，但Kickstarter支持者可以189美元获得，节省60美元。</p><p>SlashVibe的理念很简单。你的代理继续在主屏幕上工作，而SlashVibe在其旁边的</p><p>自己的显示屏上展示所有代理会话</p><p>。一眼就能看出什么在运行、什么已完成、什么需要你处理。</p><p>当代理停止并等待输入时，显示屏会更新，设备会</p><p>提醒你</p><p>。你可以直接在设备上查看并批准请求，或跳转到该窗口。需要专注时，你可以关掉声音，这很贴心。</p><p>支持的代理列表很长。</p><p>Claude Code、Codex、GitHub Copilot CLI、Cursor、Gemini CLI、OpenCode、Kiro、Qwen、Kimi</p><p>等均受支持。如果你偏好的工具不在列表中，SDK允许你自己接入。</p><p>语音部分：我的最爱</p><p>SlashVibe的另一半是语音输入。按下专用语音键，它能在100毫秒内准备好录音。由于是专用键，它不会与其他应用中的键盘快捷键冲突。</p><p>它也不只是输出原始转录文本。捆绑软件会去除填充词、修正格式，并学习你的项目和库名称。它还会根据文本用途调整语气：提示词要精确，邮件要润色，聊天消息要随意。</p><p>这是我最喜欢的功能的原因。你可以</p><p>拆下控制器，把它凑近嘴边</p><p>，这样在开放式办公室里也能低声说话。没人需要听到你和AI代理之间的亲密时刻😜</p><p>SlashVibe提供自己的云听写服务，有使用限制的免费计划，付费计划提高限制。如果你更愿意把语音留在本机，也可以指向</p><p>本地语音转文字服务</p><p>。</p><p>我发现Whisper、Parakeet等开放模型足够小且能力足够强，可用于语音转文字。</p><p>语音待办事项捕捉和会议控制（静音、录音、将行动项转为代理任务）也在计划中，但这些</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/slashvibe-crowdfuinding/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
