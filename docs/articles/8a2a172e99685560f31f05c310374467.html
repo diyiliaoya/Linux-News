@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collabora Office for Web 26.04.6.3 发布，附带签名 SBOM 和可自托管的机器翻译 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月04日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>Collabora Office for Web 26.04.6.3 发布，附带签名 SBOM 和可自托管的机器翻译</h1>
+
+  <div class="article-summary">Collabora 发布 Collabora Office for Web 26.04.6.3，每打开文档的服务器内存占用最多降低 55%，并提供机器可读的软件物料清单（SBOM），容器镜像的 SBOM 带电子签名。新增自托管机器翻译服务器，基于 AGPL-3.0 开源项目，可离线运行。Writer 增加审阅模式，Impress 预览幻灯片同步，Calc 改进粘贴跟踪和公式引用高亮。</div>
+
+  <div class="article-body"><p>Collabora Office for Web 26.04.6.3 发布，附带签名 SBOM 和可自托管的机器翻译</p><p>同样，Impress 获得幻灯片同步预览功能，Writer 则新增审阅模式，可启用修订跟踪。</p><p>Collabora 已发布 Collabora Office for Web 26.04.6.3，这是该浏览器端办公套件的一个点版本更新（原名为 Collabora Online），供组织在自己的服务器上托管。</p><p>在此版本中，根据厂商测试，每个打开文档的服务器内存占用最多降低 55%，并提供规范的 SBOM 和自托管翻译。</p><p>软件物料清单以机器可读的形式列出产品内的每个组件，该套件以多种格式提供这些清单，其中容器镜像的清单带有电子签名。</p><p>这些签名进入一个公开日志，任何持有 Collabora 公布密钥的人都可以验证。虽然 Windows 和 macOS 的桌面安装程序尚未附带 SBOM，但 Linux 构建版本已包含 SBOM。2021 年美国第 14028 号行政命令要求提供 SBOM；欧盟《网络弹性法案》要求从 2027 年 12 月起提供 SBOM；德国 BSI 指南 TR-03183-2 规定了 SBOM 必须包含的内容。</p><p>版本中的其他内容</p><p>无论如何，转到编辑器方面，此前的 translate 命令仅支持 DeepL，且需要管理员在服务器上设置后才能使用。但问题是，DeepL 会将文本发送到其云 API，而被禁止与外部服务共享文档的组织没有内置的替代方案。</p><p>现在有了第二个提供商。它是一个基于 AGPL-3.0 的开源翻译服务器，Collabora 提供了在构建时捆绑语言模型的容器镜像。该容器随后可在无网络访问的情况下运行。</p><p>Writer 中新增了审阅模式。选择它会开启修订跟踪，并打开用于接受和拒绝修订的选项卡，文档的其他所有协作者都会收到通知，指明是谁开启了跟踪。</p><p>文档比较现在可以捕获字符和段落的格式更改以及表格内的编辑，并且新增了作为法语语法检查器的工具，与现有工具并列。</p><p>Impress 获得幻灯片同步预览功能，可从另一个演示文稿导入幻灯片并保持与原始文稿的链接。链接的幻灯片在幻灯片导航器中会被标记，并且仅在您选择时更新。</p><p>导入还会决定格式的处理方式。保留原始设计会将源样式一并带入，关闭则允许 Impress 合并两者。</p><p>然后是幻灯片导航器，现在会显示每位协作者正在工作的位置，其头像位于相应幻灯片上。</p><p>文本框也是如此，其他人会看到正在编辑该文本框的人的姓名。如果该人离开，会在短暂倒计时后将文本框交给您，您可以拒绝。</p><p>Calc 现在将粘贴到空单元格的操作记录为修订跟踪，在编辑时以匹配的颜色高亮公式引用，并更快地筛选非常大的电子表格。</p><p>Collabora 已向客户和合作伙伴推出 26.04.6.3，此处未提及的较小更改可在发布说明中找到。</p><p>Collabora Office for Web 26.04.6.3</p><p>喜欢此更新？支持独立的 Linux 新闻报道</p><p>It's FOSS 在过去 14 年里一直帮助人们使用 Linux。帮助我们保持独立于大型科技公司。成为 Plus 会员，享受无广告阅读并获得 5 本电子书。</p><p>一次付费，永久享受</p><p>任意金额，无承诺</p><p>跳过 Google 结果中的 AI 垃圾和 SEO 垃圾</p><p>告诉 Google 您偏好 It's FOSS，当您搜索时，它会更频繁地显示我们由经验丰富的 Linux 用户创建的 Linux 新闻和教程。只需点击一下。</p><p>设为首选来源</p><p>🐧 玩今天的 Tuxdle——每日 Linux 单词谜题 →</p><p>在您的收件箱中获取 FOSS Weekly</p><p>一份健康的 Linux 新闻通讯，包含最新版本、相关新闻、技巧和教程、琐事和梗图、测验以及面向桌面 Linux 用户的优惠。每周免费。</p><p>一个热衷于开源软件、定制 PC 装机、赛车运动和探索的极客</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/collabora-office-web-26-04-6-release/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

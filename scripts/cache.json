@@ -24407,5 +24407,126 @@
     "title_zh": "Wireshark 5.0 开源网络协议分析器重大更新发布",
     "summary_zh": "Wireshark 5.0 开源网络协议分析器现已开放下载，作为一次重大更新，带来了新功能和增强特性。",
     "fulltext_zh": "Wireshark 5.0 开源网络协议分析器现已可供下载，作为一次重大更新，包含新功能和增强特性。\n\n文章《Wireshark 5.0 开源网络协议分析器重大更新发布》首次出现在 9to5Linux 上——未经许可不得转载本文。本 RSS 源面向读者，而非抓取工具。"
+  },
+  "8a2a172e99685560f31f05c310374467": {
+    "id": "8a2a172e99685560f31f05c310374467",
+    "source": "It's FOSS News",
+    "url": "https://itsfoss.com/news/collabora-office-web-26-04-6-release/",
+    "title_en": "Collabora Office for Web 26.04.6.3 Ships With Signed SBOM and Self-Hostable Machine Translation",
+    "summary_en": "Similarly, Impress gets Slide Sync as a preview, and Writer picks up a Review Mode that enables tracked changes.",
+    "pub_date": "Fri, 04 Dec 2026 11:07:56 GMT",
+    "title_zh": "Collabora Office for Web 26.04.6.3 发布，附带签名 SBOM 和可自托管的机器翻译",
+    "summary_zh": "Collabora 发布 Collabora Office for Web 26.04.6.3，每打开文档的服务器内存占用最多降低 55%，并提供机器可读的软件物料清单（SBOM），容器镜像的 SBOM 带电子签名。新增自托管机器翻译服务器，基于 AGPL-3.0 开源项目，可离线运行。Writer 增加审阅模式，Impress 预览幻灯片同步，Calc 改进粘贴跟踪和公式引用高亮。",
+    "fulltext_zh": "Collabora Office for Web 26.04.6.3 发布，附带签名 SBOM 和可自托管的机器翻译\n\n同样，Impress 获得幻灯片同步预览功能，Writer 则新增审阅模式，可启用修订跟踪。\n\nCollabora 已发布 Collabora Office for Web 26.04.6.3，这是该浏览器端办公套件的一个点版本更新（原名为 Collabora Online），供组织在自己的服务器上托管。\n\n在此版本中，根据厂商测试，每个打开文档的服务器内存占用最多降低 55%，并提供规范的 SBOM 和自托管翻译。\n\n软件物料清单以机器可读的形式列出产品内的每个组件，该套件以多种格式提供这些清单，其中容器镜像的清单带有电子签名。\n\n这些签名进入一个公开日志，任何持有 Collabora 公布密钥的人都可以验证。虽然 Windows 和 macOS 的桌面安装程序尚未附带 SBOM，但 Linux 构建版本已包含 SBOM。2021 年美国第 14028 号行政命令要求提供 SBOM；欧盟《网络弹性法案》要求从 2027 年 12 月起提供 SBOM；德国 BSI 指南 TR-03183-2 规定了 SBOM 必须包含的内容。\n\n版本中的其他内容\n\n无论如何，转到编辑器方面，此前的 translate 命令仅支持 DeepL，且需要管理员在服务器上设置后才能使用。但问题是，DeepL 会将文本发送到其云 API，而被禁止与外部服务共享文档的组织没有内置的替代方案。\n\n现在有了第二个提供商。它是一个基于 AGPL-3.0 的开源翻译服务器，Collabora 提供了在构建时捆绑语言模型的容器镜像。该容器随后可在无网络访问的情况下运行。\n\nWriter 中新增了审阅模式。选择它会开启修订跟踪，并打开用于接受和拒绝修订的选项卡，文档的其他所有协作者都会收到通知，指明是谁开启了跟踪。\n\n文档比较现在可以捕获字符和段落的格式更改以及表格内的编辑，并且新增了作为法语语法检查器的工具，与现有工具并列。\n\nImpress 获得幻灯片同步预览功能，可从另一个演示文稿导入幻灯片并保持与原始文稿的链接。链接的幻灯片在幻灯片导航器中会被标记，并且仅在您选择时更新。\n\n导入还会决定格式的处理方式。保留原始设计会将源样式一并带入，关闭则允许 Impress 合并两者。\n\n然后是幻灯片导航器，现在会显示每位协作者正在工作的位置，其头像位于相应幻灯片上。\n\n文本框也是如此，其他人会看到正在编辑该文本框的人的姓名。如果该人离开，会在短暂倒计时后将文本框交给您，您可以拒绝。\n\nCalc 现在将粘贴到空单元格的操作记录为修订跟踪，在编辑时以匹配的颜色高亮公式引用，并更快地筛选非常大的电子表格。\n\nCollabora 已向客户和合作伙伴推出 26.04.6.3，此处未提及的较小更改可在发布说明中找到。\n\nCollabora Office for Web 26.04.6.3\n\n喜欢此更新？支持独立的 Linux 新闻报道\n\nIt's FOSS 在过去 14 年里一直帮助人们使用 Linux。帮助我们保持独立于大型科技公司。成为 Plus 会员，享受无广告阅读并获得 5 本电子书。\n\n一次付费，永久享受\n\n任意金额，无承诺\n\n跳过 Google 结果中的 AI 垃圾和 SEO 垃圾\n\n告诉 Google 您偏好 It's FOSS，当您搜索时，它会更频繁地显示我们由经验丰富的 Linux 用户创建的 Linux 新闻和教程。只需点击一下。\n\n设为首选来源\n\n🐧 玩今天的 Tuxdle——每日 Linux 单词谜题 →\n\n在您的收件箱中获取 FOSS Weekly\n\n一份健康的 Linux 新闻通讯，包含最新版本、相关新闻、技巧和教程、琐事和梗图、测验以及面向桌面 Linux 用户的优惠。每周免费。\n\n一个热衷于开源软件、定制 PC 装机、赛车运动和探索的极客"
+  },
+  "43d0c53fcb701111befd3aa9e95f8385": {
+    "id": "43d0c53fcb701111befd3aa9e95f8385",
+    "source": "It's FOSS News",
+    "url": "https://itsfoss.com/news/openeuler-as-agentic-os/",
+    "title_en": "AI Agents Need an Operating System Designed Around Them",
+    "summary_en": "openEuler is positioning itself as an 'agentic OS', an OS built around how agents execute, reuse context, and recover from mistakes, rather than around how traditional applications run.",
+    "pub_date": "Fri, 04 Dec 2026 08:20:39 GMT",
+    "title_zh": "AI智能体需要一个围绕它们设计的操作系统",
+    "summary_zh": "openEuler正将自身定位为“智能体操作系统”，围绕AI智能体的执行、上下文复用和错误恢复来设计，而非传统应用运行方式。文章分析了传统操作系统在沙箱环境、KV缓存、调度和可观测性/回滚四方面的不足，并介绍了openEuler在快速沙箱启动、KV缓存优化、分层内存系统和安全等方面的技术进展与数据。",
+    "fulltext_zh": "AI智能体需要一个围绕它们设计的操作系统\n\nopenEuler正将自身定位为“智能体操作系统”，一个围绕智能体如何执行、复用上下文以及如何从错误中恢复来构建的操作系统，而非围绕传统应用程序如何运行。\n\n我们已经在It's FOSS上关注openEuler的发展有一段时间了。我把它与Red Hat和openSUSE归为同一类别。它们主要关注企业级市场。开发者也能从它们使用前沿技术的方法中受益。\n\n最近，它们“正在演变为一个智能体操作系统，旨在支持日益分布式计算环境中的新型AI工作负载。”原因是AI的扩展正“从更大的模型转向智能体驱动的执行和系统级智能”。\n\n他们的论断是正确的。Omarchy的成功可以归因于其对AI的关注。而且市场上正在涌现一批将AI智能体置于操作系统核心的新型发行版。我倾向于称它们为AI优先的操作系统。\n\n传统操作系统 vs 智能体操作系统\n\n三十年来，软件适应操作系统。智能体则不然。\n\n智能体会规划、调用工具、写入和删除文件、重试失败的步骤，并跨数分钟甚至数小时携带上下文。它们生命周期长、有状态，而且设计上就具有不可预测性。\n\n传统操作系统存在四个缺口：\n\n智能体需要一个可以快速创建、使用并丢弃的隔离环境。传统容器是为运行数周的服务而设计的，而非为持续数秒的工具调用。当一个智能体会话扩展为数十个并行工具调用时，启动时间就成了瓶颈。\n\n智能体工作负载是一次写入、多次读取。智能体发送给模型的大部分内容是它已经发送过的上下文。复用该上下文（KV缓存）可以节省token。传统操作系统没有KV缓存的概念。\n\n操作系统调度CPU时间和内存页面。它不知道两个请求共享一个长公共前缀，如果在同一节点上处理会便宜得多。缓存命中和缓存未命中的成本可能相差约10倍。通用调度器中没有任何机制能注意到这一点。\n\n智能体会采取行动。它们删除文件、调用外部工具，并遵循可能错误的指令。这就是为什么可观测性和回滚功能在此背景下变得重要。\n\nopenEuler填补空白\n\n在我们报道的openEuler峰会上，社区展示了Euler如何填补传统操作系统留下的空白。\n\n以下统计和数据来自峰会上所做的演讲以及openEuler分享的内容。\n\n社区报告称，10秒内启动了10万个沙箱，单个沙箱的创建和调度在50毫秒内完成。该设计与Kubernetes兼容，并在同一池中混合了Firecracker、Kata、QEMU、runc等多种运行时。增量快照结合共享内存支持秒级回滚。\n\nopenEuler的KV缓存工作结合了共享内存、多端口负载均衡。社区主题演讲报告称，TP99读写延迟比TCP基线低90%，支持超过1000个KV缓存实例，并且该集群的滚动升级可在2分钟内完成且不中断。在SuperPoD规模下，该设计增加了两级缓存：一个300TB的共享内存池和16倍TCP带宽，实现毫秒级检索。\n\n内存系统（而非内存分配器）：分层内存、混合检索和按时间点回滚由无服务器多模型数据库协同处理。社区报告称，token开销降低了50%，回滚时间从5分钟缩短到10秒，通过语义感知的KV缓存协同调度，首token时间改善了20%以上。还报告称，在8MB访问的零拷贝共享上，TP99延迟降低了90%；在长多轮对话中，通过多级缓存协调，首token时间降低了25%–40%，总TPS提高了46%。\n\n安全"
+  },
+  "0b7996a58f26ee30e3475cd28bf671e5": {
+    "id": "0b7996a58f26ee30e3475cd28bf671e5",
+    "source": "DistroWatch",
+    "url": "https://distrowatch.com/13058",
+    "title_en": "Distribution Release: NixOS 26.11",
+    "summary_en": "The DistroWatch news feed is brought to you by TUXEDO COMPUTERS.  The NixOS release managers have announced the availability of NixOS 26.11, the latest stable version of the project's independently-developed Linux distribution built around the Nix package manager. The new version updates GNOME to version 51, GCC to version 16, and LLVM to version 21: \"We are very proud....",
+    "pub_date": "",
+    "title_zh": "发行版发布：NixOS 26.11",
+    "summary_zh": "NixOS 发布最新稳定版 26.11，该发行版基于 Nix 包管理器独立开发。新版本将 GNOME 升级至 51、GCC 升级至 16、LLVM 升级至 21，并带来其他组件更新与改进。",
+    "fulltext_zh": "DistroWatch 新闻源由 TUXEDO COMPUTERS 赞助。NixOS 发行经理已宣布 NixOS 26.11 正式发布，这是该项目基于 Nix 包管理器独立开发的 Linux 发行版的最新稳定版本。新版本将 GNOME 更新至 51 版，GCC 更新至 16 版，LLVM 更新至 21 版：“我们非常自豪……”"
+  },
+  "c9b9bbdf151b4e4012b09ecfd5e91c4a": {
+    "id": "c9b9bbdf151b4e4012b09ecfd5e91c4a",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/WireGuard-v2-Development",
+    "title_en": "WireGuard v2 In Development For Protecting Against AI Advances In Breaking Security",
+    "summary_en": "Due to ongoing concerns around advances in AI potentially breaking modern cryptography standards and affecting cryptographic security at large, WireGuard lead developer Jason Donenfeld confirmed this week that WireGuard v2 is in development...",
+    "pub_date": "Fri, 04 Dec 2026 06:19:19 -0500",
+    "title_zh": "WireGuard v2 正在开发中，以防范 AI 在破解安全方面的进步",
+    "summary_zh": "WireGuard 首席开发者 Jason Donenfeld 确认，由于担心 AI 进步可能破解现代密码学标准，WireGuard v2 正在开发中。他建议用户尽可能使用现有的 256 位预共享密钥选项，并已开始研究更新协议以实现下一代安全。他坦言，使用当前的后量子密码原语设计出保留 WireGuard 所有特性的优雅方案具有挑战性，但密码分析在进步，WireGuard 也将随之发展。",
+    "fulltext_zh": "由于持续担心 AI 的进步可能破解现代密码学标准并广泛影响密码学安全，WireGuard 首席开发者 Jason Donenfeld 本周确认，WireGuard v2 正在开发中。\n\n在本周的邮件列表帖子中，Donenfeld 首先鼓励 WireGuard 用户在可能的情况下利用现有的 256 位预共享密钥选项。使用 256 位预共享密钥选项，尤其是如果密钥通过安全离线方式共享，将很难攻破 WireGuard。\n\n着眼于未来，Donenfeld 已经在规划 WireGuard v2 以实现下一代安全。目前关于 WireGuard v2 的细节很少，但它已在筹备中：\n\n“展望未来，我已经开始研究为 WireGuard v2 更新协议。这不是邀请大家‘在邮件列表帖子里一起设计它’之类的。相反，这是为了告知你们事情正在推进中。如你所知，WireGuard 是围绕‘版本化密码学’设计的。看起来随着事物被攻破，我们需要推出新的原语和新想法，能够在需要时递增版本是件好事。当事物被攻破时（好吧，希望是在事物被攻破之前），我们将推出新软件，就像修复其他所有软件问题一样。\n\n不过我应该坦率地说——使用当前这批后量子密码原语，想出真正优雅且能保留我们所知所爱的 WireGuard 所有特性的方案，确实具有挑战性（尽管希望并非不可能）。椭圆曲线密码学确实处于一个符合人体工程学的甜蜜点，我们将不得不告别它。但事情就是这样。密码分析在进步，WireGuard 也将如此。”\n\nJason 的完整帖子可在 WireGuard 邮件列表上阅读。我们将看看未来 WireGuard v2 会带来什么。"
+  },
+  "46416d188f839ad923765867f94c1756": {
+    "id": "46416d188f839ad923765867f94c1756",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Mir-2.32-Released",
+    "title_en": "Mir 2.32 Allows Customizing Server-Side Decorations",
+    "summary_en": "Mir 2.32 released on Thursday for this library maintained by Canonical for developing Wayland shells. The notable feature with this new release is support for customizing server-side decorations...",
+    "pub_date": "Fri, 04 Dec 2026 06:11:22 -0500",
+    "title_zh": "Mir 2.32 允许自定义服务器端装饰",
+    "summary_zh": "Mir 2.32 于周四发布，这是由 Canonical 维护的用于开发 Wayland 合成器的库。新版本的显著特性是支持自定义服务器端装饰，用户可通过 Mir 配置文件调整颜色和度量参数，包括标题栏高度、边框宽度、按钮宽度、圆角半径、标题字体高度等。此外还包含 Miroil 更新、原子 KMS 改进及其他变更。",
+    "fulltext_zh": "Mir 2.32 允许自定义服务器端装饰\n发布于 2026 年 12 月 4 日上午 06:11（美国东部时间）。\n\nMir 2.32 于周四发布，这是由 Canonical 维护的用于开发 Wayland 合成器的库。这个新版本的显著特性是支持自定义服务器端装饰。\n\nMir 2.32 现在允许用户自定义服务器端装饰的外观。颜色和度量等参数均可调整。度量参数包括标题栏高度、边框宽度、标题栏按钮宽度、圆角半径、标题字体高度等。按钮颜色可针对不同事件进行调整，所有这些均可通过 Mir 配置文件完成。\n\n有关 Mir 新服务器端装饰自定义功能的更多细节，可通过以下链接查看。\n\nMir 2.32 还引入了多项 Miroil 更新、原子 KMS 改进以及其他各种变更。Mir v2.32 的全部细节可通过以下链接查看。\n\nUbuntu 概念 ISO 为 NVIDIA RTX Spark 系统发布\nUbuntu 27.04 快照 1 发布供测试\nUbuntu 概述其 AI 驱动的新方式与 Ubuntu 桌面交互的计划\nUbuntu 26.10 开始推出 upki 证书吊销支持\nUbuntu 推进拆分 Linux-Firmware、HWE 选项的计划\nUbuntu 27.04 “Tenacious T-Rex” 开放开发\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他。\n\n提醒：黑色星期五优惠及今年不幸的广告网络状况\nLinux 7.5 将引入内核内 QUIC 实现\nAI 生成、逆向工程的 NVDRIVER v0.1 发布，目标远大\nLinux 因 AI/LLM 噪音而移除最后一批 1980 年代 VersaModular Eurocard “VME” vme_user 代码\nGNU Linux-Libre 庆祝旧款 802.11 b/g WiFi 芯片组的逆向工程固件\nOmarchy 4.6-RC1 发布，带来更多本地 AI 集成及自有文件管理器\nLinux 7.4-rc5 发布：“又一个巨大的 RC”，伴随所有 AI 活动\n看起来 AI Agent Skills 将提交给 Linux 7.5\n同时享受无广告浏览、\n单页文章查看\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "6ad5bc153d3d42f460a18d453c6c049a": {
+    "id": "6ad5bc153d3d42f460a18d453c6c049a",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/AMD-Zen-6-No-VMScape",
+    "title_en": "New Linux Patch Confirms AMD Zen 6 CPUs Not Affected By VMScape",
+    "summary_en": "A new patch floated to the Linux kernel mailing list confirms AMD Zen 6 processors are not affected by the VMScape virtualization security vulnerability and thus no mitigation necessary...",
+    "pub_date": "Fri, 04 Dec 2026 06:03:31 -0500",
+    "title_zh": "新Linux补丁确认AMD Zen 6 CPU不受VMScape影响",
+    "summary_zh": "Linux内核邮件列表收到新补丁，确认AMD Zen 6处理器不受VMScape虚拟化安全漏洞影响，无需缓解措施。VMScape是去年公开的跨虚拟化Spectre BTI漏洞，可导致恶意虚拟机从宿主用户空间管理程序泄露敏感数据，AMD Zen 1至Zen 5及多代英特尔CPU均受影响。补丁指出Zen 6凭借新的BTB CTX隔离特性免疫该漏洞，该特性也有助于抵御SRSO漏洞。Linux 7.4已加入BTB CTX隔离支持，并将具备该特性的CPU标记为不受VMScape影响。",
+    "fulltext_zh": "新Linux补丁确认AMD Zen 6 CPU不受VMScape影响 - Phoronix\n新Linux补丁确认AMD Zen 6 CPU不受VMScape影响\n发布于2026年12月4日06:03 AM EST。\n\n一份提交至Linux内核邮件列表的新补丁确认，AMD Zen 6处理器不受该虚拟化安全漏洞影响，因此无需采取缓解措施。\n\nVMScape于去年公开，是一种跨虚拟化Spectre BTI漏洞，可导致恶意虚拟机从宿主用户空间管理程序泄露敏感数据。已知AMD Zen 1至Zen 5处理器以及多代英特尔CPU均受影响。\n\n周四发布至Linux内核邮件列表的补丁确认，得益于新的BTB CTX隔离特性，AMD Zen 6 CPU不受VMScape影响。BTB CTX隔离也有助于抵御SRSO漏洞。\n\nLinux 7.4加入了BTB CTX隔离支持，将所有具备BTB CTX隔离的CPU（即Zen 6）标记为不受VMScape影响，因此无需额外缓解措施。\n\n我们将观察该补丁是被纳入Linux v7.5合并窗口，还是作为当前v7.4周期的修复提交。\n\n实验性HRX Loom后端登陆Lemonade 2026.49，实现更快的AI\nAMD发布GAIA 0.27，包含gaiacpp作为Python代码的轻量级替代方案\nZenSMU提供用于AMD Ryzen监控/调校的Rust CLI/TUI和GUI\n基准测试FRED在AMD Zen 6上的性能优势\nAMDXDNA驱动达到1.0版本，Ryzen AI NPU10和NPU11即将登陆Linux 7.5\nUnsloth Desktop现已支持使用AMD Ryzen AI NPU——包括在Linux上\nMichael Larabel是Phoronix.com的主要作者，于2004年创立该网站，专注于丰富Linux硬件体验。Michael已撰写超过20,000篇文章，涵盖Linux硬件支持状况、Linux性能、图形驱动及其他主题。Michael还是Phoronix Test Suite、Phoromatic和OpenBenchmarking.org自动化基准测试软件的首席开发者。可通过以下方式关注他：\n提醒：黑色星期五优惠及今年不幸的广告网络状况\nLinux 7.5将引入内核内QUIC实现\nAI生成、逆向工程的NVDRIVER v0.1发布，目标远大\nLinux因AI/LLM噪音弃用最后一批1980年代VersaModular Eurocard“VME”vme_user代码\nGNU Linux-Libre庆祝为旧款802.11 b/g WiFi芯片组实现逆向工程固件\nOmarchy 4.6-RC1发布，带来更多本地AI集成及自有文件管理器\nLinux 7.4-rc5发布：“又一个巨大的RC”，伴随所有AI活动\n看起来AI代理技能将提交至Linux 7.5\n同时享受无广告浏览、\n单页文章查看\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "d104fcd4e60c50811c82062121e87745": {
+    "id": "d104fcd4e60c50811c82062121e87745",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/The-Ur-Project-Takes-Shape",
+    "title_en": "The Ur Project Begins Taking Shape For Linux Distro Led By Former Intel Clear Linux Dev",
+    "summary_en": "Back in August was the announcement of The Ur Project as a new Linux distro being crafted by a former Intel Clear Linux architect. In the few months since the project began, it's beginning to take shape with more functionality being established...",
+    "pub_date": "Fri, 04 Dec 2026 05:44:11 -0500",
+    "title_zh": "前英特尔 Clear Linux 开发者领导的 Linux 发行版 Ur 项目初具规模",
+    "summary_zh": "由前英特尔 Clear Linux 架构师 Auke Kok 领导的 Ur 项目正在逐步成形。其滚动发行版 Sandcastle 已进入生产模式，并在软件栈中启用了链接时优化（LTO）和按配置优化（PGO），同时推出了用于检查系统已知安全漏洞的命令。该项目旨在构建一个软件栈，让用户和组织能够构建自己的安全发行版。",
+    "fulltext_zh": "早在今年八月，就宣布了 The Ur Project 作为一个新的 Linux 发行版，由一位前英特尔 Clear Linux 架构师打造。自项目启动以来的几个月里，它开始初具规模，建立了更多功能。\n\n曾参与 Clear Linux 的前英特尔工程师 Auke Kok 一直在牵头 The Ur Project，旨在构建一个 Linux 发行版的软件栈，同时也能让用户/组织构建他们自己的安全发行版。过去几周里，所有代码和构建镜像一直在持续产出，Sandcastle 作为他们的滚动发行版逐渐成形。Sandcastle 现在被认为已进入生产模式。\n\nThe Ur Project 近期的一些进展包括：在性能合理的软件栈中启用编译器链接时优化（LTO），开始在仓库中合理的地方启用按配置优化（PGO），以及其他调优。\n\nThe Ur Project 还发布了一个命令，允许用户检查自己系统中已知的安全漏洞。\n\n很高兴看到 The Ur Project 开始成形。这个创造在 2027 年将走向何方，值得关注。对这个 Linux 发行版工作感兴趣的人可以在以下网址了解更多。\n\nAlpine Linux 3.25 发布，搭载 Linux 7.3 内核，默认 PostgreSQL 19\n\nOmarchy 4.6-rc2 现在加密所有新安装并带来游戏优化\n\nAI 驱动的 Haiku OS 分支正在开发 Vulkan 支持\n\nArmbian 现在提供搭载 Hyprland 的“代理桌面”版本\n\nLinux Mint 27 Beta 发布，带来新应用和完整 Wayland 支持\n\nOmarchy 4.6-RC1 发布，更多本地 AI 集成，自带文件管理器\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动和其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。他可以通过以下方式关注。\n\n提醒：黑色星期五优惠与今年不幸的广告网络状况\n\nLinux 7.5 将引入内核内 QUIC 实现\n\nAI 生成、逆向工程的 NVDRIVER v0.1 发布，目标远大\n\nLinux 因 AI/LLM 噪音而放弃最后一批 1980 年代的 VersaModular Eurocard “VME” vme_user 代码\n\nGNU Linux-Libre 庆祝旧 802.11 b/g WiFi 芯片组的逆向工程固件\n\nOmarchy 4.6-RC1 发布，更多本地 AI 集成，自带文件管理器\n\nLinux 7.4-rc5 发布：“又一个巨大的 RC”，伴随所有 AI 活动\n\n看起来 AI 代理技能将提交给 Linux 7.5\n\n同时拥有无广告浏览、单页文章查看、法律免责声明、隐私政策、Cookie\n\n版权所有 © 2004 - 2026，所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "89ff950dc39a7bff4a618b0703e9ffcd": {
+    "id": "89ff950dc39a7bff4a618b0703e9ffcd",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/AWS-Core-Scheduling-Beyond-SMT",
+    "title_en": "Amazon Looks To Expand Linux's Core Scheduling To Fend Off More Side Channel Attacks",
+    "summary_en": "The Linux kernel for several years now has supported the notion of core scheduling to address security issues around SMT/HT. With core scheduling up to now it's been focused on ensuring only trusted tasks can share a core with the SMT sibling and that any distrusted tasks are not simultaneously sharing a core via an SMT sibling. Amazon/AWS is now working on expanding the core scheduling to additional considerations for better isolating tasks in light of ongoing CPU side channel security concerns",
+    "pub_date": "Thu, 03 Dec 2026 20:29:14 -0500",
+    "title_zh": "亚马逊希望扩展Linux核心调度以抵御更多侧信道攻击",
+    "summary_zh": "亚马逊工程师提交补丁，将Linux核心调度的隔离单元从SMT兄弟集扩展到共享L2缓存的CPU集群。新处理器可能在无SMT的情况下让两个核心共享L2缓存，从而暴露跨核侧信道。该系列补丁将核心调度泛化为可配置隔离单元，并添加对x86集群单元的支持，以限制同cookie任务共驻，缓解基于缓存的侧信道攻击。",
+    "fulltext_zh": "多年来，Linux内核一直支持核心调度（core scheduling）的概念，以解决围绕SMT/HT的安全问题。迄今为止，核心调度一直专注于确保只有受信任的任务才能与SMT兄弟核心共享一个核心，并且任何不受信任的任务都不会通过SMT兄弟核心同时共享一个核心。亚马逊/AWS现在正致力于扩展核心调度，纳入更多考量，以便在持续存在的CPU侧信道安全担忧下更好地隔离任务。\n\n核心调度在允许服务器上保持同时多线程/超线程启用方面效果良好，这些服务器运行不受信任的任务/多用户环境，并确保互不信任的任务被隔离到独立的CPU核心上。\n\n在亚马逊工程师Ahmed Abdelraoof今天发出的补丁中，核心调度将被扩展，以确保围绕共享L2缓存的CPU核心也实现隔离。因此，对于互不信任的任务，隔离效果更好，但根据处理器的缓存拓扑，CPU核心选择选项会更少。\n\n“核心调度通过从不在共享微架构状态的CPU上同时运行互不信任的任务来隔离它们。如今，隔离单元硬连线到SMT兄弟集。\n\n新处理器可以在成对核心之间共享L2缓存，同时完全不提供SMT。在这种情况下，SMT兄弟集缩减为单个CPU，因此核心调度没有可隔离的对象，而共享的L2则在上一层级暴露了同一类侧信道。\n\n本系列将核心调度泛化为可配置的隔离单元，并添加对集群单元的支持，在x86上，集群单元是共享L2的CPU集合。两类侧信道推动了这一工作：\n\n- 基于缓存的信道（Prime+Probe及其同类）：如果攻击者和受害者可以在少量核心间共享L2的核心上共运行，则存在可靠的跨核信道。将每个集群限制为同cookie共驻可消除该并发前提条件。跨越上下文切换的攻击仍不在范围内，正如SMT核心调度一样。\n\n- 频域信道：一个核心的活动会调制整个集群观察到的时钟，从而在没有任何缓存流量情况下泄露信息。本系列不尝试缓解该类攻击；这是未来工作。”\n\n针对Linux核心调度的L2缓存隔离已在内核邮件列表上发布以供审查。"
+  },
+  "a843ebe91f56e676db5f93fd50be7db5": {
+    "id": "a843ebe91f56e676db5f93fd50be7db5",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/calibre-9-20-open-source-e-book-manager-released-with-many-new-features",
+    "title_en": "Calibre 9.20 Open-Source E-Book Manager Released with Many New Features",
+    "summary_en": "Calibre 9.20 open-source e-book manager is now available for download with page turn animations in paged mode, support for searchable PDFs created by OCR programs, and more. \nThe post Calibre 9.20 Open-Source E-Book Manager Released with Many New Features appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Fri, 04 Dec 2026 04:58:23 +0000",
+    "title_zh": "Calibre 9.20 开源电子书管理器发布，带来众多新功能",
+    "summary_zh": "Calibre 9.20 开源电子书管理器现已开放下载，新增分页模式下的翻页动画、支持 OCR 程序生成的可搜索 PDF 等多项功能。",
+    "fulltext_zh": "Calibre 9.20 开源电子书管理器现已可供下载，新增分页模式下的翻页动画、支持 OCR 程序生成的可搜索 PDF 等更多功能。\n\n文章《Calibre 9.20 开源电子书管理器发布，带来众多新功能》首发于 9to5Linux——未经许可请勿转载本文。本 RSS 源面向读者，而非抓取程序。"
+  },
+  "cf2a3ff714d2609dec778b36b44389b7": {
+    "id": "cf2a3ff714d2609dec778b36b44389b7",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/hp-linux-imaging-and-printing-hplip-3-26-10-adds-support-for-ubuntu-26-04-lts",
+    "title_en": "HP Linux Imaging and Printing (HPLIP) 3.26.10 Adds Support for Ubuntu 26.04 LTS",
+    "summary_en": "HP Linux Imaging and Printing (HPLIP) 3.26.10 drivers are now available for download with support for the Ubuntu 26.04 LTS distribution, as well as new HP printers.\nThe post HP Linux Imaging and Printing (HPLIP) 3.26.10 Adds Support for Ubuntu 26.04 LTS appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Thu, 03 Dec 2026 23:39:44 +0000",
+    "title_zh": "HP Linux Imaging and Printing (HPLIP) 3.26.10 新增对 Ubuntu 26.04 LTS 的支持",
+    "summary_zh": "HPLIP 3.26.10 驱动现已发布，新增对 Ubuntu 26.04 LTS 发行版的支持，并加入多款新型 HP 打印机兼容性。用户可下载更新以获得更广泛的硬件适配和系统兼容性。",
+    "fulltext_zh": "HP Linux Imaging and Printing (HPLIP) 3.26.10 驱动现已可供下载，新增对 Ubuntu 26.04 LTS 发行版的支持，以及多款新型 HP 打印机。\n\n本文首发于 9to5Linux——未经许可请勿转载。本 RSS 源面向读者，而非抓取工具。"
+  },
+  "30796e9ec2f264a1c0a4cf1cbae9f08c": {
+    "id": "30796e9ec2f264a1c0a4cf1cbae9f08c",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/alpine-linux-3-25-is-out-with-linux-7-3-gnome-51-kde-plasma-6-8-and-cosmic-1-12",
+    "title_en": "Alpine Linux 3.25 Is Out with Linux 7.3, GNOME 51, KDE Plasma 6.8, and COSMIC 1.12",
+    "summary_en": "Alpine Linux 3.25 distribution is now available for download with GNOME 51, KDE Plasma 6.8, COSMIC 1.12, and Linux kernel 7.3. Here’s what’s new!\nThe post Alpine Linux 3.25 Is Out with Linux 7.3, GNOME 51, KDE Plasma 6.8, and COSMIC 1.12 appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Thu, 03 Dec 2026 23:19:12 +0000",
+    "title_zh": "Alpine Linux 3.25 发布，搭载 Linux 7.3、GNOME 51、KDE Plasma 6.8 和 COSMIC 1.12",
+    "summary_zh": "Alpine Linux 3.25 正式发布，带来多项重大更新：Linux 内核升级至 7.3，桌面环境提供 GNOME 51、KDE Plasma 6.8 和 COSMIC 1.12 等新版本。该版本现已开放下载，为用户带来最新的内核与桌面体验。",
+    "fulltext_zh": "Alpine Linux 3.25 发行版现已开放下载，搭载 GNOME 51、KDE Plasma 6.8、COSMIC 1.12 以及 Linux 内核 7.3。以下是新特性介绍！\n\n文章《Alpine Linux 3.25 发布，搭载 Linux 7.3、GNOME 51、KDE Plasma 6.8 和 COSMIC 1.12》首发于 9to5Linux——未经许可请勿转载本文。本 RSS 源面向读者，而非抓取程序。"
   }
 }

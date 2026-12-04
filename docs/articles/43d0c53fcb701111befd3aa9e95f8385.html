@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI智能体需要一个围绕它们设计的操作系统 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #10b9811a; color: #10b981;
+    border: 1px solid #10b98130;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月04日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">软件应用</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>AI智能体需要一个围绕它们设计的操作系统</h1>
+
+  <div class="article-summary">openEuler正将自身定位为“智能体操作系统”，围绕AI智能体的执行、上下文复用和错误恢复来设计，而非传统应用运行方式。文章分析了传统操作系统在沙箱环境、KV缓存、调度和可观测性/回滚四方面的不足，并介绍了openEuler在快速沙箱启动、KV缓存优化、分层内存系统和安全等方面的技术进展与数据。</div>
+
+  <div class="article-body"><p>AI智能体需要一个围绕它们设计的操作系统</p><p>openEuler正将自身定位为“智能体操作系统”，一个围绕智能体如何执行、复用上下文以及如何从错误中恢复来构建的操作系统，而非围绕传统应用程序如何运行。</p><p>我们已经在It's FOSS上关注openEuler的发展有一段时间了。我把它与Red Hat和openSUSE归为同一类别。它们主要关注企业级市场。开发者也能从它们使用前沿技术的方法中受益。</p><p>最近，它们“正在演变为一个智能体操作系统，旨在支持日益分布式计算环境中的新型AI工作负载。”原因是AI的扩展正“从更大的模型转向智能体驱动的执行和系统级智能”。</p><p>他们的论断是正确的。Omarchy的成功可以归因于其对AI的关注。而且市场上正在涌现一批将AI智能体置于操作系统核心的新型发行版。我倾向于称它们为AI优先的操作系统。</p><p>传统操作系统 vs 智能体操作系统</p><p>三十年来，软件适应操作系统。智能体则不然。</p><p>智能体会规划、调用工具、写入和删除文件、重试失败的步骤，并跨数分钟甚至数小时携带上下文。它们生命周期长、有状态，而且设计上就具有不可预测性。</p><p>传统操作系统存在四个缺口：</p><p>智能体需要一个可以快速创建、使用并丢弃的隔离环境。传统容器是为运行数周的服务而设计的，而非为持续数秒的工具调用。当一个智能体会话扩展为数十个并行工具调用时，启动时间就成了瓶颈。</p><p>智能体工作负载是一次写入、多次读取。智能体发送给模型的大部分内容是它已经发送过的上下文。复用该上下文（KV缓存）可以节省token。传统操作系统没有KV缓存的概念。</p><p>操作系统调度CPU时间和内存页面。它不知道两个请求共享一个长公共前缀，如果在同一节点上处理会便宜得多。缓存命中和缓存未命中的成本可能相差约10倍。通用调度器中没有任何机制能注意到这一点。</p><p>智能体会采取行动。它们删除文件、调用外部工具，并遵循可能错误的指令。这就是为什么可观测性和回滚功能在此背景下变得重要。</p><p>openEuler填补空白</p><p>在我们报道的openEuler峰会上，社区展示了Euler如何填补传统操作系统留下的空白。</p><p>以下统计和数据来自峰会上所做的演讲以及openEuler分享的内容。</p><p>社区报告称，10秒内启动了10万个沙箱，单个沙箱的创建和调度在50毫秒内完成。该设计与Kubernetes兼容，并在同一池中混合了Firecracker、Kata、QEMU、runc等多种运行时。增量快照结合共享内存支持秒级回滚。</p><p>openEuler的KV缓存工作结合了共享内存、多端口负载均衡。社区主题演讲报告称，TP99读写延迟比TCP基线低90%，支持超过1000个KV缓存实例，并且该集群的滚动升级可在2分钟内完成且不中断。在SuperPoD规模下，该设计增加了两级缓存：一个300TB的共享内存池和16倍TCP带宽，实现毫秒级检索。</p><p>内存系统（而非内存分配器）：分层内存、混合检索和按时间点回滚由无服务器多模型数据库协同处理。社区报告称，token开销降低了50%，回滚时间从5分钟缩短到10秒，通过语义感知的KV缓存协同调度，首token时间改善了20%以上。还报告称，在8MB访问的零拷贝共享上，TP99延迟降低了90%；在长多轮对话中，通过多级缓存协调，首token时间降低了25%–40%，总TPS提高了46%。</p><p>安全</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/openeuler-as-agentic-os/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
