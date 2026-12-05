@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TideMail：一款不像终端应用的终端邮件客户端 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月05日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">OMG! Ubuntu</span>
+  </div>
+
+  <h1>TideMail：一款不像终端应用的终端邮件客户端</h1>
+
+  <div class="article-summary">TideMail 是一款用 Go 编写的开源终端邮件客户端，提供清晰的分屏 TUI，将账户、标签、邮件和阅读窗格集中在一个视图中。它支持多账户、统一收件箱、桌面通知、标签、搜索、稍后处理、草稿、撤销发送等功能，并可选配 AI 功能（默认关闭）。可通过向导轻松添加 Gmail、Outlook 等账户，支持键盘和鼠标操作，还可在支持图形的终端中显示邮件图片。</div>
+
+  <div class="article-body"><p>TideMail 是一款终端邮件客户端，但用起来却不像终端应用 - OMG! Ubuntu</p><p>我们大多数人不会选择在终端里阅读邮件，但一款新的开源邮件客户端 TideMail 却为这种做法提供了有力的理由。而且：你也不用浪费一个周末去编辑配置文件才能让它运行起来。</p><p>TideMail 拥有清晰的分屏 TUI，将一切——账户、标签、邮件和阅读窗格——集中在一个视图中展示。你无需在多个独立视图之间切换，也不需要运行额外命令。</p><p>它可以完全通过键盘使用，但也支持鼠标输入。由于 TUI 的布局类似传统桌面邮件应用，我的肌肉记忆对此很满意，因为我会本能地尝试点击来选择项目——在这里，我可以做到。</p><p>TideMail 的 TUI 很对味</p><p>它甚至能发送桌面通知</p><p>TideMail 用 Go 编写，出自 Allie Bayless 之手。冷知识爱好者可能想知道，她曾是 1980 年代 Elm 原始开发团队的成员。在重新燃起对基于终端的界面的喜爱后，她（和一个 AI 编码工具）着手打造了这款应用。</p><p>像任何优秀的邮件客户端一样，TideMail 支持多个账户，提供独立和统一收件箱视图。一个简单的向导让添加 Gmail、Yahoo、iCloud、Outlook 和自定义 IMAP 邮件服务器变得轻而易举（我用一个 Vivaldi 网页邮箱账户进行了测试）。</p><p>账户可以随时手动刷新以检查新邮件，也可以按设定的同步间隔自动检查。巧妙的是，尽管这是一个终端客户端，它仍能发送新邮件的桌面通知（带有标记已读、删除等操作），并在 dock 图标上显示未读计数徽章。</p><p>它还支持标签、搜索、稍后处理、草稿等功能。有大量快捷键可供探索，用于访问仅未读过滤、一个简洁的（本地）标签模式等。</p><p>邮件中的图片怎么办？如果你在支持图形显示的终端中运行 TideMail（比如 Kitty 那样），你可以按需按 I 键在终端内查看图片（你也可以批准某个发件人，让其图片自动加载）。</p><p>你可以自定义外观——有多种主题——并通过 TUI 设置面板配置应用的工作方式。记得在更改后按 S 保存，因为如果你只是按 Esc 退出，更改不会生效。</p><p>撰写窗口（按 C）是模态的，但可以全屏显示。它显示常用字段（主题、抄送等），允许你附加文件（打开桌面的文件选择器）、保存草稿以及安排邮件稍后发送。</p><p>不小心发错了？它支持撤销发送，只需在发送后几秒内按 U 即可。说到错误，它还包含拼写检查选项，但需要手动启用后才能使用。</p><p>AI 功能包含在内，但可选</p><p>TideMail 有 AI 的一面（当然有）。面向用户的功能默认全部关闭，但你可以设置并输入 OpenAI 等的 API 密钥，或将其连接到本地 Ollama 服务器。</p><p>AI 功能可以执行诸如提供邮件摘要、分类邮件以及对您撰写的内容进行语法检查等操作。</p><p>对于想要通过脚本或更可能是代理输入来接入 TideMail 的人，还提供了 API。</p><p>我没有尝试任何 AI 功能，所以我无法评价其效果如何。</p><p>比现有的终端邮件应用更好吗？</p><p>各种其他功能</p><p>终端邮件客户端当然不是新鲜事物。Mutt、Alpine 等都有其拥趸。由于我只浅尝过基于文本的邮件工具，我不敢说 TideMail 与它们相比如何。</p><p>我可以说，作为一个不使用这类工具的人，我确实能看到自己使用像这样的工具（如果我没有牢牢绑定在出色的 Fastmail 网页界面上）。事实上，当我本来就在终端中工作时，只需一个简单命令就能使用它，摩擦更小。</p><p>对于那些想知道资源占用的人：TideMail 在我的系统上后台运行时占用超过 200MB（启动时只有约 80MB，但会膨胀）。不过，我的邮件数据库并不是特别大。</p><p>注意：如果你打开像 GNOME 系统监视器这样的 GUI 系统监视器，看到 TideMail 使用 500MB 以上，请记住这个数字加上了终端模拟器的资源使用——而且终端模拟器可不像以前那么轻量了！</p><p>在 Ubuntu 上安装 TideMail</p><p>在 Ubuntu 上</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.omgubuntu.co.uk/2026/12/tidemail-terminal-email-client" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

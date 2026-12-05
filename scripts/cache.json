@@ -24528,5 +24528,170 @@
     "title_zh": "Alpine Linux 3.25 发布，搭载 Linux 7.3、GNOME 51、KDE Plasma 6.8 和 COSMIC 1.12",
     "summary_zh": "Alpine Linux 3.25 正式发布，带来多项重大更新：Linux 内核升级至 7.3，桌面环境提供 GNOME 51、KDE Plasma 6.8 和 COSMIC 1.12 等新版本。该版本现已开放下载，为用户带来最新的内核与桌面体验。",
     "fulltext_zh": "Alpine Linux 3.25 发行版现已开放下载，搭载 GNOME 51、KDE Plasma 6.8、COSMIC 1.12 以及 Linux 内核 7.3。以下是新特性介绍！\n\n文章《Alpine Linux 3.25 发布，搭载 Linux 7.3、GNOME 51、KDE Plasma 6.8 和 COSMIC 1.12》首发于 9to5Linux——未经许可请勿转载本文。本 RSS 源面向读者，而非抓取程序。"
+  },
+  "b0a3ec21a8afc98e376b3c3fa7a94c27": {
+    "id": "b0a3ec21a8afc98e376b3c3fa7a94c27",
+    "source": "OMG! Ubuntu",
+    "url": "https://www.omgubuntu.co.uk/2026/12/tidemail-terminal-email-client",
+    "title_en": "TideMail is a terminal email client that doesn’t feel like one",
+    "summary_en": "Most of us wouldn&#8217;t choose to read our email in a terminal but TideMail, a new open source mail client, makes a solid case for doing it. And no: you won&#8217;t waste a weekend editing config files to get it up and running either. TideMail has a clear, split-pane TUI that puts everything, accounts, labels, messages and reading pane, one show in one view. You don&#8217;t flit between separate views or need to run additional commands. It can be used entirely from the keyboard, but it does su",
+    "pub_date": "Fri, 04 Dec 2026 18:13:14 +0000",
+    "title_zh": "TideMail：一款不像终端应用的终端邮件客户端",
+    "summary_zh": "TideMail 是一款用 Go 编写的开源终端邮件客户端，提供清晰的分屏 TUI，将账户、标签、邮件和阅读窗格集中在一个视图中。它支持多账户、统一收件箱、桌面通知、标签、搜索、稍后处理、草稿、撤销发送等功能，并可选配 AI 功能（默认关闭）。可通过向导轻松添加 Gmail、Outlook 等账户，支持键盘和鼠标操作，还可在支持图形的终端中显示邮件图片。",
+    "fulltext_zh": "TideMail 是一款终端邮件客户端，但用起来却不像终端应用 - OMG! Ubuntu\n\n我们大多数人不会选择在终端里阅读邮件，但一款新的开源邮件客户端 TideMail 却为这种做法提供了有力的理由。而且：你也不用浪费一个周末去编辑配置文件才能让它运行起来。\n\nTideMail 拥有清晰的分屏 TUI，将一切——账户、标签、邮件和阅读窗格——集中在一个视图中展示。你无需在多个独立视图之间切换，也不需要运行额外命令。\n\n它可以完全通过键盘使用，但也支持鼠标输入。由于 TUI 的布局类似传统桌面邮件应用，我的肌肉记忆对此很满意，因为我会本能地尝试点击来选择项目——在这里，我可以做到。\n\nTideMail 的 TUI 很对味\n\n它甚至能发送桌面通知\n\nTideMail 用 Go 编写，出自 Allie Bayless 之手。冷知识爱好者可能想知道，她曾是 1980 年代 Elm 原始开发团队的成员。在重新燃起对基于终端的界面的喜爱后，她（和一个 AI 编码工具）着手打造了这款应用。\n\n像任何优秀的邮件客户端一样，TideMail 支持多个账户，提供独立和统一收件箱视图。一个简单的向导让添加 Gmail、Yahoo、iCloud、Outlook 和自定义 IMAP 邮件服务器变得轻而易举（我用一个 Vivaldi 网页邮箱账户进行了测试）。\n\n账户可以随时手动刷新以检查新邮件，也可以按设定的同步间隔自动检查。巧妙的是，尽管这是一个终端客户端，它仍能发送新邮件的桌面通知（带有标记已读、删除等操作），并在 dock 图标上显示未读计数徽章。\n\n它还支持标签、搜索、稍后处理、草稿等功能。有大量快捷键可供探索，用于访问仅未读过滤、一个简洁的（本地）标签模式等。\n\n邮件中的图片怎么办？如果你在支持图形显示的终端中运行 TideMail（比如 Kitty 那样），你可以按需按 I 键在终端内查看图片（你也可以批准某个发件人，让其图片自动加载）。\n\n你可以自定义外观——有多种主题——并通过 TUI 设置面板配置应用的工作方式。记得在更改后按 S 保存，因为如果你只是按 Esc 退出，更改不会生效。\n\n撰写窗口（按 C）是模态的，但可以全屏显示。它显示常用字段（主题、抄送等），允许你附加文件（打开桌面的文件选择器）、保存草稿以及安排邮件稍后发送。\n\n不小心发错了？它支持撤销发送，只需在发送后几秒内按 U 即可。说到错误，它还包含拼写检查选项，但需要手动启用后才能使用。\n\nAI 功能包含在内，但可选\n\nTideMail 有 AI 的一面（当然有）。面向用户的功能默认全部关闭，但你可以设置并输入 OpenAI 等的 API 密钥，或将其连接到本地 Ollama 服务器。\n\nAI 功能可以执行诸如提供邮件摘要、分类邮件以及对您撰写的内容进行语法检查等操作。\n\n对于想要通过脚本或更可能是代理输入来接入 TideMail 的人，还提供了 API。\n\n我没有尝试任何 AI 功能，所以我无法评价其效果如何。\n\n比现有的终端邮件应用更好吗？\n\n各种其他功能\n\n终端邮件客户端当然不是新鲜事物。Mutt、Alpine 等都有其拥趸。由于我只浅尝过基于文本的邮件工具，我不敢说 TideMail 与它们相比如何。\n\n我可以说，作为一个不使用这类工具的人，我确实能看到自己使用像这样的工具（如果我没有牢牢绑定在出色的 Fastmail 网页界面上）。事实上，当我本来就在终端中工作时，只需一个简单命令就能使用它，摩擦更小。\n\n对于那些想知道资源占用的人：TideMail 在我的系统上后台运行时占用超过 200MB（启动时只有约 80MB，但会膨胀）。不过，我的邮件数据库并不是特别大。\n\n注意：如果你打开像 GNOME 系统监视器这样的 GUI 系统监视器，看到 TideMail 使用 500MB 以上，请记住这个数字加上了终端模拟器的资源使用——而且终端模拟器可不像以前那么轻量了！\n\n在 Ubuntu 上安装 TideMail\n\n在 Ubuntu 上"
+  },
+  "8641457b598f09cc29a4ee913bdc90fe": {
+    "id": "8641457b598f09cc29a4ee913bdc90fe",
+    "source": "DistroWatch",
+    "url": "https://distrowatch.com/13061",
+    "title_en": "Distribution Release: VoidStation 2026.12",
+    "summary_en": "The DistroWatch news feed is brought to you by TUXEDO COMPUTERS.  Paul Volz has announced the release of VoidStation 2026.12. VoidStation is a media center Linux distribution based on Void; it features the Openbox window manager customised to present available applications as large tiles, so that they can be viewed easily and launched from a distance by a remote....",
+    "pub_date": "",
+    "title_zh": "发行版发布：VoidStation 2026.12",
+    "summary_zh": "VoidStation 2026.12 发布，这是一个基于 Void 的媒体中心 Linux 发行版，使用定制 Openbox 将应用显示为大磁贴，便于远距离用遥控设备操作。新版本引入多本地配置文件（管理员、标准、儿童、访客）并支持 PIN 或密码保护及家长控制，新增 13 种界面语言及对应屏幕键盘布局，提供三种界面音效风格，新增 wwn 签名软件仓库，集成 Mullvad VPN，并改进游戏列表和模拟器选项。",
+    "fulltext_zh": "发行版发布：VoidStation 2026.12（DistroWatch.com 新闻）\n\nPaul Volz 宣布发布 2026.12。VoidStation 是一个基于 Void 的媒体中心 Linux 发行版；它采用定制化的 Openbox 窗口管理器，将可用应用程序显示为大磁贴，以便从远处通过遥控设备轻松查看和启动。新版本带来多个本地配置文件（管理员、标准、儿童、访客），支持 PIN 或密码保护及家长控制，以及 13 种新的用户界面语言：\n\nVoidStation 2026.12 已在稳定频道发布。新增内容：多个本地配置文件（管理员、标准、儿童、访客），支持 PIN 或密码保护及家长控制；三种风格的界面音效（void、retro、minimal），支持自定义声音文件；13 种新的界面语言，包括印地语、泰米尔语、泰语、越南语和丹麦语，并配有匹配的屏幕键盘布局；为 XLibre、chdman 和 14 个 AppCenter 程序提供 wwn 签名软件仓库（repo.voidstation.de）；Mullvad VPN 现在也从此仓库安装；通过设置、系统或“vsctl report”生成错误报告；AppCenter 中新增 Mednafen，支持 Master System、Mega Drive、Game Gear、Saturn 和 PC Engine；游戏列表中支持 Wii 文件夹和 .m3u 多碟播放列表；为更多模拟器提供“选项”卡片和画面风格（着色器、色彩配置文件）。\n\n完整变更列表请见。\nvoidstation-2026.12-20261204.iso\n\n近期相关新闻与发布\n发行版发布：VoidStation 2026.12\n更多 VoidStation 新闻...\nVoidStation 是一个基于 Void 的媒体中心 Linux 发行版。它采用定制化的 Openbox 窗口管理器，将可用应用程序显示为大磁贴，以便从远处通过遥控设备（如游戏手柄、遥控器、鼠标、键盘、游戏主机控制器、USB 手柄和操纵杆）轻松查看和启动。用户界面配置为在每个输入字段打开屏幕键盘。附加应用程序、游戏"
+  },
+  "648df158ae65a2352622014fab9ee8d7": {
+    "id": "648df158ae65a2352622014fab9ee8d7",
+    "source": "DistroWatch",
+    "url": "https://distrowatch.com/13060",
+    "title_en": "Distribution Release: MODICIA O.S. 7.3.6",
+    "summary_en": "The DistroWatch news feed is brought to you by TUXEDO COMPUTERS.  Marco M. Mariani has announced the availability of a major update of MODICIA O.S., a Debian-based Linux distribution designed for multimedia enthusiasts. Unlike the project's previous versions, which were derived from Debian 13, the latest release is based on Debian's \"Testing\" branch and features the cutting-edge 7.3.6 Linux....",
+    "pub_date": "",
+    "title_zh": "发行版发布：MODICIA O.S. 7.3.6",
+    "summary_zh": "MODICIA O.S. 7.3.6 发布，这是一个面向多媒体爱好者的 Debian 系发行版。与之前基于 Debian 13 的版本不同，新版本基于 Debian 的 Testing 分支，搭载 7.3.6 内核，重点提升性能、系统集成、多媒体制作和专业工作流。新特性包括高精度调度、低延迟 I/O、现代 CPU/NVMe/专业音频接口支持，以及一键内核与驱动管理器，可切换内核、安装 Liquorix/RT 内核、NVIDIA 专有驱动和 VA-API 硬件加速。",
+    "fulltext_zh": "Marco M. Mariani 宣布 MODICIA O.S. 重大更新版本发布。MODICIA O.S. 是一个面向多媒体爱好者的 Debian 系 Linux 发行版。与该项目此前基于 Debian 13 的版本不同，最新版本基于 Debian 的“Testing”分支，并搭载前沿的 7.3.6 Linux 内核：“MODICIA O.S. 开发团队很高兴宣布一次重大系统更新，聚焦于性能、系统集成、多媒体制作和专业工作流。由前沿的 Linux 内核 7.3.6 驱动，带来卓越的硬件兼容性，以及专业多媒体制作的最大吞吐量。亮点：Linux 内核 7.3.6 核心架构；高精度调度与低延迟 I/O 性能；增强对现代 CPU、NVMe 存储和专业音频接口的支持；下一代硬件加速与内存管理。MODICIA 内核与驱动管理器（一键系统调优）：一个自动化系统配置工具，允许用户一键切换内核并部署硬件加速驱动；一键安装 Liquorix 和实时（RT）内核，面向极低延迟音视频工作负载；自动化 NVIDIA 专有驱动模块，无缝集成 DKMS；自动化 VA-API 硬件加速模块，适用于 Intel 和 AMD GPU；安全回退启动管理与自动内核头文件对齐。\n\nMODICIA-O.S.Caravaggio-7.3.6-Rolling-amd64.iso\n\n近期相关新闻与发布\n发行版发布：MODICIA O.S. 7.3.6\n发行版发布：MODICIA O.S. 6.12.63\n发行版发布：MODICIA O.S. 6.12.41\n发行版发布：MODICIA O.S. 6.12.30\nMODICIA O.S. 是一个 Linux 多媒体发行版，主要面向音乐人、平面设计师和视频制作者。它基于 Debian 的“stable”分支，但使用 Cinnamon 桌面和较新的 Linux 内核。MODICIA O.S. 附带一套精心……"
+  },
+  "d07c399cf1327280640a55537af53d3a": {
+    "id": "d07c399cf1327280640a55537af53d3a",
+    "source": "DistroWatch",
+    "url": "https://distrowatch.com/13059",
+    "title_en": "Development Release: SliTaz 5.1 RC1",
+    "summary_en": "The DistroWatch news feed is brought to you by TUXEDO COMPUTERS.  The SliTaz distribution is going through a series of changes with its latest development snapshot. The release candidate for version 5.1 intorduces new desktop components, an updated web browser, and a new package manager. \"Cocon, our own desktop: LXTaz is now Cocon. The cocoon is where silk starts,....",
+    "pub_date": "",
+    "title_zh": "开发版本：SliTaz 5.1 RC1",
+    "summary_zh": "SliTaz 5.1 RC1 发布，这是该轻量级发行版的最新开发快照。此版本引入了名为 Cocon 的全新桌面环境，取代了 LXDE，包含自有面板、会话和应用程序，如媒体播放器、文本编辑器、图像查看器等。此外还更新了网页浏览器和新的包管理器。提供 core 和 base 两个 x86_64 ISO 镜像。",
+    "fulltext_zh": "开发版本：SliTaz 5.1 RC1（DistroWatch.com 新闻）\n\n该发行版通过其最新开发快照经历了一系列变化。5.1 版本的候选发布版引入了新的桌面组件、更新的网页浏览器和新的包管理器。\n\n“Cocon，我们自己的桌面：LXTaz 现在是 Cocon。茧是丝绸开始的地方，就像 Soie、Toile、Trame 和家族中的其他工具一样，它也是桌面应该有的样子：一个让你感到宾至如归的温暖之地。这不仅仅是一个新名字。Cocon 现在有自己的面板、自己的会话和自己的应用程序，旧的 LXDE 面板和会话已从 ISO 中移除：新的顶部面板带有时钟、应用程序图标托盘和快速设置菜单；带有播放列表的媒体播放器、可预览 Markdown 的文本编辑器以及可裁剪、旋转和调整大小的图像查看器；屏幕锁定：Super+L，在空闲一段时间后或挂起前；用于窗口、快捷键、字体、光标、强调色、屏幕和锁定的首选项窗口，以及显示每个工具使用情况的内存页面；通过 SSH 在另一台机器上打开终端或复制文件的远程工具；文件管理器可解压归档、打开 USB 驱动器并连接 SFTP 和 FTP 服务器，且比之前使用更少内存；登录屏幕和整个桌面都带有 Cocon 名称，启动屏幕在纯深色背景上显示 SliTaz 标志；Cocon 附带英语、法语、葡萄牙语和土耳其语的用户手册。\n\n提供更多信息。\n\nslitaz-5.1-rc1-core-x86_64.iso\nslitaz-5.1-rc1-base-x86_64.iso\n\n近期相关新闻和发布\n开发版本：SliTaz 5.1 RC1\n开发版本：SliTaz GNU/Linux 5.0 RC2\n开发版本：SliTaz GNU/Linux 5.0 RC1\n开发版本：SliTaz GNU/Linux Cooking 20140216\n发行版本：SliTaz GNU/Linux 4.0\n开发版本：SliTaz GNU/Linux 4.0 RC2\nSliTaz GNU/Linux 是一个迷你发行版和 Live CD，旨在在内存极少的硬件上快速运行。SliTaz 使用 Busy"
+  },
+  "660e5697404e02acff5b55cd404121f2": {
+    "id": "660e5697404e02acff5b55cd404121f2",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/NVIDIA-621.73.03-Linux-Driver",
+    "title_en": "NVIDIA 621.73.03 Linux Driver Released For Testing Latest Vulkan Capabilities",
+    "summary_en": "While the current, latest NVIDIA driver series on Linux is the NVIDIA 620 release branch, a NVIDIA 621.73.03 driver surfaced today in their Vulkan beta channel for helping to test their latest Vulkan API capabilities...",
+    "pub_date": "Fri, 04 Dec 2026 20:38:50 -0500",
+    "title_zh": "NVIDIA 621.73.03 Linux 驱动发布，用于测试最新 Vulkan 功能",
+    "summary_zh": "NVIDIA 在 Vulkan 测试版渠道发布了 621.73.03 Linux 驱动，这是自 10 月以来首次测试版更新。该驱动引入 VK_KHR_maintenance12、VK_EXT_cooperative_vector 等多个新 Vulkan 扩展，并修复 GPU 挂起、提升描述符堆稳定性与协作矩阵性能，对依赖最新 Vulkan 功能的用户很有价值。",
+    "fulltext_zh": "NVIDIA 621.73.03 Linux 驱动发布，用于测试最新 Vulkan 功能\n2026 年 12 月 4 日 20:38 EST。\n\n虽然当前 Linux 上最新的 NVIDIA 驱动系列是正式发布分支，但今天 NVIDIA 在其 Vulkan 测试版渠道中推出了 621.73.03 驱动，用于帮助测试其最新的 Vulkan API 功能。\n\nNVIDIA 的 Vulkan 开发者测试版区域推出了 NVIDIA Linux 621.73.03 以及 Windows 621.51 驱动构建。今天是自 10 月 NVIDIA 595/597 驱动分支以来他们的首次测试版更新。\n\n今天的 NVIDIA Vulkan 测试版驱动引入了 VK_KHR_maintenance12、VK_EXT_cooperative_vector、VK_EXT_shader_early_and_late_fragment_tests、VK_EXT_vertex_address_binding_unrestricted 和 VK_NV_internal_handle。这些包括来自今天规范更新的相关新增内容，其中包括有趣的协作向量扩展，用于帮助训练小型神经网络。\n\nNVIDIA Vulkan 测试版驱动还带来了各种修复，包括针对可能的 GPU 挂起、改进描述符堆的稳定性（这对 VKD3D-Proton 等很重要）、改进协作矩阵性能、Vulkan Video 修复以及其他各种修复。\n\n对于依赖最新 Vulkan 功能的用户来说，今天的 NVIDIA 621.73.03 测试版驱动看起来很不错。下载和更多详情请访问\n\nAI 开发的 NVDRIVER v0.2 带来改进的安装程序、硬件修复\nNVIDIA 620.85.02 Linux 驱动带来更多“小错误修复和改进”\nNVIDIA 的 CUDA-Oxide 0.5 带来对可证明安全的 GPU 内核的支持\nAI 生成、逆向工程的 NVDRIVER v0.1 发布，目标远大\nNouveau 驱动为旧 NVIDIA GPU 带来视频加速修复\n黄仁勋重新担任 NVIDIA CEO 和董事会董事\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动和其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他\n提醒：黑色星期五优惠和今年不幸的广告网络状况\nLinux 7.5 将引入内核内 QUIC 实现\nAI 生成、逆向工程的 NVDRIVER v0.1 发布，目标远大\nLinux 因 AI/LLM 噪音而放弃最后的 1980 年代 VersaModular Eurocard “VME” vme_user 代码\nOmarchy 4.6-RC1 发布，带来更多本地 AI 集成和自己的文件管理器\nLinux 7.4-rc5 发布：“又一个巨大的 RC”，伴随所有 AI 活动\n看起来 AI Agent Skills 将提交给 Linux 7.5\n在所有 AI 生成的补丁和错误报告之中，Linux 又获得了一位网络维护者\n同时拥有无广告浏览，\n单页文章查看\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026，\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "d593567ea5d0c802788348bb804f41cf": {
+    "id": "d593567ea5d0c802788348bb804f41cf",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Wine-12.0-rc1-Released",
+    "title_en": "Wine 12.0-rc1 Released Following Last Minute Changes",
+    "summary_en": "Like usual for early December, the Wine project is kicking off the feature freeze and release candidate process in working toward their next annual stable release. The release dance is now on toward the Wine 12.0 release that should occur in January...",
+    "pub_date": "Fri, 04 Dec 2026 16:43:55 -0500",
+    "title_zh": "Wine 12.0-rc1 在最后时刻的更改后发布",
+    "summary_zh": "Wine 项目发布了 12.0-rc1 版本，标志着功能冻结和发布候选流程的开始，为明年 1 月的稳定版发布做准备。此版本包含 GdiPlus 性能改进、TCP/IP 拥塞通知支持、macOS 上 OpenGL 跨进程渲染支持，并修复了 15 个已知错误。Wine 12.0 整体将带来改进的 Wayland 支持、ARM64 macOS 上游支持、更好的 Direct3D 12 和 WoW64 OpenGL 性能等。",
+    "fulltext_zh": "Wine 12.0-rc1 在最后时刻的更改后发布\n2026年12月4日 下午04:43 EST 发布。\n\n像往年12月初一样，Wine 项目启动了功能冻结和发布候选流程，朝着下一个年度稳定版发布迈进。发布之舞现在正朝着应于1月发布的版本推进。\n\nWine 12.0-rc1 现已可用，这标志着 Wine 11.xx 双周开发版本的功能工作结束。为赶上 Wine 12.0-rc1，挤入了对 GdiPlus 代码的性能改进、对 TCP/IP 拥塞通知的支持，以及 macOS 上使用 OpenGL 的跨进程渲染支持。\n\n过去两周还有15个已知错误修复，影响各种游戏和应用。其中最早的修复包括修复游戏《纪元1503》背景音乐不工作的问题。\n\nWine 12.0-rc1 的完整更改列表可通过以下链接找到。\n\n至于 Wine 12.0 整体发布，将带来大大改进的 Wayland 支持、ARM64 macOS 支持终于上游、使用最新 VKD3D 代码改进的 Direct3D 12、改进的 ARM64 代码如 AVX 模拟、更好的 WoW64 OpenGL 性能、改进的 CEF 处理、VA-API 硬件解码等等。更好的 Wayland 支持对我来说是 Wine 12.0 最令人兴奋的方面之一，并将最终融入 Valve 为 Steam Play 提供的 Proton 12.0。\n\n在接下来的一个月多里，随着 Wine 12.0 发布候选版的推出，预计会有更多错误修复。\n\nWine-Staging 11.23 发布，包含针对 Steam 的修复\nWine 11.23 发布，支持 ARM64 macOS、ARM64 上 32 位模拟中的 AVX\nVKD3D 2.2 发布，为 Vulkan 上的 Direct3D 12 带来更多改进\nWine 11.22 在 ARM64 上引入 x86 AVX 模拟\nWine 11.21 发布，具有更好的 WoW64 OpenGL 性能\nWine 合并对 MESA_map_buffer_client_pointer 的支持以改进 WoW64 32 位 OpenGL\n\nMichael Larabel 是 Phoronix.com 的主要作者，于2004年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过20,000篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动和其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。他可以通过以下方式关注。\n\n提醒：黑色星期五优惠及今年不幸的广告网络状况\nLinux 7.5 将引入内核内 QUIC 实现\nAI 生成、逆向工程的 NVDRIVER v0.1 发布，目标远大\nLinux 因 AI/LLM 噪音而放弃最后一批 1980 年代的 VersaModular Eurocard “VME” vme_user 代码\nOmarchy 4.6-RC1 发布，带来更多本地 AI 集成和自有文件管理器\nLinux 7.4-rc5 发布：“又一个巨大的 RC”，伴随所有 AI 活动\n看起来 AI Agent Skills 将提交给 Linux 7.5\n在所有 AI 生成的补丁和错误报告中，Linux 又获得了一位网络维护者\n\n同时拥有无广告浏览、\n单页文章查看\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026，\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "e48b8c5a9ab1bd8418d07ad1af5a580c": {
+    "id": "e48b8c5a9ab1bd8418d07ad1af5a580c",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/systemd-263-rc2",
+    "title_en": "systemd 263-rc2 Comes With A Useful Change For Thunderbolt/USB4 Peripherals",
+    "summary_en": "Following the release of systemd 263-rc1 in late November that brought initial support for Rust programs, the new experimental pseudo TTY broker, the systemd-manifest tool, and more, out today is systemd 263-rc2...",
+    "pub_date": "Fri, 04 Dec 2026 14:55:22 -0500",
+    "title_zh": "systemd 263-rc2 为 Thunderbolt/USB4 外设带来一项实用变更",
+    "summary_zh": "systemd 263-rc2 发布，在功能丰富的 v263 基础上新增多项改进。最实用的变更是当 IOMMU DMA 保护启用时，默认自动授权 Thunderbolt 设备，使通过 Thunderbolt/USB4 扩展坞连接的键盘、存储等外设在 initrd 早期启动阶段即可使用。此外还更新了共享 MIME 数据库、扩展了 systemd-stub 的 PE 头空间、支持 TPM2 设备环境变量自动检测，并为 systemd-vmspawn 设置产品家族标识。",
+    "fulltext_zh": "继 11 月下旬发布的 systemd 263-rc1 带来对 Rust 程序的初步支持、新的实验性伪 TTY 代理、systemd-manifest 工具等之后，今天 systemd 263-rc2 正式发布。\n\n作为 systemd 263 的第二个候选版本，systemd 263-rc2 在已经功能丰富的 v263 代码库基础上又增加了一些变更。其中一项实用变更是添加了一条默认规则：当 IOMMU DMA 保护处于活动状态时，自动授权 Thunderbolt 设备。当域具有硬件 IOMMU DMA 保护时，Thunderbolt/USB4 设备现在默认启用，这与 Boltd 守护进程的自动授权行为一致。\n\n这一变更很实用，因为它允许通过 Thunderbolt/USB4 扩展坞连接的键盘和存储设备等外设在早期启动阶段、即 initrd 中、在 Boltd 等用户空间守护进程启用之前就能工作。因此对于通过 USB4 使用存储、通过 Thunderbolt 扩展坞使用键盘输入加密密码等场景非常有用。该变更于本周合入。\n\nsystemd 263-rc2 还在共享 MIME 数据库中增加了 Uapi16Manifest；systemd-stub 在其 PE 头中预留了更多空间，使单个 UKI 能够为更多 ARM64 系统携带设备树，而无需以更大尺寸重新构建 stub；TPM2 设备自动检测现在会遵循 $SYSTEMD_TPM2_DEVICE；systemd-vmspawn 现在为 /sys/class/dmi/id/product_family 等设置产品家族为 \"systemd-vmspawn\"。\n\n可通过以下链接下载 systemd 263-rc2 并了解更多详情。"
+  },
+  "8c0c98d4c34f10361bf78be19b064665": {
+    "id": "8c0c98d4c34f10361bf78be19b064665",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Lenovo-TLMI-Linux-Driver",
+    "title_en": "TLMI: Lenovo Preps New Linux Driver Ahead Of 2027 ThinkPads, ThinkStations, ThinkCenters",
+    "summary_en": "Lenovo is rolling out a new, open-source and upstream-intended Linux kernel driver ahead of next year's ThinkPad, ThinkStation, and ThinkCenter systems...",
+    "pub_date": "Fri, 04 Dec 2026 14:03:06 -0500",
+    "title_zh": "TLMI：联想为2027年ThinkPad、ThinkStation、ThinkCenter准备新的Linux驱动",
+    "summary_zh": "联想正在推出一款新的开源Linux内核驱动TLMI，计划用于2027年及以后的ThinkPad、ThinkStation和ThinkCenter产品线。该驱动针对联想新的“通用WMI”实现，可解决现有think-lmi驱动因固件/WMI接口差异而无法跨产品线工作的问题。初期TLMI提供与现有驱动相同的BIOS设置修改和认证选项功能，并可与think-lmi驱动共存。目前该驱动已在x86平台驱动邮件列表中接受审查。",
+    "fulltext_zh": "联想正在为明年的ThinkPad、ThinkStation和ThinkCenter系统推出一款新的、开源的、面向上游的Linux内核驱动。\n\n周四晚间，名为“TLMI”的新内核驱动被发送到Linux内核邮件列表，它针对一种通用的WMI实现，将用于2027年及以后跨ThinkPad、ThinkStation和ThinkCenter产品线的平台。\n\n多年来，Linux内核一直提供通过Linux sysfs接口配置部分ThinkPad系统BIOS/固件的功能。由于固件实现/Windows管理规范（WMI）接口的差异，该驱动无法在所有联想产品线上工作。但从2027年开始，ThinkPad、ThinkStation和ThinkCenter产品线在固件/WMI层面将更加统一。\n\n联想工程师Mark Pearson在介绍新的TLMI驱动时解释道：\n“本系列引入了对联想新的‘通用WMI’实现的支持。ThinkPad、ThinkStation和ThinkCenter固件团队实现了用于与BIOS设置交互的新WMI方法。该实现将适用于2027年平台，并旨在跨业务部门通用。新驱动名为tlmi，可与现有的think-lmi驱动并行运行。最初，BIOS将同时支持两种接口。”\n\n目前，TLMI驱动提供与现有Think-LMI驱动相同的功能，用于修改BIOS设置和认证选项。\n\n感兴趣的人可以在x86平台驱动邮件列表上找到这款新的联想TLMI驱动以供审查。\n\nMemtest86+ 9.10发布，为多路服务器带来NUMA支持\n\n搭载骁龙X2 Plus的惠普OmniBook X笔记本电脑14-kr1xxx获得Linux补丁\n\nLinux补丁完成对MaxLinear Lightning Mountain（原英特尔SoC）的启用\n\nLinux PCIe初始化在启动时速度提升约20%，补丁待合并\n\n针对额外骁龙X2惠普EliteBook X G2q笔记本电脑的Linux补丁已发布\n\nLinux 7.5有望引入对Tenstorrent Atlantis平台的初步支持\n\nMichael Larabel是Phoronix.com的主要作者，于2004年创立该网站，专注于丰富Linux硬件体验。Michael已撰写超过20,000篇文章，涵盖Linux硬件支持状况、Linux性能、图形驱动及其他主题。Michael还是Phoronix Test Suite、Phoromatic和OpenBenchmarking.org自动化基准测试软件的首席开发者。可通过以下方式关注他：\n\n提醒：黑色星期五优惠及今年不幸的广告网络状况\n\nLinux 7.5将引入内核内QUIC实现\n\nAI生成、逆向工程的NVDRIVER v0.1发布，目标远大\n\nLinux因AI/LLM噪音而放弃最后一批1980年代VersaModular Eurocard“VME”vme_user代码\n\nOmarchy 4.6-RC1发布，带来更多本地AI集成及自有文件管理器\n\nLinux 7.4-rc5发布：“又一个巨大的RC”，伴随所有AI活动\n\n看起来AI代理技能将提交给Linux 7.5\n\n在所有AI生成的补丁和错误报告之中，Linux又获得了一位网络维护者\n\n同时享有无广告浏览、单页文章查看\n\n法律免责声明、隐私政策、Cookie\n\n版权所有 © 2004 - 2026\n\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "fb11158661dab86ff6ea640062efcd9a": {
+    "id": "fb11158661dab86ff6ea640062efcd9a",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Jani-Nikula-Leaving-Intel",
+    "title_en": "Intel Linux Display Driver Maintainer Stepping Down After 12+ Years, Leaving The Company",
+    "summary_en": "Intel graphics driver engineer Jani Nikula sent out patches yesterday noting he was stepping down as the i915 DRM kernel driver maintainer and of the Intel display driver code used by both the i915 and Xe drivers. Today he elaborated that he's also leaving Intel...",
+    "pub_date": "Fri, 04 Dec 2026 11:55:40 -0500",
+    "title_zh": "Intel Linux 显示驱动维护者任职12年后卸任并离开公司",
+    "summary_zh": "Intel 图形驱动工程师 Jani Nikula 宣布卸任 i915 DRM 内核驱动及 Intel 显示驱动代码维护者一职，并将在数月后离开 Intel。他提交了最后的 drm-intel-next 拉取请求，感谢多年合作，并表示未来仍会活跃在图形与内核社区。Uma 将接替其维护者职位。",
+    "fulltext_zh": "Intel 图形驱动工程师 Jani Nikula 昨日发出补丁，指出他将卸任 i915 DRM 内核驱动维护者以及 i915 和 Xe 驱动共用的 Intel 显示驱动代码维护者一职。今日他进一步说明，他也将离开 Intel。\n\n在担任 i915 DRM 和 Intel 显示维护者超过 12 年后，Jani 发出了他最后的拉取请求。他在其中评论说，他也将离开 Intel，其他 Intel 工程师已挺身而出维护 Linux 内核图形/显示驱动代码。虽然未透露下一任雇主，但他表示未来仍会留在图形和 Linux 内核社区。\n\n“这是面向 v7.5 的最终 drm-intel-next 功能拉取请求。\n\n这也标志着我最后的 drm-intel 拉取请求。如你们所知，我已决定离开 Intel，并卸任 drm/i915 和 Intel 显示维护者。我还会在 Intel 工作几个月。MAINTAINERS 和 CREDITS 的更新已包含在内。\n\n按照我们通常的轮换，Tvrtko 将负责 v7.5 的修复。\n\nUma 是我的接替者，何时开始发送拉取请求将由新的维护者团队决定。祝 Uma 在新角色中一切顺利！\n\n这是一段美好的历程。感谢多年来的维护者协作！我有幸参与了我们维护驱动和子系统方式的一些重大变革，包括提交者/维护者模型、drm-tip 集成树以及围绕它们的所有工具。\n\n未来我仍会活跃在图形和内核社区，所以你们不会那么容易摆脱我。但我会享受一段时间不当维护者的日子。;)”\n\ndrm-intel-next 包含一些代码重构、HDMI 2.1 的 FRL/TMDS 带宽检查修复，以及其他准备在本月晚些时候 Linux 7.5 合并窗口提交的修复。\n\nIntel Nova Lake P 的 Xe3P 图形在 Linux 7.5 中默认启用\nIntel 工程师正致力于创建新的 Intel-Display 内核模块\nIntel 向 FFmpeg 贡献 oneVPL AI 超分辨率集成\nIntel 的 Vulkan Linux 驱动现默认启用高效 64 位模式“e64”\nIntel Compute Runtime 26.44.40734.8 曾支持 OpenCL 3.1 但被回退，性能提升更多\nIntel Xe 驱动在 Linux 7.5 中获得 PCIe 功能级复位“FLR”\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他\n\n提醒：黑色星期五优惠及今年不幸的广告网络状况\nLinux 7.5 将引入内核内 QUIC 实现\nAI 生成、逆向工程的 NVDRIVER v0.1 发布，目标远大\nLinux 因 AI/LLM 噪音而放弃最后一批 1980 年代 VersaModular Eurocard“VME”vme_user 代码\nOmarchy 4.6-RC1 发布，更多本地 AI 集成，自带文件管理器\nLinux 7.4-rc5 发布：“又一个巨大的 RC”，伴随所有 AI 活动\n看起来 AI Agent Skills 将提交给 Linux 7.5\n在所有 AI 生成的补丁和错误报告之中，Linux 又获得一位网络维护者\n\n同时享受无广告浏览、单页文章查看\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "5adf0985f6a46d923d3ce893174ec3fe": {
+    "id": "5adf0985f6a46d923d3ce893174ec3fe",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/ladybird-browser-enters-alpha-with-first-public-release/",
+    "title_en": "Ladybird Browser Enters Alpha With First Public Release",
+    "summary_en": "Ladybird Browser enters alpha with its first public release, marking a major milestone for the independent, open-source web browser project.\nThe post Ladybird Browser Enters Alpha With First Public Release appeared first on Linux Today.",
+    "pub_date": "Fri, 04 Dec 2026 08:45:51 +0000",
+    "title_zh": "Ladybird浏览器进入Alpha阶段并首次公开发布",
+    "summary_zh": "Ladybird浏览器迎来首个公开版本，正式进入Alpha阶段，这标志着这个独立开源网页浏览器项目达成重要里程碑。",
+    "fulltext_zh": "Ladybird浏览器进入Alpha阶段并首次公开发布，这标志着这个独立、开源的网页浏览器项目达成一个重要里程碑。\n\n文章《Ladybird浏览器进入Alpha阶段并首次公开发布》最初发布于Linux Today。"
+  },
+  "f04f5bc92c65bd20ec7ea4bd6e9a3dcd": {
+    "id": "f04f5bc92c65bd20ec7ea4bd6e9a3dcd",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/qbittorrent-5-3-1-bittorrent-client-is-out-with-various-bug-fixes-and-improvements/",
+    "title_en": "qBittorrent 5.3.1 BitTorrent Client Is Out with Various Bug Fixes and Improvements",
+    "summary_en": "qBittorrent 5.3.1 brings bug fixes and improvements to the open-source BitTorrent client, enhancing stability and the overall user experience.\nThe post qBittorrent 5.3.1 BitTorrent Client Is Out with Various Bug Fixes and Improvements appeared first on Linux Today.",
+    "pub_date": "Fri, 04 Dec 2026 08:43:55 +0000",
+    "title_zh": "qBittorrent 5.3.1 BitTorrent 客户端发布，带来多项错误修复与改进",
+    "summary_zh": "qBittorrent 5.3.1 版本发布，为这款开源 BitTorrent 客户端带来错误修复与改进，提升了稳定性和整体用户体验。",
+    "fulltext_zh": "qBittorrent 5.3.1 为这款开源 BitTorrent 客户端带来错误修复与改进，提升了稳定性和整体用户体验。\n\n文章《qBittorrent 5.3.1 BitTorrent 客户端发布，带来多项错误修复与改进》首发于 Linux Today。"
+  },
+  "01f6839716dac871614be67a11aef6ce": {
+    "id": "01f6839716dac871614be67a11aef6ce",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/proton-11-0-3-is-out-with-support-for-hero-plus-8bit-fiesta-and-blair-witch-vr/",
+    "title_en": "Proton 11.0-3 Is Out with Support for Hero Plus, 8Bit Fiesta, and Blair Witch VR",
+    "summary_en": "Proton 11.0-3 expands gaming compatibility on Linux with support for Hero Plus, 8Bit Fiesta, and Blair Witch VR.\nThe post Proton 11.0-3 Is Out with Support for Hero Plus, 8Bit Fiesta, and Blair Witch VR appeared first on Linux Today.",
+    "pub_date": "Fri, 04 Dec 2026 08:39:24 +0000",
+    "title_zh": "Proton 11.0-3 发布，支持 Hero Plus、8Bit Fiesta 和 Blair Witch VR",
+    "summary_zh": "Proton 11.0-3 正式发布，进一步扩展了 Linux 平台的游戏兼容性，新增对 Hero Plus、8Bit Fiesta 和 Blair Witch VR 三款游戏的支持。",
+    "fulltext_zh": "Proton 11.0-3 扩展了 Linux 上的游戏兼容性，新增对 Hero Plus、8Bit Fiesta 和 Blair Witch VR 的支持。\n\n文章《Proton 11.0-3 发布，支持 Hero Plus、8Bit Fiesta 和 Blair Witch VR》首发于 Linux Today。"
+  },
+  "9d4956b4bfe282d2f826bb8c5e151b4c": {
+    "id": "9d4956b4bfe282d2f826bb8c5e151b4c",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/nasty-amd-linux-kvm-flaw-worries-cloud-users/",
+    "title_en": "Nasty AMD Linux KVM Flaw Worries Cloud Users",
+    "summary_en": "An AMD-related Linux KVM security flaw raises concerns for cloud providers and administrators managing virtualized infrastructure.\nThe post Nasty AMD Linux KVM Flaw Worries Cloud Users appeared first on Linux Today.",
+    "pub_date": "Fri, 04 Dec 2026 08:35:18 +0000",
+    "title_zh": "严重的AMD Linux KVM漏洞引发云用户担忧",
+    "summary_zh": "一个与AMD相关的Linux KVM安全漏洞引发云服务提供商和管理虚拟化基础设施的管理员的担忧。",
+    "fulltext_zh": "一个与AMD相关的Linux KVM安全漏洞引发云服务提供商和管理虚拟化基础设施的管理员的担忧。\n\n文章《严重的AMD Linux KVM漏洞引发云用户担忧》首发于Linux Today。"
+  },
+  "92d86838ac3ef8181bde08e3f0ce1c84": {
+    "id": "92d86838ac3ef8181bde08e3f0ce1c84",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/xnu-linux-offers-a-new-way-to-run-macos-applications-on-linux/",
+    "title_en": "XNU Linux Offers a New Way to Run macOS Applications on Linux",
+    "summary_en": "XNU Linux explores a new approach to running macOS applications on Linux, offering an alternative path toward cross-platform software compatibility.\nThe post XNU Linux Offers a New Way to Run macOS Applications on Linux appeared first on Linux Today.",
+    "pub_date": "Fri, 04 Dec 2026 08:28:10 +0000",
+    "title_zh": "XNU Linux提供在Linux上运行macOS应用的新方法",
+    "summary_zh": "XNU Linux探索了一种在Linux上运行macOS应用程序的新途径，为跨平台软件兼容性提供了另一种实现路径。该项目旨在让用户无需原生macOS环境即可使用macOS应用，代表了Linux生态在兼容层技术上的又一次尝试。",
+    "fulltext_zh": "XNU Linux探索了一种在Linux上运行macOS应用程序的新方法，为跨平台软件兼容性提供了一条替代路径。\n\n该文章《XNU Linux Offers a New Way to Run macOS Applications on Linux》首次发布于Linux Today。"
+  },
+  "8b253404ec5acbc8911153d714812b04": {
+    "id": "8b253404ec5acbc8911153d714812b04",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/tuxedo-launches-infinitybook-pro-14-gen11-amd-only-linux-laptop-with-3k-display",
+    "title_en": "TUXEDO Launches InfinityBook Pro 14 Gen11 AMD-Only Linux Laptop with 3K Display",
+    "summary_en": "TUXEDO InfinityBook Pro 14 Gen11 Linux laptop is now available for pre-order with an AMD Ryzen AI 9 processor, a large 80 Wh battery, and a 3K display.\nThe post TUXEDO Launches InfinityBook Pro 14 Gen11 AMD-Only Linux Laptop with 3K Display appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Fri, 04 Dec 2026 14:47:27 +0000",
+    "title_zh": "TUXEDO 推出 InfinityBook Pro 14 Gen11 纯 AMD Linux 笔记本，配备 3K 显示屏",
+    "summary_zh": "TUXEDO 发布 InfinityBook Pro 14 Gen11 Linux 笔记本，现已开启预购。该机型仅搭载 AMD Ryzen AI 9 处理器，配备 80 Wh 大容量电池和 3K 显示屏，面向 Linux 用户。",
+    "fulltext_zh": "TUXEDO InfinityBook Pro 14 Gen11 Linux 笔记本现已开启预购，搭载 AMD Ryzen AI 9 处理器、80 Wh 大容量电池和 3K 显示屏。\n\n文章 TUXEDO 推出 InfinityBook Pro 14 Gen11 纯 AMD Linux 笔记本，配备 3K 显示屏 首发于 9to5Linux——未经许可请勿转载本文。本 RSS 源面向读者，而非抓取程序。"
   }
 }
