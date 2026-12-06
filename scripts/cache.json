@@ -24693,5 +24693,126 @@
     "title_zh": "TUXEDO 推出 InfinityBook Pro 14 Gen11 纯 AMD Linux 笔记本，配备 3K 显示屏",
     "summary_zh": "TUXEDO 发布 InfinityBook Pro 14 Gen11 Linux 笔记本，现已开启预购。该机型仅搭载 AMD Ryzen AI 9 处理器，配备 80 Wh 大容量电池和 3K 显示屏，面向 Linux 用户。",
     "fulltext_zh": "TUXEDO InfinityBook Pro 14 Gen11 Linux 笔记本现已开启预购，搭载 AMD Ryzen AI 9 处理器、80 Wh 大容量电池和 3K 显示屏。\n\n文章 TUXEDO 推出 InfinityBook Pro 14 Gen11 纯 AMD Linux 笔记本，配备 3K 显示屏 首发于 9to5Linux——未经许可请勿转载本文。本 RSS 源面向读者，而非抓取程序。"
+  },
+  "a5f89f6107676ae45b2837f12b4375df": {
+    "id": "a5f89f6107676ae45b2837f12b4375df",
+    "source": "It's FOSS News",
+    "url": "https://itsfoss.com/news/una-gps-watch-builders/",
+    "title_en": "This UK-based Company is Giving Us Hope for an Open Source GPS Watch for Builders",
+    "summary_en": "GPS Watch company Una says people want to build their own software, and have put the watch's kernel, SDK, and hardware files on GitHub.",
+    "pub_date": "Sat, 05 Dec 2026 07:24:49 GMT",
+    "title_zh": "这家英国公司让我们看到了面向创客的开源GPS手表的希望",
+    "summary_zh": "英国爱丁堡公司UNA将其可维修GPS运动手表重新定位为面向创客、开发者和DIY爱好者的开源平台，在GitHub上公开了内核、SDK和硬件文件。用户可自行编写运动、健康追踪等应用，或借助Claude Code、Codex等AI编程代理完成开发，并先在桌面模拟器中测试。手表采用六模块可维修设计，支持GPS、光学心率、气压高度计等功能，售价249美元且无订阅费。不过心率传感器库和蓝牙协议栈仍为闭源组件。",
+    "fulltext_zh": "这家英国公司让我们看到了面向创客的开源GPS手表的希望\n\nGPS手表公司UNA表示，人们希望构建自己的软件，并已将手表的内核、SDK和硬件文件上传至GitHub。\n\n这个新的开源硬件项目为创客、折腾爱好者和开发者带来了好消息。\n\n这家位于爱丁堡的公司推出了一款可维修的GPS手表，现将其重新定位为一个可自行编程的平台，提供开放的SDK并集成AI编程代理。\n\nUNA Watch概览\n\nUNA Watch是一款可维修的GPS运动手表，由六个模块组成，通过T3 Torx螺丝固定，并销售电池和显示屏等备件。\n\n功能包括GPS、GLONASS、Galileo、北斗和QZSS信号，光学心率、气压高度计和运动追踪。活动可同步至Strava，并提供手机通知和音乐控制功能。\n\n模式涵盖跑步、徒步、骑行、跑步机、步行和健身，配备1.2英寸内存像素显示屏。\n\n手表通过USB-C充电，并配备可更换电池。UNA声称日常使用续航可达7天，开启GPS时续航可达16小时。该公司还表示，手表运行自有操作系统，应用以C++编写。\n\n就在几天前，该公司宣布了相关消息，现在将这款手表描述为面向开发者、创作者和折腾爱好者的产品，他们希望摆脱大科技公司。\n\n编写自己的手表应用，或让AI代理代劳\n\nUNA表示，AI使软件开发变得更加容易，越来越多的人希望拥有自己的健康数据，而不是为订阅付费。\n\n用户可以编写自己的运动应用、健康追踪、目标和菜单，并先在桌面模拟器中进行测试。\n\n该平台附带了技能，让Claude Code和Codex等编程代理能够设置工具链、构建应用并提交至商店。\n\n大部分开源，少数部分闭源\n\n上述大部分功能基于公开代码，其中内核采用MIT许可证。\n\n硬件仓库包含六块电路板的原理图、装配图和制造图纸，以及机械部件的3D文件，采用CC BY 4.0许可证。\n\nUNA Watch用户还可以自由地在Docker中构建内核，通过引导程序的USB驱动器安装，之后恢复出厂镜像。\n\n不过并非所有内容都是开源的，心率传感器库和蓝牙协议栈是闭源组件，内核仓库中未提供引导程序源代码。\n\n使用无需编程\n\n这款手表确实面向折腾爱好者，但不需要软件开发技能，因为用户可以从配套应用（适用于相关平台）安装社区应用。\n\n企业客户有单独方案\n\n企业客户可以自带传感器，UNA负责从硬件、固件到制造的一切。\n\nUNA表示该平台并非医疗设备，任何认证责任在于客户。\n\n这意味着如果客户希望在具有特定法规的医疗环境中使用该设备，必须从相关认证机构获得认证。\n\n价格与购买\n\n售价249美元，无需订阅。\n\n可从UNA官网购买，订单发货至英国、欧盟、美国、挪威、瑞士和加拿大。其中，英国、欧盟和美国免运费。\n\n其他地区也可配送，但需注意额外的进口关税和税费。\n\n如需跟踪开发进展，可访问相关页面，其中列出了计划功能，如通知过滤等。\n\n喜欢这篇更新？支持独立的Linux新闻报道\n\nIt's FOSS过去14年来一直帮助人们使用Linux。帮助我们保持独立于大科技公司。成为Plus会员，享受无广告阅读并获得5本电子书。\n\n一次付费，永久享受\n\n任意金额，无承诺\n\n跳过Google搜索结果中的AI垃圾和SEO垃圾\n\n告诉Google你偏好It's FOSS，搜索时它会更频繁地展示我们由经验丰富的Linux用户创建的Linux新闻和教程。只需点击一下。\n\n设为首选来源\n\n🐧 今天来玩Tuxdle——每日Linux填字游戏"
+  },
+  "db66e989956c1d425d5d72c6ee7afba5": {
+    "id": "db66e989956c1d425d5d72c6ee7afba5",
+    "source": "DistroWatch",
+    "url": "https://distrowatch.com/13063",
+    "title_en": "Distribution Release: MiniOS 6.0.0",
+    "summary_en": "The DistroWatch news feed is brought to you by TUXEDO COMPUTERS.  MiniOS 6.0.0 has been released. MiniOS is a lightweight, Debian-based Linux distribution featuring the Xfce desktop environment and, as a separate edition, the Fluxbox window manager. It is now also available for the i383 processor architectures. \"MiniOS 6 updates the desktop and expands what you can do with....",
+    "pub_date": "",
+    "title_zh": "发行版发布：MiniOS 6.0.0",
+    "summary_zh": "MiniOS 6.0.0 已发布，这是一个基于 Debian 的轻量级 Linux 发行版，提供 Xfce 桌面和 Fluxbox 窗口管理器版本。新版本基于 Debian 13，带来重新设计的 Xfce 桌面、新的任务栏、自动和分数缩放、OpenGL 支持的 xfwm4-gl 窗口管理器，以及改进的 Flux 版本。新增持久化功能包括按需增长的 DynBlk 容器、SquashFS 快照会话和 LUKS2 加密，并引入 MiniOS Store、模块管理器、镜像构建器和离线帮助。",
+    "fulltext_zh": "发行版发布：MiniOS 6.0.0（DistroWatch.com 新闻）\n\n6.0.0 已发布。MiniOS 是一个轻量级、基于 Debian 的 Linux 发行版，采用 Xfce 桌面环境，并作为单独版本提供 Fluxbox 窗口管理器。它现在还可用于 i383 处理器架构。\n\n“MiniOS 6 更新了桌面并扩展了便携系统的功能。基于 Debian 13 的主要版本采用重新设计的 Xfce 桌面，带有新的任务栏，可固定应用程序和预览窗口，支持自动和分数界面缩放，以及启用 OpenGL 的 xfwm4-gl 窗口管理器。轻量级‘Flux’版本更新了文件管理器、合成器和应用程序菜单，并改进了以普通用户身份运行的支持。关键的持久化新增功能包括按需增长的 DynBlk 容器（写入时压缩）、SquashFS 快照会话和 LUKS2 加密。系统和受支持的会话可以独立复制到 RAM，会话更改稍后保存回存储。DynFileFS 引入了新的存储格式，支持回滚快照。新增功能包括 MiniOS Store、模块管理器、镜像构建器和离线帮助。”\n\n据项目 GitHub 页面发布。\n\nminios-trixie-xfce-standard-amd64-6.0.0.iso\nminios-trixie-xfce-toolbox-amd64-6.0.0.iso\nminios-trixie-xfce-ultra-amd64-6.0.0.iso\nminios-trixie-xfce-ultra-amd64-6.0.0.iso\n\n近期相关新闻和发布\n发行版发布：MiniOS 6.0.0\n发行版发布：MiniOS 5.0.0\nMiniOS 是一个基于 Debian 的 Linux 发行版，力求轻量、模块化、多功能和可定制。它有三个版本：“标准版”、“工具箱版”和“终极版”。MiniOS“标准版”是专为日常计算任务设计的紧凑系统，而“工具箱版”则用于计算机系统的维护、诊断和恢复；它提供丰富的图形和命令行工具，用于处理磁盘和分区、网络诊断和管理、数据安全、数据和密码恢复。"
+  },
+  "60cbe6530596fa87e0fa17f0878034b4": {
+    "id": "60cbe6530596fa87e0fa17f0878034b4",
+    "source": "DistroWatch",
+    "url": "https://distrowatch.com/13062",
+    "title_en": "Distribution Release: Ultramarine Linux 45",
+    "summary_en": "The DistroWatch news feed is brought to you by TUXEDO COMPUTERS.  Ultramarine Linux is a Fedora-based desktop distribution. The project's latest version dedicates Plasma as the primary desktop environment while maintaining GNOME and Xfce flavours (called \"shades\"). The Budgie desktop edition has been dropped, replaced by a niri variant. \"Featuring Plasma 6.8, Ultramarine 45 brings new features to remote....",
+    "pub_date": "",
+    "title_zh": "发行版发布：Ultramarine Linux 45",
+    "summary_zh": "Ultramarine Linux 45 发布，基于 Fedora，以 Plasma 6.8 为主要桌面环境，保留 GNOME 和 Xfce 变体，新增 niri 变体，弃用 Budgie 桌面。新版本带来远程桌面新功能、虚拟屏幕共享支持，改进无障碍和本地化，邮件客户端从 KMail 切换为 Thunderbird，新增位置服务设置页面和独显启动开关。",
+    "fulltext_zh": "发行版发布：Ultramarine Linux 45（DistroWatch.com 新闻）\n\nUltramarine Linux 是一个基于 Fedora 的桌面发行版。该项目的最新版本将 Plasma 作为主要桌面环境，同时保留 GNOME 和 Xfce 风味（称为“shades”）。Budgie 桌面版本已被放弃，由 niri 变体取代。\n\n“Ultramarine 45 搭载 Plasma 6.8，为远程桌面带来新功能，支持共享虚拟屏幕，并改进了无障碍和本地化功能。Ultramarine 正在从 KMail 切换到 Thunderbird。Thunderbird 在过去几年中取得了长足进步，已成为一款非常出色的电子邮件客户端。我们还新增了位置服务设置页面，让您能更好地控制应用如何请求您的位置，并为拥有多块显卡的用户增加了独显启动开关。Budgie 在 Ultramarine 45 中被弃用，并将在 Ultramarine 46 中移除。我们不会在 45 中分发 Budgie 安装程序，并将在 46 中停止提供 Budgie 配置。现有用户可以升级到 45。我们将在未来几周内提供切换到 Fedora Budgie 或其他变体的说明。我们无法保证 Ultramarine 45 周期之后的稳定性，因此建议切换到其他变体或 Fedora Budgie。”\n\n更多细节可在以下文件中找到：\nultramarine-45-live-anaconda-x86_64.iso\nultramarine-gnome-45-live-anaconda-x86_64.iso\nultramarine-niri-45-live-anaconda-x86_64.iso\nultramarine-xfce-45-live-anaconda-x86_64.iso\n\n近期相关新闻和发布\n发行版发布：Ultramarine Linux 45\n发行版发布：Ultramarine Linux 44\n发行版发布：Ultramarine Linux 43\n发行版发布：Ultramarine Linux 42\n发行版发布：Ultramarine Linux 41\n发行版发布：Ultramarine Linux 40\n更多 Ultramarine 新闻...\n\n关于 Ultramarine Linux\nUltramarine Linux 是一个基于 Fedora 的发行版，包含 RPM Fusion 等额外软件仓库并启用多媒体编解码器。Ultramar"
+  },
+  "04b4cc2abc6b65a9bd06a61da797d04d": {
+    "id": "04b4cc2abc6b65a9bd06a61da797d04d",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/FreeBSD-15.2-RC2",
+    "title_en": "FreeBSD 15.2 Release Delayed Due To AI-Driven Security Advisories & Other Fixes",
+    "summary_en": "FreeBSD 15.2-RC1 that released last week was expected to be the final test candidate before declaring FreeBSD 15.2-RELEASE on 8 December. But last minute security advisories and other fixes have now pushed back that release with FreeBSD 15.2-RC2 being issued today for another week worth of testing...",
+    "pub_date": "Sat, 05 Dec 2026 20:52:49 -0500",
+    "title_zh": "FreeBSD 15.2 因 AI 驱动的安全公告及其他修复而推迟发布",
+    "summary_zh": "FreeBSD 15.2 原定于12月8日发布，但因最后一刻的安全公告和其他修复而推迟。FreeBSD 15.2-RC2 于今日发布，将再进行一周测试。此次修复涉及多个安全漏洞，包括权限提升、任意文件删除、远程拒绝服务、内存损坏和释放后使用等问题，其中多数影响所有受支持的 FreeBSD 版本，两项仅影响 FreeBSD 15.x。此外还包括 VirtIO 网络代码的数据损坏修复、OpenZFS 去重池损坏修复、Zlib 升级至 1.4 以及 POWER9 内存检测的内核错误修复。若一切顺利，RC2 将是最终测试候选版本，FreeBSD 15.2-RELEASE 将推迟一周发布。",
+    "fulltext_zh": "FreeBSD 15.2 因 AI 驱动的安全公告及其他修复而推迟发布\n\n上周发布的版本原预计是宣布 FreeBSD 15.2-RELEASE 于12月8日发布前的最终测试候选版本。但最后一刻的安全公告和其他修复现已推迟该发布，FreeBSD 15.2-RC2 于今日发布，以进行额外一周的测试。\n\n最值得注意的是，为 FreeBSD 15.2 发布挤入了若干安全修复。与当今许多软件安全公告一样，这些公告很大程度上由 AI 驱动。在 FreeBSD 15.2-RC2 中发布并修复的公告包括：\n\n- 通过过时的 arm64 大页映射进行权限提升\n- 通过 pam_xdg(8) 符号链接竞争进行任意文件删除\n- bsnmpd(1) 中的未认证远程拒绝服务\n- 通过 execve(2) 对 set-ID Linux 程序的内存损坏\n- 通过 unix(4) 数据报套接字上的 MSG_PEEK 进行释放后使用\n- 更改另一进程限制时的释放后使用\n- 通过 TCP 套接字上的 listen(2) 竞争进行权限提升\n- 通过 ptrace(PT_SC_REMOTE) 和 execve(2) 进行释放后使用\n- 通过进程生成计数器回绕进行释放后使用\n\n其中许多影响所有受支持的 FreeBSD 版本，而两项仅影响 FreeBSD 15.x 版本。\n\n除这些安全修复外，还有 VirtIO 网络代码（virtio_net）中的数据损坏修复、一个可能损坏使用去重的池的 OpenZFS 错误修复、升级至 Zlib 1.4，以及针对 POWER9 内存检测的内核错误修复。\n\n如果一切顺利，FreeBSD 15.2-RC2 将是宣布推迟一周的 FreeBSD 15.2-RELEASE 之前的最后一个测试候选版本。有关意外发布的 FreeBSD 15.2-RC2 的下载和更多详细信息，请访问项目的 [网站]。"
+  },
+  "e54067527aedb04d5f26f6471240caad": {
+    "id": "e54067527aedb04d5f26f6471240caad",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/D7VK-2.5-Released",
+    "title_en": "D7VK 2.5 Adds Glide Compatibility Mode To Fake A \"3dfx Voodoo 4 4500\" For Old Games",
+    "summary_en": "D7VK, the open-source project forked from DXVK for providing Direct3D 7 / 6 /5 / 3 APIs implemented atop the Vulkan API continues to find new ways of enhancing old game support under Linux. D7VK back in its v2.3 release reported reaching maturity for its old graphics APIs atop Vulkan but continues to find new ways of enhancing the code...",
+    "pub_date": "Sat, 05 Dec 2026 20:36:18 -0500",
+    "title_zh": "D7VK 2.5 新增 Glide 兼容模式，可模拟“3dfx Voodoo 4 4500”以支持老游戏",
+    "summary_zh": "D7VK 2.5 版本发布，这是一个基于 Vulkan 实现 Direct3D 7/6/5/3 API 的开源项目。新版本重写了显示模式报告/枚举以使用 DXVK 后端，修复了多个错误，并新增 Glide 兼容模式选项。启用后，对于先通过 DDraw 查询设备/适配器详情的旧游戏，会报告 3dfx Voodoo 4 4500 显卡以指示 Glide 能力，从而帮助《侠盗猎车手2》等游戏正确选择渲染路径。",
+    "fulltext_zh": "D7VK 2.5 新增 Glide 兼容模式，可模拟“3dfx Voodoo 4 4500”以支持老游戏\n\n2026年12月5日 晚上08:36 EST 发布。\n\nD7VK 是从 DXVK 分叉出来的开源项目，用于在 Vulkan API 之上实现 Direct3D 7/6/5/3 API，它持续寻找增强 Linux 下老游戏支持的新方法。D7VK 在 v2.3 版本中曾报告其基于 Vulkan 的旧图形 API 已达到成熟状态，但仍在继续寻找改进代码的新途径。\n\n在今天的 D7VK 2.5 版本中，包含了许多错误修复，显示模式报告/枚举已被重写为使用 DXVK 后端，以及其他改进。\n\nD7VK 还新增了一个 Glide 兼容模式选项，通过 ddraw.glideCompatibilityMode 启用。Glide 兼容模式用于那些最初使用 DDraw 查询设备/适配器详情的旧游戏。因此，当启用此选项时，会报告一块 3dfx Voodoo 4 4500 显卡以指示 Glide 能力。这反过来有助于《侠盗猎车手2》（GTA2）等游戏的选择。\n\n实际使用 Glide API 并通过 Vulkan 渲染可以通过其他方式实现。\n\n关于 D7VK 2.5 所有改进的更多细节可通过相关链接查看。\n\n其他新闻：FEX 2612 为在 ARM64 Linux 上运行 x86_64 游戏/应用带来更多 JIT 改进；Epic Games 以 EAC v2 将《堡垒之夜》以测试形式带到 Linux；Linux 补丁支持 Razer Edge 手持游戏主机；Alien Arena 登陆 Flathub 并推出多项优化；SDL 已为 Linux 的新任天堂 Switch 2 控制器驱动做好准备；DXVK-NVAPI 0.9.3 为使用最新 NVIDIA 驱动的 Linux 玩家带来不错的改进。\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。\n\n提醒：黑色星期五优惠及今年不幸的广告网络状况；Linux 7.5 将引入内核内 QUIC 实现；AI 生成、逆向工程的 NVDRIVER v0.1 发布，目标远大；Linux 因 AI/LLM 噪音而移除最后一批 1980 年代 VersaModular Eurocard “VME” vme_user 代码；Linux 7.4-rc5 发布：“又一个巨大的 RC”，伴随所有 AI 活动；Linux Mint 27 Beta 发布，带来新应用和完整 Wayland 支持；KDE Plasma 6.9 在假期前带来更多改进；SquashFS 因应对 AI 滋扰而出现大量补丁活动。\n\n同时提供无广告浏览、单页文章查看。法律免责声明、隐私政策、Cookie。版权所有 © 2004 - 2026。所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "7a17697f2301bd6e067b1af5b5b449be": {
+    "id": "7a17697f2301bd6e067b1af5b5b449be",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Vino-Driver-Redacted-Back",
+    "title_en": "Open-Source Developer Stands Up Against Synaptics Legal Threats For DisplayLink Driver",
+    "summary_en": "Debuting earlier this year was an open-source, reverse-engineered and AI-assisted Rust driver for modern DisplayLink hardware. This \"Vino\" driver was intended to be an open-source kernel driver for modern DisplayLink USB docks with hopes of eventually going to the mainline kernel. But Synaptics ultimately issued legal threats to take the driver down. In a surprising twist, the open-source Vino driver is now back up albeit with some code redacted while attempting to challenge Synaptics claims ove",
+    "pub_date": "Sat, 05 Dec 2026 15:36:28 -0500",
+    "title_zh": "开源开发者直面Synaptics法律威胁，为DisplayLink驱动辩护",
+    "summary_zh": "开源开发者Mike Lothian为其开发的Vino驱动——一个针对现代DisplayLink硬件的开源Rust内核驱动——公开挑战Synaptics的专利侵权指控。Synaptics声称该驱动侵犯其两项英国专利，并要求每周支付2.5万美元。Lothian认为专利无效，并给予Synaptics最后期限（12月18日）撤回威胁，否则将在英国知识产权局挑战专利有效性。目前驱动代码已部分删减后重新上线。",
+    "fulltext_zh": "今年早些时候，一款针对现代DisplayLink硬件的开源、逆向工程且AI辅助的Rust驱动首次亮相。这款名为“Vino”的驱动旨在成为现代DisplayLink USB扩展坞的开源内核驱动，并希望最终进入主线内核。但Synaptics最终发出法律威胁，要求下架该驱动。令人意外的是，开源Vino驱动现已重新上线，尽管部分代码被删减，同时试图挑战Synaptics的专利侵权主张。\n\n周五，开发Vino驱动的开源开发者Mike Lothian向Synaptics发送了一封信，并抄送邮件列表。Lothian请求Synaptics重新考虑其立场，并主张Vino驱动并未侵犯其专利。\n\n涉及的两项英国专利是GB2484736和GB2485613。第一项涵盖通过USB等通用传输层向外部显示器或扩展坞传输压缩显示数据的方法。GB2485613专利涉及一种显示控制器，该控制器通过传输协议接收压缩显示数据，将其存储在帧缓冲区中，并在需要时解压缩。\n\nLothian还主张，这款开源驱动为其产品增加了价值，同时限制了这些法律纠纷对Synaptics在开源社区声誉的损害。\n\n他的完整信息如下：\n\n“我写信是请求你们在开始挑战你们的专利之前，重新考虑对Vino的立场。\n\n你们已经明确表示不会许可GB2484736和GB2485613——你们声称Vino侵犯的两项专利。我认为这两项专利均无效，我正在准备向英国知识产权局挑战这两项专利。\n\n在此之前，我给你们最后一次机会，让Vino完全继续推进。\n\n在我看来，Vino为你们的产品增加了价值。它让人们可以在Linux上原生使用他们已经购买的DisplayLink扩展坞，而无需树外驱动。这有助于销售你们的硬件，而不是与之竞争。\n\n它没有给你们的竞争对手任何他们自己无法获得的东西。任何拥有扩展坞和USB分析仪的人都可以做到我所做的，而且Vino只与你们的硬件通信。\n\n它还将阻止你们的声誉在开源世界受到损害——从LWN和Phoronix的报道及其评论来看，损害已经相当大。\n\n请考虑一下利害关系。如果这两项专利被撤销，它们对所有人都将失效，而不仅仅是对我。在我看来，仅此一点就会‘摧毁’它们本应保护的竞争优势。让一个爱好者的开源驱动继续推进，对你们的代价要小得多。\n\n至于你们要求的25,000美元、每周增加25,000美元，我认为这在英国不合法也不可执行。但我更愿意回去改进Vino，而不是把时间花在法庭上，我想你们也不希望打官司。\n\n随着onsemi的收购预计明年完成，这似乎是重置你们与Linux社区关系的好时机。\n\n我所要求的只是一份书面承诺，即Synaptics不会根据这两项专利追究Vino或其开发者和使用者——例如免费许可或不起诉承诺。\n\n如果我在12月18日周五之前没有收到你们的回复，我将继续推进挑战。”\n\nLothian通过他的[链接]进一步说明了情况。至少目前，删减部分的代码可以在[链接]找到。\n\n非常有意思的是，Synaptics将如何决定处理这一开源驱动局面。\n\nTLMI：联想为2027年ThinkPad、ThinkStation、ThinkCenter准备新Linux驱动\nMemtest86+ 9.10发布，为多路服务器提供NUMA支持\n搭载骁龙X2 Plus的惠普OmniBook X笔记本14-kr1xxx获得Linux支持"
+  },
+  "ea694f3fe741ef6d368f21086e070f32": {
+    "id": "ea694f3fe741ef6d368f21086e070f32",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Open-Source-Burn-Out",
+    "title_en": "Opinion: Why So Many Open-Source Projects Burn Out",
+    "summary_en": "The following is a Phoronix reader provided guest opinion piece on the topic of open-source burn-out increasingly facing community/personal open-source software projects...",
+    "pub_date": "Sat, 05 Dec 2026 14:10:00 -0500",
+    "title_zh": "观点：为何如此多的开源项目走向倦怠",
+    "summary_zh": "本文探讨开源项目维护者倦怠的根源，指出用户期望与开发者回报之间的失衡是核心问题。用户将开源软件视为免费商业产品，不断提出需求，而开发者却需身兼数职且无偿劳动。项目越流行，反馈越负面，形成恶性循环。文章还提及AI辅助开发的影响，呼吁社区以测试、文档、补丁等非金钱方式回馈。",
+    "fulltext_zh": "观点：为何如此多的开源项目走向倦怠 - Phoronix\n观点：为何如此多的开源项目走向倦怠\n2026年12月5日 美国东部时间下午2:10。\n以下是一篇由Phoronix读者提供的客座观点文章，主题是社区/个人开源软件项目日益面临的开发者倦怠问题。\n最近有消息称，一个仅在GitHub上就有超过四百万次下载的项目再次停止开发，这再次引发了关于是什么导致开源维护者倦怠的疑问。值得注意的是，作者仍在使用该应用，对其功能感到满意，并认可其技术潜力。消失的是继续开发和维护它的动力。\n开源生态系统的一个根本问题在于，用户对开发者的期望与开发者从工作中获得的回报之间存在失衡。\n考虑一个相当典型的场景。用户报告了一个开发者本人从未遇到过的bug。开发者自愿花时间复现、调查并修复它。用户确认修复有效，却紧接着提出一个全新功能的需求，往往远远超出原始问题的范围。\n开发者完成无偿工作后得到的回报，实际上就是更多的无偿工作。\n用户可能并非有意表现得不知感恩或要求过多。问题在于这种互动模式已日益常态化。\n开源中的消费者心态\n矛盾的是，商业软件的用户尽管实际上**为产品付费**，却往往对软件开发的**直接影响力远小于**独立维护的开源软件用户。\n商业软件公司雇佣产品经理、技术支持团队和其他机制来筛选和优先处理用户反馈。新功能是根据业务目标、可用资源和经济可行性来实施的，而不是仅仅因为有人在论坛或公共bug跟踪器上提出了请求。\n另一方面，独立的开源开发者经常最终要扮演程序员、软件架构师、QA工程师、产品经理、技术支持专家和社区版主——所有这些都不一定获得任何报酬。\n这造成了一种奇特的情况：工作获得财务回报最少的开发者，往往最直接地暴露在用户的需求之下。\n在这一过程中，部分开源社区似乎采纳了付费客户的期望，却没有相应的财务关系。\n当流行成为负担\n随着开源项目越来越受欢迎，一个相当不健康的反馈循环可能出现：\n在这种情况下，项目的成功本身可能促使其最终消亡。\n开发者对自己工作的被感知方式获得了严重扭曲的画面。每天可能有数百或数千人使用某个应用并对其非常满意，但绝大多数可见反馈可能由抱怨、bug报告和附加功能请求组成。\n流行开源应用的下载量与愿意积极支持其开发的人数之间的差距可能尤为惊人。\n支持不一定意味着财务贡献。测试新版本、改进文档、提交补丁、帮助其他用户、提供经过充分研究的bug报告或仅仅表达赞赏，都是回馈的有意义方式。\n不幸的是，项目的流行度通常以下载量、星标数和活跃用户数来衡量，而这些都不一定能转化为维持项目生存所需的资源。\n**没有互惠的流行可能成为负担而非回报。**\nAI辅助开发的影响\nAI辅助编程的广泛采用"
+  },
+  "9f540cab91c7ca070952eb2b1ba9a5af": {
+    "id": "9f540cab91c7ca070952eb2b1ba9a5af",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Omarchy-4.6",
+    "title_en": "Omarchy 4.6 Released WIth More AI Integration, New Apps & Gaming Optimizations",
+    "summary_en": "Omarchy 4.6 stable released today as the newest release of this Arch Linux distribution focused on local AI integration and a performant, modern experience from AI development to gaming...",
+    "pub_date": "Sat, 05 Dec 2026 12:57:21 -0500",
+    "title_zh": "Omarchy 4.6 发布：更多 AI 集成、新应用与游戏优化",
+    "summary_zh": "Omarchy 4.6 稳定版发布，这是专注于本地 AI 集成与高性能现代体验的 Arch Linux 发行版。新版本带来自有启动画面、支持在 Linux 上部署带 EAC v2 的 Epic Games 商店、更快的启动速度、对新一代 Intel/AMD、Apple Silicon 及高通骁龙 X 笔记本的改进支持、默认加密所有新安装、新的游戏优化，并在检测到 AMD GPU 时预装部分 ROCm 库，还新增自有文件管理器、AI 游戏平台 Game Vibes、默认浏览器改为 Google Chrome，以及 Omarchy 中国版。",
+    "fulltext_zh": "Omarchy 4.6 发布：更多 AI 集成、新应用与游戏优化 - Phoronix\n\nOmarchy 4.6 发布：更多 AI 集成、新应用与游戏优化\n2026 年 12 月 5 日美国东部时间下午 12:57。\n\nOmarchy 4.6 稳定版于今日发布，这是该 Arch Linux 发行版的最新版本，专注于本地 AI 集成以及从 AI 开发到游戏的高性能现代体验。\n\nOmarchy 4.6 带来了自己的启动画面方案，使在 Linux 上部署带 EAC v2 的 Epic Games 商店变得简单，启动速度更快，对笔记本的支持得到改进——从较新的 Intel/AMD 笔记本到 Apple Silicon 再到高通骁龙 X 笔记本，默认加密所有新安装，新的游戏优化，在检测到 AMD GPU 时开箱即用地提供部分 ROCm 库，等等。\n\nOmarchy 4.6 还带来了对 NVIDIA RTX Spark 和 DGX Spark 硬件的支持，目前重点支持的笔记本为 ASUS ProArt P14 和 Dell XPS 16 Creator Edition。\n\nOmarchy 4.6 新增的应用包括其自有文件管理器、作为“小型街机”用于 AI 氛围编程游戏的 Game Vibes、将 Google Chrome 作为新的默认浏览器等。Omarchy 4.6 现在还推出了带有各种定制内容的 Omarchy 中国版。\n\n下载及 Omarchy 4.6 众多变更的更多详情请见\n\nThe Ur Project Begins Taking Shape For Linux Distro Led By Former Intel Clear Linux Dev\nAlpine Linux 3.25 Released With Linux 7.3 Kernel, PostgreSQL 19 Default\nOmarchy 4.6-rc2 Now Encrypts All New Installs & Brings Gaming Optimizations\nAI Fueled Fork Of Haiku OS Working On Vulkan Support\nArmbian Now Offering \"Agentic Desktop\" Version With Hyprland\nLinux Mint 27 Beta Released With New Apps, Full Wayland Support\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他\n\n提醒：今年的黑色星期五优惠与不幸的广告网络状况\nLinux 7.5 将引入内核内 QUIC 实现\nAI 生成、逆向工程的 NVDRIVER v0.1 发布，目标远大\nLinux 因 AI/LLM 噪音而移除最后一批 1980 年代 VersaModular Eurocard \"VME\" vme_user 代码\nLinux 7.4-rc5 发布：“又一个巨大的 RC”，伴随所有 AI 活动\nLinux Mint 27 Beta 发布，带来新应用与完整 Wayland 支持\nKDE Plasma 6.9 在假期前带来更多改进\nSquashFS 因应对 AI 滋扰而出现大量补丁活动\n\n同时享受无广告浏览、\n单页文章视图\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "61c036cf22730425c6dafa445bb848d3": {
+    "id": "61c036cf22730425c6dafa445bb848d3",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/parrot-os-7-5-security-focused-distro-released-with-hyprland-edition",
+    "title_en": "Parrot OS 7.5 Security-Focused Distro Released with Hyprland Edition",
+    "summary_en": "Parrot OS 7.5 security-oriented distribution is now available for download with Limux kernel 7.2, new Hyprland edition, as well as new and updated tools.\nThe post Parrot OS 7.5 Security-Focused Distro Released with Hyprland Edition appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Sat, 05 Dec 2026 14:11:42 +0000",
+    "title_zh": "Parrot OS 7.5 安全导向发行版发布，新增 Hyprland 版本",
+    "summary_zh": "Parrot OS 7.5 安全导向发行版现已开放下载，搭载 Linux 7.2 内核，新增 Hyprland 桌面版本，并包含全新及更新的工具。",
+    "fulltext_zh": "Parrot OS 7.5 安全导向发行版现已开放下载，搭载 Linux 7.2 内核，新增 Hyprland 版本，以及全新和更新的工具。\n\n文章《Parrot OS 7.5 安全导向发行版发布，新增 Hyprland 版本》首次出现在 9to5Linux 上——未经许可请勿转载本文。本 RSS 源面向读者，而非抓取程序。"
+  },
+  "722cfaf4159fe2145f7610a39e531e26": {
+    "id": "722cfaf4159fe2145f7610a39e531e26",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/ultramarine-45-is-out-based-on-fedora-linux-45-linux-7-3-and-kde-plasma-6-8",
+    "title_en": "Ultramarine 45 Is Out Based on Fedora Linux 45, Linux 7.3, and KDE Plasma 6.8",
+    "summary_en": "Ultramarine 45 Linux distribution is now available for download based on Fedora Linux 45 and Linux kernel 7.3, and featuring the latest KDE Plasma 6.8 desktop environment.\nThe post Ultramarine 45 Is Out Based on Fedora Linux 45, Linux 7.3, and KDE Plasma 6.8 appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Sat, 05 Dec 2026 10:35:41 +0000",
+    "title_zh": "Ultramarine 45 发布，基于 Fedora Linux 45、Linux 7.3 和 KDE Plasma 6.8",
+    "summary_zh": "Ultramarine 45 Linux 发行版现已开放下载，基于 Fedora Linux 45 和 Linux 内核 7.3 构建，并搭载最新的 KDE Plasma 6.8 桌面环境。",
+    "fulltext_zh": "Ultramarine 45 Linux 发行版现已开放下载，基于 Fedora Linux 45 和 Linux 内核 7.3 构建，并搭载最新的 KDE Plasma 6.8 桌面环境。"
+  },
+  "7cdfa84fdc03db52bf65c03e89ce6b71": {
+    "id": "7cdfa84fdc03db52bf65c03e89ce6b71",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/peazip-11-5-open-source-archive-manager-adds-customizable-navigation-sidebar",
+    "title_en": "PeaZip 11.5 Open-Source Archive Manager Adds Customizable Navigation Sidebar",
+    "summary_en": "PeaZip 11.5 open-source archive manager is now available for download with a customizable navigation sidebar, improved handling of passwords, and more.\nThe post PeaZip 11.5 Open-Source Archive Manager Adds Customizable Navigation Sidebar appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Sat, 05 Dec 2026 10:02:46 +0000",
+    "title_zh": "PeaZip 11.5 开源压缩包管理器新增可自定义导航侧边栏",
+    "summary_zh": "PeaZip 11.5 开源压缩包管理器现已开放下载，新版本带来可自定义的导航侧边栏、改进的密码处理功能等多项更新。",
+    "fulltext_zh": "PeaZip 11.5 开源压缩包管理器现已开放下载，新版本带来可自定义的导航侧边栏、改进的密码处理功能等多项更新。"
   }
 }

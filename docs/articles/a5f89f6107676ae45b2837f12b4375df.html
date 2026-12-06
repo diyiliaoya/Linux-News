@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>这家英国公司让我们看到了面向创客的开源GPS手表的希望 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #10b9811a; color: #10b981;
+    border: 1px solid #10b98130;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月06日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">软件应用</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>这家英国公司让我们看到了面向创客的开源GPS手表的希望</h1>
+
+  <div class="article-summary">英国爱丁堡公司UNA将其可维修GPS运动手表重新定位为面向创客、开发者和DIY爱好者的开源平台，在GitHub上公开了内核、SDK和硬件文件。用户可自行编写运动、健康追踪等应用，或借助Claude Code、Codex等AI编程代理完成开发，并先在桌面模拟器中测试。手表采用六模块可维修设计，支持GPS、光学心率、气压高度计等功能，售价249美元且无订阅费。不过心率传感器库和蓝牙协议栈仍为闭源组件。</div>
+
+  <div class="article-body"><p>这家英国公司让我们看到了面向创客的开源GPS手表的希望</p><p>GPS手表公司UNA表示，人们希望构建自己的软件，并已将手表的内核、SDK和硬件文件上传至GitHub。</p><p>这个新的开源硬件项目为创客、折腾爱好者和开发者带来了好消息。</p><p>这家位于爱丁堡的公司推出了一款可维修的GPS手表，现将其重新定位为一个可自行编程的平台，提供开放的SDK并集成AI编程代理。</p><p>UNA Watch概览</p><p>UNA Watch是一款可维修的GPS运动手表，由六个模块组成，通过T3 Torx螺丝固定，并销售电池和显示屏等备件。</p><p>功能包括GPS、GLONASS、Galileo、北斗和QZSS信号，光学心率、气压高度计和运动追踪。活动可同步至Strava，并提供手机通知和音乐控制功能。</p><p>模式涵盖跑步、徒步、骑行、跑步机、步行和健身，配备1.2英寸内存像素显示屏。</p><p>手表通过USB-C充电，并配备可更换电池。UNA声称日常使用续航可达7天，开启GPS时续航可达16小时。该公司还表示，手表运行自有操作系统，应用以C++编写。</p><p>就在几天前，该公司宣布了相关消息，现在将这款手表描述为面向开发者、创作者和折腾爱好者的产品，他们希望摆脱大科技公司。</p><p>编写自己的手表应用，或让AI代理代劳</p><p>UNA表示，AI使软件开发变得更加容易，越来越多的人希望拥有自己的健康数据，而不是为订阅付费。</p><p>用户可以编写自己的运动应用、健康追踪、目标和菜单，并先在桌面模拟器中进行测试。</p><p>该平台附带了技能，让Claude Code和Codex等编程代理能够设置工具链、构建应用并提交至商店。</p><p>大部分开源，少数部分闭源</p><p>上述大部分功能基于公开代码，其中内核采用MIT许可证。</p><p>硬件仓库包含六块电路板的原理图、装配图和制造图纸，以及机械部件的3D文件，采用CC BY 4.0许可证。</p><p>UNA Watch用户还可以自由地在Docker中构建内核，通过引导程序的USB驱动器安装，之后恢复出厂镜像。</p><p>不过并非所有内容都是开源的，心率传感器库和蓝牙协议栈是闭源组件，内核仓库中未提供引导程序源代码。</p><p>使用无需编程</p><p>这款手表确实面向折腾爱好者，但不需要软件开发技能，因为用户可以从配套应用（适用于相关平台）安装社区应用。</p><p>企业客户有单独方案</p><p>企业客户可以自带传感器，UNA负责从硬件、固件到制造的一切。</p><p>UNA表示该平台并非医疗设备，任何认证责任在于客户。</p><p>这意味着如果客户希望在具有特定法规的医疗环境中使用该设备，必须从相关认证机构获得认证。</p><p>价格与购买</p><p>售价249美元，无需订阅。</p><p>可从UNA官网购买，订单发货至英国、欧盟、美国、挪威、瑞士和加拿大。其中，英国、欧盟和美国免运费。</p><p>其他地区也可配送，但需注意额外的进口关税和税费。</p><p>如需跟踪开发进展，可访问相关页面，其中列出了计划功能，如通知过滤等。</p><p>喜欢这篇更新？支持独立的Linux新闻报道</p><p>It's FOSS过去14年来一直帮助人们使用Linux。帮助我们保持独立于大科技公司。成为Plus会员，享受无广告阅读并获得5本电子书。</p><p>一次付费，永久享受</p><p>任意金额，无承诺</p><p>跳过Google搜索结果中的AI垃圾和SEO垃圾</p><p>告诉Google你偏好It's FOSS，搜索时它会更频繁地展示我们由经验丰富的Linux用户创建的Linux新闻和教程。只需点击一下。</p><p>设为首选来源</p><p>🐧 今天来玩Tuxdle——每日Linux填字游戏</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/una-gps-watch-builders/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

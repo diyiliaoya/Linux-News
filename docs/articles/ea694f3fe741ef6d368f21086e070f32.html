@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>观点：为何如此多的开源项目走向倦怠 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #10b9811a; color: #10b981;
+    border: 1px solid #10b98130;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月06日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">软件应用</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>观点：为何如此多的开源项目走向倦怠</h1>
+
+  <div class="article-summary">本文探讨开源项目维护者倦怠的根源，指出用户期望与开发者回报之间的失衡是核心问题。用户将开源软件视为免费商业产品，不断提出需求，而开发者却需身兼数职且无偿劳动。项目越流行，反馈越负面，形成恶性循环。文章还提及AI辅助开发的影响，呼吁社区以测试、文档、补丁等非金钱方式回馈。</div>
+
+  <div class="article-body"><p>观点：为何如此多的开源项目走向倦怠 - Phoronix</p><p>观点：为何如此多的开源项目走向倦怠</p><p>2026年12月5日 美国东部时间下午2:10。</p><p>以下是一篇由Phoronix读者提供的客座观点文章，主题是社区/个人开源软件项目日益面临的开发者倦怠问题。</p><p>最近有消息称，一个仅在GitHub上就有超过四百万次下载的项目再次停止开发，这再次引发了关于是什么导致开源维护者倦怠的疑问。值得注意的是，作者仍在使用该应用，对其功能感到满意，并认可其技术潜力。消失的是继续开发和维护它的动力。</p><p>开源生态系统的一个根本问题在于，用户对开发者的期望与开发者从工作中获得的回报之间存在失衡。</p><p>考虑一个相当典型的场景。用户报告了一个开发者本人从未遇到过的bug。开发者自愿花时间复现、调查并修复它。用户确认修复有效，却紧接着提出一个全新功能的需求，往往远远超出原始问题的范围。</p><p>开发者完成无偿工作后得到的回报，实际上就是更多的无偿工作。</p><p>用户可能并非有意表现得不知感恩或要求过多。问题在于这种互动模式已日益常态化。</p><p>开源中的消费者心态</p><p>矛盾的是，商业软件的用户尽管实际上**为产品付费**，却往往对软件开发的**直接影响力远小于**独立维护的开源软件用户。</p><p>商业软件公司雇佣产品经理、技术支持团队和其他机制来筛选和优先处理用户反馈。新功能是根据业务目标、可用资源和经济可行性来实施的，而不是仅仅因为有人在论坛或公共bug跟踪器上提出了请求。</p><p>另一方面，独立的开源开发者经常最终要扮演程序员、软件架构师、QA工程师、产品经理、技术支持专家和社区版主——所有这些都不一定获得任何报酬。</p><p>这造成了一种奇特的情况：工作获得财务回报最少的开发者，往往最直接地暴露在用户的需求之下。</p><p>在这一过程中，部分开源社区似乎采纳了付费客户的期望，却没有相应的财务关系。</p><p>当流行成为负担</p><p>随着开源项目越来越受欢迎，一个相当不健康的反馈循环可能出现：</p><p>在这种情况下，项目的成功本身可能促使其最终消亡。</p><p>开发者对自己工作的被感知方式获得了严重扭曲的画面。每天可能有数百或数千人使用某个应用并对其非常满意，但绝大多数可见反馈可能由抱怨、bug报告和附加功能请求组成。</p><p>流行开源应用的下载量与愿意积极支持其开发的人数之间的差距可能尤为惊人。</p><p>支持不一定意味着财务贡献。测试新版本、改进文档、提交补丁、帮助其他用户、提供经过充分研究的bug报告或仅仅表达赞赏，都是回馈的有意义方式。</p><p>不幸的是，项目的流行度通常以下载量、星标数和活跃用户数来衡量，而这些都不一定能转化为维持项目生存所需的资源。</p><p>**没有互惠的流行可能成为负担而非回报。**</p><p>AI辅助开发的影响</p><p>AI辅助编程的广泛采用</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Open-Source-Burn-Out" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
