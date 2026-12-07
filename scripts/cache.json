@@ -24814,5 +24814,115 @@
     "title_zh": "PeaZip 11.5 开源压缩包管理器新增可自定义导航侧边栏",
     "summary_zh": "PeaZip 11.5 开源压缩包管理器现已开放下载，新版本带来可自定义的导航侧边栏、改进的密码处理功能等多项更新。",
     "fulltext_zh": "PeaZip 11.5 开源压缩包管理器现已开放下载，新版本带来可自定义的导航侧边栏、改进的密码处理功能等多项更新。"
+  },
+  "5380658765cd08b140a75654be8f8ec3": {
+    "id": "5380658765cd08b140a75654be8f8ec3",
+    "source": "OMG! Ubuntu",
+    "url": "https://www.omgubuntu.co.uk/2026/12/deadbeef-1104-update-album-artwork",
+    "title_en": "DeaDBeef 1.10.4 adds easy layout undo, cover art editing",
+    "summary_en": "A new version of DeaDBeef, the open source audio player, is out with support for playing network streams and HLS via ffmpeg. DeaDBeeF 1.10.4 bolsters handling, re-enabling its MusicBrainz cover art fetcher and adding an option to hide the inline album art in the media library view, show beside folders or tracks or both. And you can add a track cover art playlist column. A new dedicated Artwork tab in track properties. Here you can see and manage embedded covers – plural, since the player can now",
+    "pub_date": "Sun, 06 Dec 2026 22:57:23 +0000",
+    "title_zh": "DeaDBeef 1.10.4 新增便捷布局撤销与封面艺术编辑功能",
+    "summary_zh": "开源音频播放器 DeaDBeef 发布 1.10.4 版本，新增通过 ffmpeg 播放网络流和 HLS 的支持，重新启用 MusicBrainz 封面获取器，并允许在媒体库视图中隐藏内联专辑封面。用户现在可以管理 FLAC、Ogg、Opus、APEv2 和 MP4 标签中的多张嵌入封面，布局设计模式支持撤销/重做，还提供两个一键 UI 布局预设。此外修复了 30 多个问题，包括 CD 音频插件崩溃和频谱分析器缓冲区溢出。",
+    "fulltext_zh": "开源音频播放器 DeaDBeef 发布了新版本，支持通过 ffmpeg 播放网络流和 HLS。\n\n新版本增强了处理能力，重新启用了 MusicBrainz 封面获取器，并新增选项，可在媒体库视图中隐藏内联专辑封面，选择在文件夹旁、曲目旁或两者旁显示。你还可以添加一个曲目封面播放列表列。\n\n在曲目属性中新增了标签页。在这里你可以查看和管理嵌入的封面——复数形式，因为播放器现在可以读取 FLAC、Ogg、Opus、APEv2 和 MP4 标签中嵌入的多张封面。\n\n除此之外，还有许多较小的调整。GTK3 界面现在在媒体库和播放列表搜索框中有一个“清除”按钮，并允许自定义示波器和频谱分析器中使用的颜色。\n\n自定义更多颜色\n\nDeaDBeef 最大的吸引力之一是其可自定义的界面。然而，对于普通用户来说，这也是它最大的缺点之一，因为设计模式并不是最直观的。\n\n因此，我很高兴看到这次更新在使用布局“设计模式”时增加了撤销/重做支持，并且对于想要“重置”为原始外观的用户，菜单中提供了两个一键式 UI 布局预设。\n\n从命令行执行插件操作\n\nMP3（lame）转换器预设中新增了参数\n\nWavPack 插件中支持 DSD DoP 输出\n\n歌词插件在需要时回退到未同步歌词\n\n将 ID3v2 TPE2 读写为专辑艺术家\n\n曲目属性中显示 AAC 编解码器配置文件\n\nSID 时钟速度选项：自动、PAL 和 NTSC\n\n这款开源播放器也为 macOS 改进了其 macOS 界面，增加了 Liquid Glass 风格效果，支持将曲目拖入应用程序，按下时对项目使用 QuickLook。\n\n1.10.4 还修复了 30 多个报告的问题，从容易崩溃的 CD 音频插件到频谱分析器中的缓冲区溢出。GTK 界面中各种导致挂起和冻结的原因也已解决。\n\nDeaDBeef 是免费的开源软件，适用于 Windows、macOS 和 Linux。\n\n可以从 SourceForge 下载安装程序，包括适用于 Ubuntu 的 DEB 包（x86-64 和 Arm64）。我在本文中使用了 DEB 包，它应该适用于 Ubuntu 24.04 LTS 及以上版本，以及基于 Ubuntu 的发行版如 Linux Mint。"
+  },
+  "42c280d60b24406bdf8411d4f98218b3": {
+    "id": "42c280d60b24406bdf8411d4f98218b3",
+    "source": "OMG! Ubuntu",
+    "url": "https://www.omgubuntu.co.uk/2026/12/purism-librem-5-v2-spacemit-k3-upgrade",
+    "title_en": "Purism’s next Linux phone gets a major CPU upgrade",
+    "summary_en": "Purism has announced a major hardware change for its upcoming Librem 5 v2 Linux smartphone. The crowdfunding campaign for the Librem 5 v2 launched in November with a spec sheet built around a SpacemiT K1 RISC-V processor. That&#8217;s changed. Purism now say the Librem 5 V2 will be powered by the SpacemiT K3. The K3 is a big upgrade over the K1 initial billed, using a newer CPU architecture with full support for the RVA23 profile (Ubuntu 26.04 LTS and later only run on RVA23 capable RISC-V platf",
+    "pub_date": "Sun, 06 Dec 2026 16:59:23 +0000",
+    "title_zh": "Purism 下一代 Linux 手机迎来重大 CPU 升级",
+    "summary_zh": "Purism 宣布其即将推出的 Librem 5 v2 Linux 智能手机将进行重大硬件变更，从原定的 SpacemiT K1 处理器升级为 K3 处理器。K3 采用更新架构并完整支持 RVA23 规范，性能大幅提升，但功耗也更高。为此，手机在电池模式下仅启用八核中的四核， docked 时解锁全部核心。众筹价格保持 1599 美元起，预计 2028 年春季发货。",
+    "fulltext_zh": "Purism 为其即将推出的 Librem 5 v2 Linux 智能手机宣布了一项重大硬件变更。\n\nLibrem 5 v2 的众筹活动于 11 月启动，当时的规格表围绕 SpacemiT K1 RISC-V 处理器构建。现在情况变了。\n\nLibrem 5 V2 将搭载 K3 处理器。K3 相比最初宣传的 K1 是一次重大升级，它采用更新的 CPU 架构，完整支持 RVA23 规范（Ubuntu 26.04 LTS 及更高版本将支持符合该规范的 RISC-V 平台，因此就面向未来而言，这次升级是受欢迎的）。\n\nPurism 表示，K3 为“ demanding 工作负载提供了显著更大的容量”，从而为用户带来“更多余量用于多任务处理、软件开发、媒体和桌面级应用”。\n\n但性能提升也意味着功耗增加。在智能手机上这并不理想。为此，在电池供电模式下，K3 的八个核心中只有四个会被使用，当手机 docked 时才会解锁全部八个核心。\n\n该手机运行 Purism 基于 Debian 的 PureOS，因此当 docked 时，那些额外核心会派上用场，因为手机可用于“融合”桌面计算。\n\n尽管换用了更好的芯片，Purism 并未改变众筹价格。愿意支持这款手机（还包括 128GB 存储和 16GB 内存）的买家可以从 1599 美元起支持，不含运费、销售税和进口费用。\n\nv2 手机的其余部分与第一代版本基本保持不变。它使用相同的机箱，配备 5.7 英寸（1440 × 720）显示屏，并继续为硬件组件提供物理 kill 开关。\n\n现在就支持，2028 年拿到手\n\n想参与吗？Librem 5 v2 可通过 Purism 的众筹平台以 1599 美元起支持，该平台接受认捐直至 2027 年 2 月 15 日。该公司表示，捐款不可退还，回报不保证。\n\n手机本身要到 2028 年春季才会进入人们的口袋。\n\n所有者可能不想永远运行基于 Debian 的 PureOS。"
+  },
+  "3f59ffdc4eecac74ad0bfb3f527490a8": {
+    "id": "3f59ffdc4eecac74ad0bfb3f527490a8",
+    "source": "DistroWatch",
+    "url": "https://distrowatch.com/13064",
+    "title_en": "DistroWatch Weekly, Issue 1202",
+    "summary_en": "The DistroWatch news feed is brought to you by TUXEDO COMPUTERS.  This week in DistroWatch Weekly: \nReview: Ladybird Alpha\nNews: MidnightBSD introduces new terminal, openSUSE presents single sign-on, FreeBSD Foundation receives investment to further development\nQuestions and answers: Removing old kernels\nReleased last week: 4MLinux 53.0, Planeta Tecno OS 8, Mabox Linux 26.11, FyshOS 0.1, NixOS 26.11, MODICIA O.S. 7.3.6, VoidStation 2026.12,....",
+    "pub_date": "",
+    "title_zh": "DistroWatch周刊第1202期",
+    "summary_zh": "本期DistroWatch周刊包含Ladybird Alpha的评测，报道了MidnightBSD新终端、openSUSE单点登录、FreeBSD基金会投资推进子项目等新闻，并回答了关于移除旧内核的问题。此外还列出了上周发布的多款发行版更新、种子下载、即将发布的版本以及关于已安装内核数量的民意调查。",
+    "fulltext_zh": "DistroWatch周刊第1202期（DistroWatch.com新闻）\nDistroWatch.com由以下赞助商支持\n新闻/观点/评测 ▼\n发布公告\nDW周刊/评测存档\n访客评分与评测\n项目评分排名\n播客、新闻通讯与评测\n跨发行版比较软件包\n显示所有发行版的软件包版本\n搜索发行版 - 高级\n已停止的发行版\n教程与学习 ▼\n搜索文章\n问答专栏\n技巧与窍门专栏\n误区与误解专栏\n简化手册页\n其他操作系统\n发行版验证密钥\n可视化发行版家族树\n常见问题\n我们的捐赠计划\n小型企业电话系统\nFreeBSD基金会获得投资以推进九个子项目\nopenSUSE在所有服务中推出单点登录\nMidnightBSD测试新终端\nDebian在Steam Deck上运行\nPop!_OS引入绘图板支持和自动更新\nUbuntu展示新AI桌面工具\nDebian发布13.8介质\nCalyxOS概述当前和计划功能\nDebian的APT精简旧功能\nPeppermint迁移至XLibre\n易于使用的PBX - 托管或自管理\nLinux电话系统\n免费实时聊天解决方案\n集成呼叫中心软件\n联络中心软件\n远程工作应用：iOS或Android\n免费视频会议\n3CX的VoIP/PBX指南\n不要措手不及，制定灾难恢复计划！\n必要的实时聊天报告和统计\n导致呼叫欺诈的常见错误\nWhatsApp Business与3CX WhatsApp API集成\n3CX StartUP的5个杀手级功能\n不要成为“那种”人 第1卷：保管复杂凭证\n不要成为“那种”人 第2卷：呼叫欺诈\n不要成为“那种”人 第3卷：四大安全提示\n不要成为“那种”人 第4卷：监控你的实例\nRed Hat周五五件事 - 2026年12月4日\nTumbleweed月度更新 - 2026年11月\nUbuntu每周新闻通讯972\nPCLinuxOS杂志2026年12月\nArmbian新闻通讯2026年11月\nFull Circle每周新闻\nPodcast Projets Libres\nDistrohoppers' Digest\n最新新闻与更新\n新闻筛选选项\nDistroWatch周刊第1202期\n评测：Ladybird Alpha\n新闻：MidnightBSD推出新终端，openSUSE展示单点登录，FreeBSD基金会获得投资以推进开发\n问答：移除旧内核\n上周发布：4MLinux 53.0、Planeta Tecno OS 8、Mabox Linux 26.11、FyshOS 0.1、NixOS 26.11、MODICIA O.S. 7.3.6、VoidStation 2026.12、Ultramarine Linux 45\n种子角：Parrot、Raspberry Pi OS\n即将发布：FreeBSD 15.2、TrueNAS 27、Zorin OS 18.2\n民意调查：你的主发行版上安装了多少个内核？\n阅读本周DistroWatch周刊的更多内容...\nCommodore OS Vision是一个64位Linux发行版，最初基于Linux Mint，现在是非官方的MX Linux衍生版。该发行版为Commodore爱好者和欣赏复古风格界面的用户创建。Commodore OS Vision使用MATE桌面环境，具有复古外观和效果。它带有经典的Commodore倾向，精选的应用程序让人联想到经典的Amiga对应产品。\n问答：探索Flatpak和Snap软件包的替代方案\n问答：在DVD或USB拇指驱动器上安装多个发行版\n技巧与窍门：自由、稳定和轻量级的含义\n问答：从源代码升级软件\n问答：将功能从一个发行版导入另一个发行版\n问答：在启动时挂载网络共享\n技巧与窍门：用PinePhone（或其他微型计算机）做的傻事\n技巧与窍门：通过moreutils获得更多实用工具\n问答：回滚软件包更新\n技巧与窍门：创建、删除、修改和忽略别名\n版权所有 © 2001 - 2026 Atea Ataroa Limited。保留所有权利。所有商标均为其各自所有者的财产。\n更改隐私设置\n联系、更正和建议：\nbc1qxes3k2wq3uqzr074tkwwjmwfe63z70gwzfu4lx\nlnurl1dp68gurn8ghj7ampd3kx"
+  },
+  "efa54bb37a1f16d73d4792b39f89a730": {
+    "id": "efa54bb37a1f16d73d4792b39f89a730",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Linux-7.4-rc6",
+    "title_en": "Linux 7.4-rc6 Released With Plenty More AI Bug Fixes",
+    "summary_en": "While the Linux 7.4 kernel cycle should be slowing down with the \"-rc6\" now released, changes continue to flow heavy in this AI/LLM driven world. Linux 7.4 is still working toward the stable release before the end of December but patch activity remains high and hopefully will not interfere with Linus Torvalds' food-coma plans for the holidays...",
+    "pub_date": "Sun, 06 Dec 2026 18:19:44 -0500",
+    "title_zh": "Linux 7.4-rc6 发布，带来大量 AI 错误修复",
+    "summary_zh": "Linux 7.4-rc6 已发布，尽管版本号已到 rc6，但补丁数量仍高于历史水平，其中许多修复由 AI 开发或辅助完成。Linus Torvalds 表示，若一切正常，7.4 正式版将在圣诞节前发布，并呼吁开发者提前准备好 7.5 合并窗口的拉取请求，以便大家安心过节。本次更新以驱动、网络和自测更新为主，包含大量小型修复。",
+    "fulltext_zh": "Linux 7.4-rc6 发布，带来大量 AI 错误修复\n2026 年 12 月 6 日 18:19 EST 发布。\n随着“-rc6”的发布，内核周期本应放缓，但在这个由 AI/LLM 驱动的世界里，变更仍然大量涌入。Linux 7.4 仍在朝着 12 月底前发布稳定版的目标推进，但补丁活动依然频繁，希望这不会干扰 Linus Torvalds 的假日美食昏迷计划。\n本周继续出现了各种各样的错误/回归修复，其中许多是由 AI 开发或协助完成的。包括许多小的图形/显示驱动修复、各种 NVMe 修复和怪癖处理，以及遍布庞大代码库的随机其他修复。\nLinus Torvalds 在今天的公告中写道：\n“所以我们越来越接近最终的 7.4 版本，发布候选版正在缓慢——哦如此缓慢地——开始缩小。\n当然，‘开始缩小’仍然远高于历史规模：这绝不是一个小的 rc6 版本。\n也许现在是时候开始讨论即将到来的假日季了：如果一切继续正常，7.4 将在圣诞节前发布。\n我希望大家在假期里放松。包括我自己。\n所以我实际上不认为我会在 7.4 发布后立即开始大量合并——（我肯定会做一些，但不会非常积极。\n但我也*不*希望看到人们给我发送延迟的拉取请求。\n不仅合并窗口的拉取请求应该在合并窗口开始前准备好（*一如既往*，即使有些人似乎对此非常困惑，尽管这已经是二十多年的规则了），而且我真的不希望人们试图在假期期间提交这些拉取请求。\n换句话说：下一个合并窗口将非常悠闲，我预计会拖拖拉拉，因为我有家人在身边和其他事情要做。但这*不*意味着拉取请求可以迟到。\n恰恰相反：我希望其他人尽早准备好他们的拉取请求，这样所有其他维护者也可以进入假日美食昏迷冬眠模式。\n让我们让假日季对每个人都安静平和。在圣诞节*之前*安排好一切。把你们针对 7.5 的拉取请求发给我，然后就可以关门歇业了。\n因为如果事情没准备好，那就是没准备好。不要认为事情如此关键，以至于如果你不能在圣诞节前完成，就必须为 7.5 完成。新的一年即将到来，我们会有不包含假期的发布。\n总之，关于当前的 rc：没有什么看起来特别奇怪。驱动、网络和自测更新占主导，但各处都有各种修复：核心 vfs、一些文件系统（smb、btrfs、xfs）、一些架构工作（x86、arm64、parisc）。大量主要是相当小的修复，遍布各处。\n所以它很大，就像 7.4 中的所有东西一样，但除了其庞大的规模外，没有什么看起来不对劲。而且它*确实*比 rc5 小，诚然这并不能说明太多。”\n查看概述以了解这个内核版本即将推出的有趣变化。\n如果一切顺利，Linux 7.4 稳定版将在两周后发布，如果需要额外的发布候选版，可能会推迟到三周后。无论如何，这将是给 Linux 粉丝的一份不错的年终假日礼物。\nLinux 7.5 终于更新了 1990 年代末的 Zlib DEFLATE 代码\n亚马逊希望将 Linux 的核心调度扩展到抵御更多侧信道攻击\n谷歌工程师探索“Extmem”用于 Linux NUMA 感知的启动内存划分\nLinux 多内核工作现在可在 RISC-V 上运行，AMD IOMMU 集成\nLinux 5.10 LTS 和 5.15 LTS 内核达到生命周期终点\n针对 SHA-512 的新 AVX2 优化将进入 Linux 7.5\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动、"
+  },
+  "19c9e7a845a5c021de9c49651c5b3c4c": {
+    "id": "19c9e7a845a5c021de9c49651c5b3c4c",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/USB4STREAM-Coupling",
+    "title_en": "Intel Further Enhancing USB4STREAM PC-To-PC Transfers With New Coupling Feature",
+    "summary_en": "Earlier this year Intel introduced USB4STREAM to Linux for transferring raw packets from one host to another via USB4/Thunderbolt. This can allow for some nifty uses of high speed transfers over USB4 between systems. For Linux 7.5, they are preparing to introduce a new coupling feature to USB4STREAM to help with setups where more than two systems are connected via USB4...",
+    "pub_date": "Sun, 06 Dec 2026 15:32:27 -0500",
+    "title_zh": "Intel 通过全新耦合特性进一步增强 USB4STREAM 的 PC 到 PC 传输能力",
+    "summary_zh": "Intel 为 Linux 7.5 内核准备 USB4STREAM 耦合特性，允许通过 USB4/Thunderbolt 连接的三台及以上系统在数据传输时绕过中间主机的 CPU，避免用户空间拷贝，从而提升吞吐量并降低延迟。该功能已进入 thunderbolt.git 的 next 分支，预计随 Linux 7.5 合并。",
+    "fulltext_zh": "今年早些时候，Intel 为 Linux 引入了 USB4STREAM，用于通过 USB4/Thunderbolt 从一个主机向另一个主机传输原始数据包。这可以实现系统间通过 USB4 进行高速传输的一些巧妙用途。针对 Linux 7.5，他们正准备为 USB4STREAM 引入一项新的耦合特性，以帮助处理通过 USB4 连接超过两个系统的场景。\n\nUSB4STREAM 耦合允许在需要通过一个中间系统“跳转”到另一个同样通过 USB4 连接的系统时，实现更高效的数据传输。使用 USB4STREAM 时，可以避免向用户空间的中间拷贝及其返回，从而获得更高的吞吐量和更低的延迟。USB4STREAM 耦合允许在叶子主机之间建立直接隧道，数据传输路径完全不会涉及中间主机的 CPU。\n\nUSB4STREAM 耦合可以为通过 USB4/Thunderbolt 连接的 3 个及以上系统实现更快的传输，但需要通过 sysfs 进行一些专门设置：\n\nUSB4STREAM 耦合功能已排入 thunderbolt.git 的 next 分支，因此应会提交到即将到来的 Linux 7.5 内核周期。\n\n非常巧妙，值得关注 USB4STREAM 在 2027 年的采用情况。微软正在其最新的 Windows 11 开发者版本中开发类似（或实际上相同）的功能“USB4NET”。"
+  },
+  "50a7172bf1bdd30a8a56b136abae5d84": {
+    "id": "50a7172bf1bdd30a8a56b136abae5d84",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Intel-Wildcat-Lake-R-Linux",
+    "title_en": "First Linux Patch Appears For Intel Wildcat Lake R",
+    "summary_en": "The first patch surfaced on the Linux kernel mailing list this week for \"Wildcat Lake R\". There have been rumors of a Wildcat Lake Refresh launching in 2027 to provide more performance and on the Intel 18A-P process while \"Panther Lake R\" has also appeared in the Linux kernel in recent months as the rugged version of Panther Lake...",
+    "pub_date": "Sun, 06 Dec 2026 11:15:16 -0500",
+    "title_zh": "Intel Wildcat Lake R 首个 Linux 补丁现身",
+    "summary_zh": "Linux 内核邮件列表本周出现了针对“Wildcat Lake R”的首个补丁，将其支持添加到 IGEN6 EDAC 驱动中。目前尚不清楚 Wildcat Lake R 是面向加固环境的版本，还是 Wildcat Lake 的刷新版。补丁描述曾称其为 Wildcat Lake SoC 的刷新，共享相同内存子系统架构，但最终提交信息删除了该表述。该补丁预计随 Linux 7.5 合并窗口引入。",
+    "fulltext_zh": "首个针对“Wildcat Lake R”的补丁本周出现在 Linux 内核邮件列表中。此前有传言称，Wildcat Lake Refresh 将于 2027 年推出，采用 Intel 18A-P 工艺以提供更高性能；而“Panther Lake R”作为 Panther Lake 的加固版本，近几个月也已出现在 Linux 内核中。\n\n今年早些时候，Phoronix 率先指出 Panther Lake R 是 Panther Lake 的加固版本，面向恶劣环境。此后，Intel 对加固版 Panther Lake 的支持持续推进，并且 Intel 还宣布了 Starfire 作为加固版 Panther Lake，旨在满足太空级生存能力以及工业边缘和国防硬件环境的需求。如今，Wildcat Lake R 已出现在 Linux 补丁中，尚不确定它是加固版本还是下一代刷新版。\n\nWildcat Lake 是更小、成本优化的 Core Series 3，对应 Panther Lake 的 Core Ultra Series 3。它采用相同的 18A 制造工艺以及 Cougar Cove 和 Darkmont 核心，但面向不需要那么多 CPU 核心、不介意缺少 NPU 且图形能力缩减的用户。\n\n有传言称，Wildcat Lake“Refresh”将增加两个 P 核（总共 4 个 P 核），并可能提高 cTDP。据传 Wildcat Lake Refresh 还将支持 Intel vPro，这使其更符合加固/工业用途的定位。\n\n本周 Linux 内核邮件列表中首次出现了针对该加固或刷新变体的“Wildcat Lake R”引用。相应地，首个补丁已被纳入 ras/ras.git 队列，内容是为 IGEN6 EDAC 驱动添加 Wildcat Lake R 支持，用于内存错误检测和报告。\n\n更令人困惑的是，该补丁的描述中明确提到：“Wildcat Lake-R 是 Wildcat Lake SoC 的刷新版，共享相同的内存子系统架构。”然而，最终排队在 ras/ras.git 中的版本从提交信息中删除了该引用，有意恢复为 v1 版本的信息。\n\n首个 Wildcat Lake R 补丁将随即将到来的 Linux 7.5 合并窗口引入。据推测，与 Panther Lake R 类似，Wildcat Lake R 的大部分驱动添加将只是为这个即将推出的 Wildcat Lake 变体添加新的设备 ID。\n\n总体而言，Intel Wildcat Lake 的 Linux 支持状况良好，我目前的测试显示其性能并不像 Panther Lake 或替代品那样令人兴奋。"
+  },
+  "4e7c0dae69f0a2058908e3b37582a8bb": {
+    "id": "4e7c0dae69f0a2058908e3b37582a8bb",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Linux-7.5-Zlib-Update",
+    "title_en": "Linux 7.5 Finally Updating Zlib DEFLATE Code From The Late 1990s",
+    "summary_en": "The Linux kernel's in-tree ZlibDEFLATE code is used by various file-systems like Btrfs and F2FS for offering compression, the Crypto API, crash/panic diagnostics compression, and other areas. Yet that lib/zlib_deflate code within the kernel to now has been based on Zlib version 1.1.3. Zlib 1.1.3 debuted back in July of 1998. Finally for Linux 7.5 that in-kernel Zlib code is being updated against the latest upstream Zlib code...",
+    "pub_date": "Sun, 06 Dec 2026 07:37:16 -0500",
+    "title_zh": "Linux 7.5 终于更新了源自 1990 年代末的 Zlib DEFLATE 代码",
+    "summary_zh": "Linux 内核中的 Zlib DEFLATE 代码一直基于 1998 年发布的 Zlib 1.1.3 版本，被 Btrfs、F2FS 等文件系统及 Crypto API 等使用。Greg Kroah-Hartman 自荐担任内核 Zlib 维护者，并将代码逐步升级至 2005 年的 Zlib 1.2.3 版本。该更新已进入 char-misc-next 分支，预计在 12 月底 Linux 7.5 合并窗口开启时合入。",
+    "fulltext_zh": "Linux 内核树内的 Zlib DEFLATE 代码被 Btrfs 和 F2FS 等各种文件系统用于提供压缩功能，也被 Crypto API、崩溃/恐慌诊断压缩以及其他领域使用。然而，内核中的这段代码至今一直基于 Zlib 1.1.3 版本。Zlib 1.1.3 于 1998 年 7 月首次发布。终于，对于 Linux 7.5，内核内的 Zlib 代码正在根据最新的上游 Zlib 代码进行更新。\n\nGreg Kroah-Hartman 自荐担任内核内 Zlib 的维护者，并推动更新树内代码。\n\n在将自己添加为维护者时，他表示：\n“我并不是在‘维护’这段代码，但我会负责将内核内版本与上游 zlib 的变更同步，因为似乎有非常非常长的时间没有人关注那里发生的任何事情了。”\n\n确实，Zlib 1.1.3 可以追溯到 1998 年。\n\n在添加维护者条目之后，他继续将代码更新到 zlib 1.1.4、zlib 1.2.0、zlib 1.2.0 等等……最终一路升级到 Zlib 1.2.3。Zlib 1.2.3 来自 2005 年。每次针对内核使用的 Zlib DEFLATE 代码进行单独更新，有助于在 Zlib 升级出现任何回归时进行二分定位。\n\n更新后的 Zlib 代码位于 char/misc 子系统之中。现在已进入 char-misc-next，这项迟来已久的 Zlib DEFLATE 升级应在 12 月底 Linux 7.5 合并窗口启动后合入。"
+  },
+  "4145d3c3ddedcd89e916bd0899656de6": {
+    "id": "4145d3c3ddedcd89e916bd0899656de6",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Android-NDK-ARM64-Linux-Host",
+    "title_en": "Android NDK Finally Supporting ARM64 Linux Hosts",
+    "summary_en": "A surprisingly long overdue change to Android's Native Development Kit (NDK) for the upcoming r31 version is finally supporting ARM64 Linux hosts alongside x86_64...",
+    "pub_date": "Sun, 06 Dec 2026 06:44:41 -0500",
+    "title_zh": "Android NDK 终于支持 ARM64 Linux 主机",
+    "summary_zh": "Android NDK 即将发布的 r31 版本终于开始支持 ARM64 Linux 主机环境，此前仅支持 x86_64。该支持目前处于早期 alpha 阶段，工具链和 sysroot 已可在 Linux ARM64 上运行，但因此移除了 shaderc 和 yasm 等不支持 64 位 ARM 的工具。开发者多年来一直呼吁该功能，Google 计划在 r31 稳定后将其转为正式支持。",
+    "fulltext_zh": "Android NDK 终于支持 ARM64 Linux 主机\n2026年12月6日上午06:44 EST。\n\nAndroid 原生开发套件（NDK）即将发布的 r31 版本中，一项早该到来的变更终于开始支持 ARM64 Linux 主机，与 x86_64 并列。\n\n尽管 Android 移动设备主要采用 ARM64 架构，但 Android NDK 至今尚未官方支持 ARM64 Linux 主机进行开发。随着近期公开的 NDK r31 测试版开始支持 Linux ARM64 主机环境，这一局面正在改变。\n\nNDK r31 对 ARM64 Linux 主机的支持被视为“早期（alpha）版本”，其工具链、sysroot 及其他 NDK 工具均可在 Linux ARM64 上运行。这也导致他们移除了一些在 64 位 ARM 上无法工作的 NDK 工具，如 shaderc 和 yasm。\n\n多年来，开发者一直请求在 ARM64 Linux 主机上使用 NDK，从使用 AWS Graviton 进行开发，到在 Apple Silicon 上进行 Android 应用开发的请求。早在 2022 年，他们仍表示“没有计划”支持，但终于在 2026 年即将结束之际，情况发生了变化。\n\nGoogle 的 Sharjeel Khan 本周在其中一个工单中表示：\n“NDK r31 Beta 1 已于今日发布，它支持 Linux Arm64 主机，这导致从 NDK 中移除了 shaderc/shader-tools 和 yasm。在测试版期间，我们将 Linux Arm64 主机视为早期（alpha）版本，待 r31 转为稳定版后将转为官方支持。我将保持此功能请求开放，直到 r31 稳定，并会在此处和变更日志公告中提供与 Linux Arm64 主机相关的任何更新。如果您在 Linux Arm64 主机上遇到任何问题，请创建新的 GitHub issue 并选择 Linux (arm64) 作为主机操作系统，而不是在此处发帖。”\n\n到目前为止，r31 测试版已收到一些错误报告，涉及缺失的库、部分残留的 x86_64 代码以及 16KB 内核页大小使用问题。\n\nGoogle 致力于在 Linux 内核中利用更多编译器优化\nKage：Google 尝试使用内核内 LFI 沙箱进行 Linux 驱动隔离\nLinux 7.4 将主线支持 Google Tensor G5、Pixel 10 设备\nGoogle“难以维护”的 Binder C Linux 驱动将被移除，转而使用 Rust\nChrome/Chromium 尝试 Flatpak 打包\n2026 年 Google Summer of Code 众多激动人心的项目及大量 AI\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他：\n提醒：黑色星期五优惠及今年不幸的广告网络状况\nLinux 7.5 将引入内核内 QUIC 实现\nAI 生成、逆向工程的 NVDRIVER v0.1 发布，目标远大\n开源开发者挺身对抗 Synaptics 对 DisplayLink 驱动的法律威胁\nLinux 7.4-rc5 发布：“又一个巨大的 RC”，伴随所有 AI 活动\nWireGuard v2 正在开发中，以防范 AI 在破解安全方面的进步\nKDE Plasma 6.9 在假期前带来更多改进\nSquashFS 因应对 AI 滋扰而出现大量补丁活动\n同时享有无广告浏览、单页文章查看\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "409311a16ec6cfe79a77018cf2c0690f": {
+    "id": "409311a16ec6cfe79a77018cf2c0690f",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/cairo-dock-3-7-improves-cosmic-and-wayfire-support-drops-gnome-50-support",
+    "title_en": "Cairo-Dock 3.7 Improves COSMIC and Wayfire Support, Drops GNOME 50 Support",
+    "summary_en": "Cairo-Dock 3.7 is now available for download as a major update to this dock-like application for your GNU/Linux desktop with improved COSMIC and Wayfire support.\nThe post Cairo-Dock 3.7 Improves COSMIC and Wayfire Support, Drops GNOME 50 Support appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Mon, 07 Dec 2026 03:14:49 +0000",
+    "title_zh": "Cairo-Dock 3.7 改进对 COSMIC 和 Wayfire 的支持，放弃对 GNOME 50 的支持",
+    "summary_zh": "Cairo-Dock 3.7 已发布，作为这款 GNU/Linux 桌面 dock 类应用的重要更新，新版本改进了对 COSMIC 和 Wayfire 桌面环境的支持，同时放弃了对 GNOME 50 的支持。",
+    "fulltext_zh": "Cairo-Dock 3.7 现已可供下载，这是这款 GNU/Linux 桌面 dock 类应用的一次重要更新，改进了对 COSMIC 和 Wayfire 的支持。\n\n文章《Cairo-Dock 3.7 改进对 COSMIC 和 Wayfire 的支持，放弃对 GNOME 50 的支持》首发于 9to5Linux——未经许可请勿转载本文。本 RSS 源面向读者，而非抓取程序。"
+  },
+  "7f576b6e97aae092c6dd094ec98e291c": {
+    "id": "7f576b6e97aae092c6dd094ec98e291c",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/9to5linux-weekly-roundup-december-6th-2026",
+    "title_en": "9to5Linux Weekly Roundup: December 6th, 2026",
+    "summary_en": "9to5Linux Weekly Roundup for December 6th 2026, brings news about Linux 5.10 and Linux 5.15 EOL, COSMIC 1.12, 4MLinux 53.0, Armbian 26.11, KDE Plasma 6.8.4, Slax Linux 2026.12, Wireshark 5.0, Mabox Linux 26.11, Fortnite on Linux, MocaccinoOS 26.12, FreeCAD 26.3, Ardour 9.11, Alpine Linux 3.25, Ultramarine 45, Calibre 9.20, Parrot OS 7.5, and more.\nThe post 9to5Linux Weekly Roundup: December 6th, 2026 appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is",
+    "pub_date": "Sun, 06 Dec 2026 18:51:40 +0000",
+    "title_zh": "9to5Linux 每周综述：2026年12月6日",
+    "summary_zh": "本期9to5Linux周报汇总了2026年12月6日当周的重要Linux新闻，涵盖Linux 5.10和5.15内核停止支持、COSMIC 1.12桌面环境、4MLinux 53.0、Armbian 26.11、KDE Plasma 6.8.4、Slax Linux 2026.12、Wireshark 5.0、Mabox Linux 26.11、Linux上运行Fortnite、MocaccinoOS 26.12、FreeCAD 26.3、Ardour 9.11、Alpine Linux 3.25、Ultramarine 45、Calibre 9.20及Parrot OS 7.5等更新。",
+    "fulltext_zh": "9to5Linux 2026年12月6日每周综述，带来关于Linux 5.10和Linux 5.15生命周期结束、COSMIC 1.12、4MLinux 53.0、Armbian 26.11、KDE Plasma 6.8.4、Slax Linux 2026.12、Wireshark 5.0、Mabox Linux 26.11、Linux上的Fortnite、MocaccinoOS 26.12、FreeCAD 26.3、Ardour 9.11、Alpine Linux 3.25、Ultramarine 45、Calibre 9.20、Parrot OS 7.5等更多内容的新闻。\n\n文章《9to5Linux每周综述：2026年12月6日》首次出现在9to5Linux上——未经许可不得转载本文。本RSS源为"
   }
 }

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Android NDK 终于支持 ARM64 Linux 主机 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #10b9811a; color: #10b981;
+    border: 1px solid #10b98130;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月07日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">软件应用</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>Android NDK 终于支持 ARM64 Linux 主机</h1>
+
+  <div class="article-summary">Android NDK 即将发布的 r31 版本终于开始支持 ARM64 Linux 主机环境，此前仅支持 x86_64。该支持目前处于早期 alpha 阶段，工具链和 sysroot 已可在 Linux ARM64 上运行，但因此移除了 shaderc 和 yasm 等不支持 64 位 ARM 的工具。开发者多年来一直呼吁该功能，Google 计划在 r31 稳定后将其转为正式支持。</div>
+
+  <div class="article-body"><p>Android NDK 终于支持 ARM64 Linux 主机</p><p>2026年12月6日上午06:44 EST。</p><p>Android 原生开发套件（NDK）即将发布的 r31 版本中，一项早该到来的变更终于开始支持 ARM64 Linux 主机，与 x86_64 并列。</p><p>尽管 Android 移动设备主要采用 ARM64 架构，但 Android NDK 至今尚未官方支持 ARM64 Linux 主机进行开发。随着近期公开的 NDK r31 测试版开始支持 Linux ARM64 主机环境，这一局面正在改变。</p><p>NDK r31 对 ARM64 Linux 主机的支持被视为“早期（alpha）版本”，其工具链、sysroot 及其他 NDK 工具均可在 Linux ARM64 上运行。这也导致他们移除了一些在 64 位 ARM 上无法工作的 NDK 工具，如 shaderc 和 yasm。</p><p>多年来，开发者一直请求在 ARM64 Linux 主机上使用 NDK，从使用 AWS Graviton 进行开发，到在 Apple Silicon 上进行 Android 应用开发的请求。早在 2022 年，他们仍表示“没有计划”支持，但终于在 2026 年即将结束之际，情况发生了变化。</p><p>Google 的 Sharjeel Khan 本周在其中一个工单中表示：</p><p>“NDK r31 Beta 1 已于今日发布，它支持 Linux Arm64 主机，这导致从 NDK 中移除了 shaderc/shader-tools 和 yasm。在测试版期间，我们将 Linux Arm64 主机视为早期（alpha）版本，待 r31 转为稳定版后将转为官方支持。我将保持此功能请求开放，直到 r31 稳定，并会在此处和变更日志公告中提供与 Linux Arm64 主机相关的任何更新。如果您在 Linux Arm64 主机上遇到任何问题，请创建新的 GitHub issue 并选择 Linux (arm64) 作为主机操作系统，而不是在此处发帖。”</p><p>到目前为止，r31 测试版已收到一些错误报告，涉及缺失的库、部分残留的 x86_64 代码以及 16KB 内核页大小使用问题。</p><p>Google 致力于在 Linux 内核中利用更多编译器优化</p><p>Kage：Google 尝试使用内核内 LFI 沙箱进行 Linux 驱动隔离</p><p>Linux 7.4 将主线支持 Google Tensor G5、Pixel 10 设备</p><p>Google“难以维护”的 Binder C Linux 驱动将被移除，转而使用 Rust</p><p>Chrome/Chromium 尝试 Flatpak 打包</p><p>2026 年 Google Summer of Code 众多激动人心的项目及大量 AI</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他：</p><p>提醒：黑色星期五优惠及今年不幸的广告网络状况</p><p>Linux 7.5 将引入内核内 QUIC 实现</p><p>AI 生成、逆向工程的 NVDRIVER v0.1 发布，目标远大</p><p>开源开发者挺身对抗 Synaptics 对 DisplayLink 驱动的法律威胁</p><p>Linux 7.4-rc5 发布：“又一个巨大的 RC”，伴随所有 AI 活动</p><p>WireGuard v2 正在开发中，以防范 AI 在破解安全方面的进步</p><p>KDE Plasma 6.9 在假期前带来更多改进</p><p>SquashFS 因应对 AI 滋扰而出现大量补丁活动</p><p>同时享有无广告浏览、单页文章查看</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026</p><p>所有使用的商标均为其各自所有者的财产。保留所有权利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Android-NDK-ARM64-Linux-Host" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

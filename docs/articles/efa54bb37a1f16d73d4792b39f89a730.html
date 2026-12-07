@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux 7.4-rc6 发布，带来大量 AI 错误修复 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月07日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>Linux 7.4-rc6 发布，带来大量 AI 错误修复</h1>
+
+  <div class="article-summary">Linux 7.4-rc6 已发布，尽管版本号已到 rc6，但补丁数量仍高于历史水平，其中许多修复由 AI 开发或辅助完成。Linus Torvalds 表示，若一切正常，7.4 正式版将在圣诞节前发布，并呼吁开发者提前准备好 7.5 合并窗口的拉取请求，以便大家安心过节。本次更新以驱动、网络和自测更新为主，包含大量小型修复。</div>
+
+  <div class="article-body"><p>Linux 7.4-rc6 发布，带来大量 AI 错误修复</p><p>2026 年 12 月 6 日 18:19 EST 发布。</p><p>随着“-rc6”的发布，内核周期本应放缓，但在这个由 AI/LLM 驱动的世界里，变更仍然大量涌入。Linux 7.4 仍在朝着 12 月底前发布稳定版的目标推进，但补丁活动依然频繁，希望这不会干扰 Linus Torvalds 的假日美食昏迷计划。</p><p>本周继续出现了各种各样的错误/回归修复，其中许多是由 AI 开发或协助完成的。包括许多小的图形/显示驱动修复、各种 NVMe 修复和怪癖处理，以及遍布庞大代码库的随机其他修复。</p><p>Linus Torvalds 在今天的公告中写道：</p><p>“所以我们越来越接近最终的 7.4 版本，发布候选版正在缓慢——哦如此缓慢地——开始缩小。</p><p>当然，‘开始缩小’仍然远高于历史规模：这绝不是一个小的 rc6 版本。</p><p>也许现在是时候开始讨论即将到来的假日季了：如果一切继续正常，7.4 将在圣诞节前发布。</p><p>我希望大家在假期里放松。包括我自己。</p><p>所以我实际上不认为我会在 7.4 发布后立即开始大量合并——（我肯定会做一些，但不会非常积极。</p><p>但我也*不*希望看到人们给我发送延迟的拉取请求。</p><p>不仅合并窗口的拉取请求应该在合并窗口开始前准备好（*一如既往*，即使有些人似乎对此非常困惑，尽管这已经是二十多年的规则了），而且我真的不希望人们试图在假期期间提交这些拉取请求。</p><p>换句话说：下一个合并窗口将非常悠闲，我预计会拖拖拉拉，因为我有家人在身边和其他事情要做。但这*不*意味着拉取请求可以迟到。</p><p>恰恰相反：我希望其他人尽早准备好他们的拉取请求，这样所有其他维护者也可以进入假日美食昏迷冬眠模式。</p><p>让我们让假日季对每个人都安静平和。在圣诞节*之前*安排好一切。把你们针对 7.5 的拉取请求发给我，然后就可以关门歇业了。</p><p>因为如果事情没准备好，那就是没准备好。不要认为事情如此关键，以至于如果你不能在圣诞节前完成，就必须为 7.5 完成。新的一年即将到来，我们会有不包含假期的发布。</p><p>总之，关于当前的 rc：没有什么看起来特别奇怪。驱动、网络和自测更新占主导，但各处都有各种修复：核心 vfs、一些文件系统（smb、btrfs、xfs）、一些架构工作（x86、arm64、parisc）。大量主要是相当小的修复，遍布各处。</p><p>所以它很大，就像 7.4 中的所有东西一样，但除了其庞大的规模外，没有什么看起来不对劲。而且它*确实*比 rc5 小，诚然这并不能说明太多。”</p><p>查看概述以了解这个内核版本即将推出的有趣变化。</p><p>如果一切顺利，Linux 7.4 稳定版将在两周后发布，如果需要额外的发布候选版，可能会推迟到三周后。无论如何，这将是给 Linux 粉丝的一份不错的年终假日礼物。</p><p>Linux 7.5 终于更新了 1990 年代末的 Zlib DEFLATE 代码</p><p>亚马逊希望将 Linux 的核心调度扩展到抵御更多侧信道攻击</p><p>谷歌工程师探索“Extmem”用于 Linux NUMA 感知的启动内存划分</p><p>Linux 多内核工作现在可在 RISC-V 上运行，AMD IOMMU 集成</p><p>Linux 5.10 LTS 和 5.15 LTS 内核达到生命周期终点</p><p>针对 SHA-512 的新 AVX2 优化将进入 Linux 7.5</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动、</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Linux-7.4-rc6" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
