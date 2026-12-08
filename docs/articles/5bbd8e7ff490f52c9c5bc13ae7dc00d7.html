@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mozilla 在 Firefox 中加速推进后量子加密以保护用户安全 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #10b9811a; color: #10b981;
+    border: 1px solid #10b98130;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月08日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">软件应用</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>Mozilla 在 Firefox 中加速推进后量子加密以保护用户安全</h1>
+
+  <div class="article-summary">Mozilla 正在 Firefox 中加速部署后量子加密，以应对未来量子计算机可能破解当前加密的风险。目前 Firefox 52% 的安全连接已使用后量子保护，自 2024 年 10 月起默认启用混合后量子密钥交换。Mozilla 呼吁网站运营者启用后量子支持，并计划逐步淘汰较弱的经典算法。由于目前尚无公共证书机构颁发后量子证书，Mozilla 也在探索 Merkle 树证书等长期方案。</div>
+
+  <div class="article-body"><p>Mozilla 正在 Firefox 中加速推进后量子加密以保护用户安全。</p><p>Mozilla 并未被告知该建议背后的具体原因，而 Firefox 已有 52% 的安全连接使用后量子保护。</p><p>前沿人工智能公司已向美国政府通报了涉及当今某些加密方式安全性的发现。</p><p>国家安全系统的所有者、运营者和供应商应立即切换到后量子密码学，并称攻击者已在囤积加密数据以便日后解密。</p><p>称最新的人工智能模型已解决了此前未解的数学问题。它还补充说，各机构认为不存在既紧迫又广泛的威胁。</p><p>包括 Google、Microsoft、OpenAI 和 Anthropic 在内的九家科技公司也发表了联合声明，而 Mozilla 的声明于一天后发布，并向网站运营者提出了要求。</p><p>自 2024 年 10 月起，后量子加密已应用于 Firefox 的安全连接。</p><p>Firefox 在网站支持的情况下仍优先选择混合后量子选项，但对于不支持的网站，它会将更强的经典曲线 P-384 排在 P-256 之上。</p><p>Mozilla 指出，如果另一端网站不配合，这一切都无济于事，而一些服务器仍未开启后量子支持。</p><p>他们希望无法满足要求的运营者至少启用 P-384，因为即使服务器仍停留在 P-256 上，也比使用更弱的算法要好。</p><p>证书是更困难的部分，因为目前公共网络信任的任何证书机构都尚未颁发后量子证书。Mozilla 希望网站所有者准备好应对这一变化。</p><p>其长期押注是仍在开发中的 Merkle 树证书，该方案将公共日志记录内置于证书本身，并减少因后量子签名更大而带来的日志记录开销。</p><p>Firefox 自身的部分功能仍依赖较旧的算法，如 P-256 和 RSA-2048，Mozilla 尚未在更强的经典过渡方案与直接跳向后量子之间做出决定。</p><p>其更新和附加组件检查运行在更稳健的算法上，他们认为这些算法没有直接风险，但仍需迁移。</p><p>网络的证书系统也依赖 P-256，Mozilla 计划在发布计划前咨询受影响的机构。</p><p>为何有如此广泛的反应？</p><p>对于 Firefox 用户而言，这归结为浏览器如何建立安全连接，Mozilla 表示它正在采取行动以保护用户今天的安​​全。</p><p>该领域许多知名参与者正在同时行动。联合政府声明谈到跨机构和行业的协调推进，并提到一项旨在加速后量子准备工作的六月行政命令。</p><p>Mozilla 并未加入支持该指南的九家公司之列，似乎是自己发布了计划，在我看来，这标志着独立决策。</p><p>然而，该计划背后是一个假设，而非已确认的发现。这家浏览器制造商认为，一个资源充足的国家可能已经能够触及至少一个广泛使用的密码系统，使一组特定的高价值目标面临直接风险。</p><p>现状如何</p><p>许多事情仍悬而未决。Mozilla 已承诺制定后量子认证的路线图，但它和 NSA 都未为未来大部分工作设定日期。</p><p>硬件也带来了自己的难题。NSA 警告称，某些设备保护措施，如硬件信任根和固件签名，在设备购买后可能永远无法更新，购买时跳过抗量子方案可能意味着日后昂贵的更换。</p><p>喜欢这篇更新？支持独立的 Linux 新闻报道</p><p>It's FOSS 在过去 14 年一直帮助人们使用 Linux。帮助我们保持独立于大型科技公司。成为 Plus 会员，享受无广告阅读并获得 5 本电子书。</p><p>一次付费，永久享受</p><p>任意金额，无承诺</p><p>跳过 Google 结果中的 AI 垃圾和 SEO 垃圾</p><p>告诉 Google 你更喜欢 It's FOSS，它就会展示我们由……创建的 Linux 新闻和教程。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/firefox-post-quantum-nsa-advisory/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMD为Ryzen AI打造的FastFlowLM NPU后端现已“完全开源” — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月08日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>AMD为Ryzen AI打造的FastFlowLM NPU后端现已“完全开源”</h1>
+
+  <div class="article-summary">FastFlowLM是专为NPU设计的本地AI推理运行时，由大学研究项目开源，开发者已于今年夏季加入AMD。该项目对Linux下Ryzen AI NPU的可用性至关重要，并已集成到ROCm生态。此前虽为开源项目，但包含部分非开源二进制组件。随着v1.0.15版本发布，其NPU后端设计（包括引擎库、NPU内核和权重转换器）现已完全开源，有望推动更多Linux发行版打包及更广泛的生态支持。</div>
+
+  <div class="article-body"><p>AMD为Ryzen AI打造的FastFlowLM NPU后端现已“完全开源”</p><p>2026年12月7日 晚8:30 EST。</p><p>FastFlowLM（“FLM”）是一款专为NPU构建的本地AI推理运行时，源自大学研究并以开源形式发布，专注于Ryzen AI NPU支持，其开发者已于今年夏季加入AMD。FastFlowLM正是今年早些时候让AMD Ryzen AI NPU在Linux下真正变得有用的关键。虽然它是一个开源项目，但事实证明其中涉及一些非开源二进制组件，而截至本周，它现在被视为“完全开源”。</p><p>FastFlowLM在今年让AMD Ryzen AI NPU在Linux上变得有用方面发挥了非常重要的作用。自8月以来，它还被集成到了ROCm生态系统中。FastFlowLM被Lemonade AI服务器等所使用。</p><p>今天标志着[版本发布]，现已支持在NPU上运行qwen4:35b-a3b 35B MoE视觉模型、多项性能优化、新的服务器API、GPU后端改进等。</p><p>在今天的v1.0.15版本公告中并未提及，但在探究新版本时，我发现了一个有趣的细节：它现在“完全开源”：</p><p>“2026/12/04 🎉 FLM NPU后端设计现已完全开源。引擎库、NPU内核（.xclbin）和权重转换器都在flm-dev-kit/中，每个部分都有构建说明。”</p><p>我之前并未意识到FastFlowLM的AMD Ryzen AI NPU支持并非完全开源，而是存在预编译的NPU内核/引擎库/权重转换器。此前的沟通中也没有向我透明地传达这一限制。无论如何，很高兴看到Ryzen AI NPU支持现在“完全开源”，希望这将促使更多Linux发行版将其打包，并在除linux-firmware.git中作为NPU固件一部分的二进制文件之外，实现更广泛的开源/Linux生态系统支持。</p><p>想要构建或查看这些新开放组件的人可以通过flm-dev-kit目录找到它们。</p><p>Linux 7.5已准备好为AMD增强型SMT保护提供客户机支持</p><p>新Linux补丁确认AMD Zen 6 CPU不受VMScape影响</p><p>实验性HRX Loom后端登陆Lemonade 2026.49以实现更快的AI</p><p>AMD发布GAIA 0.27，包含gaiacpp作为Python代码的轻量级替代方案</p><p>ZenSMU为AMD Ryzen监控/调优提供Rust CLI/TUI和GUI</p><p>对AMD Zen 6上FRED性能优势的基准测试</p><p>Michael Larabel是Phoronix.com的主要作者，于2004年创立该网站，专注于丰富Linux硬件体验。Michael已撰写超过20,000篇文章，涵盖Linux硬件支持状况、Linux性能、图形驱动及其他主题。Michael还是Phoronix Test Suite、Phoromatic和OpenBenchmarking.org自动化基准测试软件的首席开发者。可通过以下方式关注他：</p><p>提醒：黑色星期五优惠及今年不幸的广告网络状况</p><p>Linux 7.5将引入内核内QUIC实现</p><p>Linus Torvalds在多年WiFi不稳定后找到一行Ath10k Linux驱动修复</p><p>开源开发者面对Synaptics对DisplayLink驱动的法律威胁挺身而出</p><p>AI生成、逆向工程的NVDRIVER v0.1发布，目标远大</p><p>Linux 7.4-rc5发布：“又一个巨大的RC”，伴随所有AI活动</p><p>观点：为何如此多的开源项目会 burnout</p><p>WireGuard v2正在开发中，以防范AI在破解安全方面的进步</p><p>同时享受无广告浏览、单页文章查看</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026</p><p>所有使用的商标均为其各自所有者的财产。保留所有权利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/FastFlowLM-Fully-Open-Source" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

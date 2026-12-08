@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>他开发了开源DisplayLink驱动，Synaptics要求其下架，他称自己没错 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月08日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>他开发了开源DisplayLink驱动，Synaptics要求其下架，他称自己没错</h1>
+
+  <div class="article-summary">开发者Mike Lothian因DisplayLink官方Linux驱动导致系统冻结，用Rust编写了开源内核驱动Vino，直接与USB扩展坞通信。Synaptics以专利侵权为由发出停止函，迫使其暂时下架代码。如今代码重新上架，Mike准备挑战Synaptics的两项英国专利，并呼吁即将收购Synaptics的onsemi重新考虑。</div>
+
+  <div class="article-body"><p>他开发了开源DisplayLink驱动，Synaptics要求其下架，他称自己没错</p><p>Synaptics迫使Mike Lothian下架其开源DisplayLink驱动Vino。如今它回来了，他准备挑战他们的专利。他向我们讲述了为何开始这个项目、谁在支持他以及他将如何支付这场斗争的费用。</p><p>我们此前报道了Synaptics发给Vino开发者Mike Lothian的法律通知。现在驱动已重新上架，Mike正准备亲自挑战Synaptics的专利。</p><p>如果你错过了这个故事，这里快速回顾一下。</p><p>DisplayLink开源驱动的争议是什么？</p><p>Vino是一个用于DisplayLink USB扩展坞（如戴尔通用扩展坞D6000）的开源Linux内核驱动。它用Rust编写，直接与扩展坞通信。你不需要DisplayLink的树外EVDI模块或其专有守护进程。</p><p>Mike通过逆向工程捕获的USB流量构建了它，并用Claude Code作为编码助手。他于6月在dri-devel邮件列表发布了第一版，8月发布了第三版，该版本可以在没有任何厂商软件的情况下驱动DL3扩展坞。</p><p>这时Synaptics介入了。</p><p>DisplayLink自2022年起成为Synaptics的一部分。该公司向Mike发送了一份停止函，列出了一长串专利，后来缩小到两项英国专利：GB2484736和GB2485613。Mike下架了仓库，看起来开源DisplayLink驱动走到了尽头。</p><p>但事情并未如此。</p><p>Mike没有退缩</p><p>Mike联系我们提供了最新进展。</p><p>代码已回到GitHub，但删除了Synaptics提出异议的两个部分。</p><p>他联系了正在收购Synaptics的onsemi，请他们重新考虑。如果他们在12月18日周五之前不回应，他将请求英国知识产权局裁定这两项专利是否有效。</p><p>一个人对抗大公司并非每天都能见到的斗争。因此我向Mike提了几个问题：为何开始Vino、Synaptics到底反对什么，以及他计划如何应对接下来的一切。以下是他的回答，为清晰起见略有编辑。</p><p>It's FOSS：从头说起。DisplayLink在Linux上有什么问题，让你想写自己的驱动？为什么用Rust，并借助Claude Code，而不是修补现有的树外驱动？</p><p>我当时想和朋友玩《魔兽世界》，但系统总是冻结，DisplayLink的驱动是罪魁祸首。这让我决定写一个更好的东西。</p><p>DisplayLink官方的Linux支持是一个闭源用户空间程序加上一个树外内核模块EVDI。EVDI只创建一个虚拟显示，所有实际工作（与扩展坞通信、压缩图像并通过USB发送）都在闭源部分完成。所以我没有什么可以有效修补的。</p><p>Vino是内核中一个真正的DRM驱动，直接与扩展坞通信，不加载任何DisplayLink的东西。有一次，当我在与扩展坞通信时卡住了，我写了revdi——EVDI的Rust重实现——以证明我的内核绑定至少是正确的。后来我删除了它。</p><p>Rust合理是因为内核的Rust支持已经走了很远，而且当你处理来自USB设备的数据时，内存安全很重要。</p><p>我在设计、实现和测试过程中使用Claude Code作为编码助手，它帮助的每个补丁都注明了这一点。逆向工程来自真实USB流量的捕获，我审查并测试了一切，并对结果负责。</p><p>Mike的工作台，Vino的所有工作都在这里完成</p><p>Synaptics反对什么</p><p>It's FOSS：在法律信函之前，你曾联系一位Synaptics工程师寻求技术帮助。然后来了一份列有长串专利的通知，后来缩小到两项英国专利。简单来说，他们认为Vino的哪部分侵权？他们是指向具体代码，还是仅指向驱动的功能？</p><p>第一份通知附有一长串专利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/vino-is-back-exclsuive/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

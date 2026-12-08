@@ -24924,5 +24924,203 @@
     "title_zh": "9to5Linux 每周综述：2026年12月6日",
     "summary_zh": "本期9to5Linux周报汇总了2026年12月6日当周的重要Linux新闻，涵盖Linux 5.10和5.15内核停止支持、COSMIC 1.12桌面环境、4MLinux 53.0、Armbian 26.11、KDE Plasma 6.8.4、Slax Linux 2026.12、Wireshark 5.0、Mabox Linux 26.11、Linux上运行Fortnite、MocaccinoOS 26.12、FreeCAD 26.3、Ardour 9.11、Alpine Linux 3.25、Ultramarine 45、Calibre 9.20及Parrot OS 7.5等更新。",
     "fulltext_zh": "9to5Linux 2026年12月6日每周综述，带来关于Linux 5.10和Linux 5.15生命周期结束、COSMIC 1.12、4MLinux 53.0、Armbian 26.11、KDE Plasma 6.8.4、Slax Linux 2026.12、Wireshark 5.0、Mabox Linux 26.11、Linux上的Fortnite、MocaccinoOS 26.12、FreeCAD 26.3、Ardour 9.11、Alpine Linux 3.25、Ultramarine 45、Calibre 9.20、Parrot OS 7.5等更多内容的新闻。\n\n文章《9to5Linux每周综述：2026年12月6日》首次出现在9to5Linux上——未经许可不得转载本文。本RSS源为"
+  },
+  "8c158deab2453d96268d1e8e7a87232e": {
+    "id": "8c158deab2453d96268d1e8e7a87232e",
+    "source": "OMG! Ubuntu",
+    "url": "https://www.omgubuntu.co.uk/2026/12/raspberry-pi-suspend-to-ram-preview",
+    "title_en": "Raspberry Pi 5 now supports Suspend to RAM",
+    "summary_en": "Your Raspberry Pi 5 will soon be able to sleep, rather than being left running or shut down. Raspberry Pi has announced Suspend to RAM in preview for the Raspberry Pi 5, Compute Module 5 and the 500 and 500+ keyboard devices. This midway point between on and off lets you pick up where you left off much faster. Plus, it&#8217;s efficient. When snoozing, your Pi draws &#60;600mW at the wall (typically closer to 450mW) with the official USB-C power supply. &#8220;Applications can ask to be told whe",
+    "pub_date": "Mon, 07 Dec 2026 23:26:00 +0000",
+    "title_zh": "Raspberry Pi 5 现已支持挂起到内存",
+    "summary_zh": "Raspberry Pi 5 现已支持挂起到内存（Suspend to RAM）功能，目前处于预览阶段。该功能允许设备在休眠时功耗低于600mW，并能快速恢复工作状态。此功能仅适用于64位Raspberry Pi OS（Trixie），用户需通过恢复镜像重写引导加载程序并启用测试功能。",
+    "fulltext_zh": "Raspberry Pi 5 现已支持挂起到内存 - OMG! Ubuntu\n你的 Raspberry Pi 5 很快就能休眠了，而不是一直运行或关机。\nRaspberry Pi 已宣布为 Raspberry Pi 5、Compute Module 5 以及 500 和 500+ 键盘设备提供预览版。这个介于开机和关机之间的中间状态让你能更快地回到之前的工作。\n而且，它很高效。在休眠时，使用官方 USB-C 电源，你的 Pi 从墙端汲取的功率低于 600mW（通常接近 450mW）。\n“应用程序可以请求在发生这种情况时得到通知，但大多数没有理由这样做。它们只是停止运行，当内核恢复时，从下一条指令继续，就像什么都没发生一样”，\n这个功能姗姗来迟，因为 Linux 早就支持挂起。可惜的是，Pi 5 依赖的一些驱动程序不支持。今年情况改变了，Raspberry Pi 的实习生 Peter Bailey 被委派让这个功能运行起来（好吧，是休眠）。\n在 Pi 5 上启用挂起到内存\nRaspberry Pi 5 的挂起到内存目前处于预览阶段，但据说“足够好用”以发挥作用。在从 SD 卡、eMMC 和 NVMe 启动的 Pi 上进行了大量测试，但没有测试外部 USB 或网络启动——不建议使用这些方式。\n对于本站读者来说，需要注意的是，挂起到内存仅在 64 位 Raspberry Pi OS（Trixie）中可用，这让运行 Ubuntu（像我一样）的人还得等待。如果 Canonical 能为其 Pi 的 Ubuntu 27.04 镜像添加支持，那就太好了。\n尝试它并不是一个简单的过程——目前还不是。你需要使用恢复镜像和备用 SD 卡重写引导加载程序（A/B 更新不行），然后通过软件包启用测试功能并运行完整升级。\n完成所有这些后，可以通过点击 Raspberry Pi 桌面操作系统电源菜单中的“挂起”选项，或运行命令来挂起。\n唤醒可以通过按下电源按钮来完成，不过有创意的人可以利用实时时钟让他们的 Pi 间隔唤醒以运行任务，然后再回去休眠。\n真的，和其他部分很像。\n如果你尝试了并遇到任何问题，请在测试论坛上分享你的反馈"
+  },
+  "5bbd8e7ff490f52c9c5bc13ae7dc00d7": {
+    "id": "5bbd8e7ff490f52c9c5bc13ae7dc00d7",
+    "source": "It's FOSS News",
+    "url": "https://itsfoss.com/news/firefox-post-quantum-nsa-advisory/",
+    "title_en": "Mozilla Is Fast-Tracking Post-Quantum Encryption in Firefox to Keep You Protected",
+    "summary_en": "Mozilla hasn't been told what is behind the advisory, and 52% of Firefox's secure connections already use post-quantum protection.",
+    "pub_date": "Mon, 07 Dec 2026 13:46:17 GMT",
+    "title_zh": "Mozilla 在 Firefox 中加速推进后量子加密以保护用户安全",
+    "summary_zh": "Mozilla 正在 Firefox 中加速部署后量子加密，以应对未来量子计算机可能破解当前加密的风险。目前 Firefox 52% 的安全连接已使用后量子保护，自 2024 年 10 月起默认启用混合后量子密钥交换。Mozilla 呼吁网站运营者启用后量子支持，并计划逐步淘汰较弱的经典算法。由于目前尚无公共证书机构颁发后量子证书，Mozilla 也在探索 Merkle 树证书等长期方案。",
+    "fulltext_zh": "Mozilla 正在 Firefox 中加速推进后量子加密以保护用户安全。\n\nMozilla 并未被告知该建议背后的具体原因，而 Firefox 已有 52% 的安全连接使用后量子保护。\n\n前沿人工智能公司已向美国政府通报了涉及当今某些加密方式安全性的发现。\n\n国家安全系统的所有者、运营者和供应商应立即切换到后量子密码学，并称攻击者已在囤积加密数据以便日后解密。\n\n称最新的人工智能模型已解决了此前未解的数学问题。它还补充说，各机构认为不存在既紧迫又广泛的威胁。\n\n包括 Google、Microsoft、OpenAI 和 Anthropic 在内的九家科技公司也发表了联合声明，而 Mozilla 的声明于一天后发布，并向网站运营者提出了要求。\n\n自 2024 年 10 月起，后量子加密已应用于 Firefox 的安全连接。\n\nFirefox 在网站支持的情况下仍优先选择混合后量子选项，但对于不支持的网站，它会将更强的经典曲线 P-384 排在 P-256 之上。\n\nMozilla 指出，如果另一端网站不配合，这一切都无济于事，而一些服务器仍未开启后量子支持。\n\n他们希望无法满足要求的运营者至少启用 P-384，因为即使服务器仍停留在 P-256 上，也比使用更弱的算法要好。\n\n证书是更困难的部分，因为目前公共网络信任的任何证书机构都尚未颁发后量子证书。Mozilla 希望网站所有者准备好应对这一变化。\n\n其长期押注是仍在开发中的 Merkle 树证书，该方案将公共日志记录内置于证书本身，并减少因后量子签名更大而带来的日志记录开销。\n\nFirefox 自身的部分功能仍依赖较旧的算法，如 P-256 和 RSA-2048，Mozilla 尚未在更强的经典过渡方案与直接跳向后量子之间做出决定。\n\n其更新和附加组件检查运行在更稳健的算法上，他们认为这些算法没有直接风险，但仍需迁移。\n\n网络的证书系统也依赖 P-256，Mozilla 计划在发布计划前咨询受影响的机构。\n\n为何有如此广泛的反应？\n\n对于 Firefox 用户而言，这归结为浏览器如何建立安全连接，Mozilla 表示它正在采取行动以保护用户今天的安​​全。\n\n该领域许多知名参与者正在同时行动。联合政府声明谈到跨机构和行业的协调推进，并提到一项旨在加速后量子准备工作的六月行政命令。\n\nMozilla 并未加入支持该指南的九家公司之列，似乎是自己发布了计划，在我看来，这标志着独立决策。\n\n然而，该计划背后是一个假设，而非已确认的发现。这家浏览器制造商认为，一个资源充足的国家可能已经能够触及至少一个广泛使用的密码系统，使一组特定的高价值目标面临直接风险。\n\n现状如何\n\n许多事情仍悬而未决。Mozilla 已承诺制定后量子认证的路线图，但它和 NSA 都未为未来大部分工作设定日期。\n\n硬件也带来了自己的难题。NSA 警告称，某些设备保护措施，如硬件信任根和固件签名，在设备购买后可能永远无法更新，购买时跳过抗量子方案可能意味着日后昂贵的更换。\n\n喜欢这篇更新？支持独立的 Linux 新闻报道\n\nIt's FOSS 在过去 14 年一直帮助人们使用 Linux。帮助我们保持独立于大型科技公司。成为 Plus 会员，享受无广告阅读并获得 5 本电子书。\n\n一次付费，永久享受\n\n任意金额，无承诺\n\n跳过 Google 结果中的 AI 垃圾和 SEO 垃圾\n\n告诉 Google 你更喜欢 It's FOSS，它就会展示我们由……创建的 Linux 新闻和教程。"
+  },
+  "193692310244c72e9f518cf26639f6cf": {
+    "id": "193692310244c72e9f518cf26639f6cf",
+    "source": "It's FOSS News",
+    "url": "https://itsfoss.com/news/vino-is-back-exclsuive/",
+    "title_en": "He Built an Open Source DisplayLink Driver. Synaptics Wants It Gone. He Says He's Done Nothing Wrong",
+    "summary_en": "Synaptics forced Mike Lothian to take down Vino, his open source DisplayLink driver. Now it's back, and he's ready to challenge their patents. He told us why he started it, who's backing him and how he'll pay for the fight.",
+    "pub_date": "Mon, 07 Dec 2026 07:01:00 GMT",
+    "title_zh": "他开发了开源DisplayLink驱动，Synaptics要求其下架，他称自己没错",
+    "summary_zh": "开发者Mike Lothian因DisplayLink官方Linux驱动导致系统冻结，用Rust编写了开源内核驱动Vino，直接与USB扩展坞通信。Synaptics以专利侵权为由发出停止函，迫使其暂时下架代码。如今代码重新上架，Mike准备挑战Synaptics的两项英国专利，并呼吁即将收购Synaptics的onsemi重新考虑。",
+    "fulltext_zh": "他开发了开源DisplayLink驱动，Synaptics要求其下架，他称自己没错\n\nSynaptics迫使Mike Lothian下架其开源DisplayLink驱动Vino。如今它回来了，他准备挑战他们的专利。他向我们讲述了为何开始这个项目、谁在支持他以及他将如何支付这场斗争的费用。\n\n我们此前报道了Synaptics发给Vino开发者Mike Lothian的法律通知。现在驱动已重新上架，Mike正准备亲自挑战Synaptics的专利。\n\n如果你错过了这个故事，这里快速回顾一下。\n\nDisplayLink开源驱动的争议是什么？\n\nVino是一个用于DisplayLink USB扩展坞（如戴尔通用扩展坞D6000）的开源Linux内核驱动。它用Rust编写，直接与扩展坞通信。你不需要DisplayLink的树外EVDI模块或其专有守护进程。\n\nMike通过逆向工程捕获的USB流量构建了它，并用Claude Code作为编码助手。他于6月在dri-devel邮件列表发布了第一版，8月发布了第三版，该版本可以在没有任何厂商软件的情况下驱动DL3扩展坞。\n\n这时Synaptics介入了。\n\nDisplayLink自2022年起成为Synaptics的一部分。该公司向Mike发送了一份停止函，列出了一长串专利，后来缩小到两项英国专利：GB2484736和GB2485613。Mike下架了仓库，看起来开源DisplayLink驱动走到了尽头。\n\n但事情并未如此。\n\nMike没有退缩\n\nMike联系我们提供了最新进展。\n\n代码已回到GitHub，但删除了Synaptics提出异议的两个部分。\n\n他联系了正在收购Synaptics的onsemi，请他们重新考虑。如果他们在12月18日周五之前不回应，他将请求英国知识产权局裁定这两项专利是否有效。\n\n一个人对抗大公司并非每天都能见到的斗争。因此我向Mike提了几个问题：为何开始Vino、Synaptics到底反对什么，以及他计划如何应对接下来的一切。以下是他的回答，为清晰起见略有编辑。\n\nIt's FOSS：从头说起。DisplayLink在Linux上有什么问题，让你想写自己的驱动？为什么用Rust，并借助Claude Code，而不是修补现有的树外驱动？\n\n我当时想和朋友玩《魔兽世界》，但系统总是冻结，DisplayLink的驱动是罪魁祸首。这让我决定写一个更好的东西。\n\nDisplayLink官方的Linux支持是一个闭源用户空间程序加上一个树外内核模块EVDI。EVDI只创建一个虚拟显示，所有实际工作（与扩展坞通信、压缩图像并通过USB发送）都在闭源部分完成。所以我没有什么可以有效修补的。\n\nVino是内核中一个真正的DRM驱动，直接与扩展坞通信，不加载任何DisplayLink的东西。有一次，当我在与扩展坞通信时卡住了，我写了revdi——EVDI的Rust重实现——以证明我的内核绑定至少是正确的。后来我删除了它。\n\nRust合理是因为内核的Rust支持已经走了很远，而且当你处理来自USB设备的数据时，内存安全很重要。\n\n我在设计、实现和测试过程中使用Claude Code作为编码助手，它帮助的每个补丁都注明了这一点。逆向工程来自真实USB流量的捕获，我审查并测试了一切，并对结果负责。\n\nMike的工作台，Vino的所有工作都在这里完成\n\nSynaptics反对什么\n\nIt's FOSS：在法律信函之前，你曾联系一位Synaptics工程师寻求技术帮助。然后来了一份列有长串专利的通知，后来缩小到两项英国专利。简单来说，他们认为Vino的哪部分侵权？他们是指向具体代码，还是仅指向驱动的功能？\n\n第一份通知附有一长串专利。"
+  },
+  "ac7244a8f735ba5292476bc5bfc6ced0": {
+    "id": "ac7244a8f735ba5292476bc5bfc6ced0",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/FreeBSD-16-pkgbase",
+    "title_en": "FreeBSD 16.0 Prepares For A Packaged Base System With pkgbase",
+    "summary_en": "Available as a technology preview since FreeBSD 15.0 has been the ability to install FreeBSD's base system in a packaged format \"pkgbase\" for improving the security and release processes. With FreeBSD 16.0, pkgbase will be the sole supported method for deploying the base system compared to the existing distribution sets approach...",
+    "pub_date": "Tue, 08 Dec 2026 00:00:00 -0500",
+    "title_zh": "FreeBSD 16.0 准备通过 pkgbase 实现打包的基础系统",
+    "summary_zh": "FreeBSD 基金会宣布，从 FreeBSD 16.0 开始，pkgbase 将成为部署基础系统的唯一支持方式，取代长期使用的 distribution sets。pkgbase 自 FreeBSD 15.0 起作为技术预览提供，它允许通过 pkg 包管理器管理基础系统组件，提高安装灵活性、简化安全更新流程，并让下游用户能创建定制包。FreeBSD 16.0 预计于 2027 年 12 月发布。",
+    "fulltext_zh": "FreeBSD 16.0 准备通过 pkgbase 实现打包的基础系统\n2026 年 12 月 8 日东部时间凌晨 12:00 发布。\n\n自 FreeBSD 15.0 起，一项技术预览功能是能够以打包格式“pkgbase”安装 FreeBSD 的基础系统，以改进安全和发布流程。在 FreeBSD 16.0 中，与现有的 distribution sets 方法相比，pkgbase 将成为部署基础系统的唯一支持方法。\n\nFreeBSD 基金会今天发布了一篇新的博客文章，概述了 FreeBSD 与 pkgbase 的未来，并承诺在 FreeBSD 16.0 及以后版本中采用这种打包格式的基础系统。\n\npkgbase 方法克服了 FreeBSD 长期使用的 distribution sets 的不灵活性、无法自定义单个组件的问题，而且在当今 AI 驱动的世界中更为重要的是，pkgbase 使得按需向单个组件部署安全更新变得容易。\n\n“使用 distribution sets 安装 FreeBSD 是不灵活的，因为用户必须获取基础系统所有可能的组件，无论他们是否需要。为已安装的 FreeBSD 二进制文件创建小版本更新或安全更新是一个单独的过程，需要发布工程团队和安全团队生成单独的二进制差异。相反，打包的基础系统意味着基础系统作为一组包提供，可以使用包管理器 pkg 进行管理，类似于目前管理 Ports Collection 的方式。由于包的可组合性，安装也变得更加灵活（例如，用户不需要安装 32 位支持包，除非他们运行旧版应用程序）。\n\n对于发布工程团队和安全团队来说，更新也变得更加可持续，因为他们可以依赖用户通过 pkg 进行更新，pkg 会替换整个包，而不是使用 freebsd-update 来应用差异。这显著简化、加速并提高了更新 FreeBSD 的可靠性。\n\n拥有打包的基础系统对拥有定制版 FreeBSD 的下游用户也很有用。他们将能够使用 pkgbase 为自己的发行需求创建定制包。”\n\n随着预计于 2027 年 12 月发布的 FreeBSD 16.0，pkgbase 将成为安装基础系统的唯一选项。这将提供更大的灵活性和更轻松的系统更新、创建精选包集，并简化 FreeBSD 更新流程。\n\n希望了解更多关于 FreeBSD 16.0 中 pkgbase 将接替 FreeBSD 15.x 中技术预览状态的信息的人，可以通过以下内容了解更多：\nFreeBSD 15.2 发布因 AI 驱动的安全公告和其他修复而延迟\nFreeBSD 获得 46.4 万欧元用于 UEFI 安全启动、改进 Bhyve 等\nFreeBSD 15.2-RC1 带来最后一刻的修复\nFreeBSD 15.2 Beta 3 在 17 个安全公告后发布\nFreeBSD 桌面安装选项推迟到明年随 FreeBSD 15.3 推出\nFreeBSD 15.2 Beta 2 提供更新的 OpenSSH、错误修复\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动和其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。他可以通过以下方式关注：\n提醒：黑色星期五优惠及今年不幸的广告网络状况\nLinux 7.5 将引入内核内 QUIC 实现\nLinus Torvalds 在多年 WiFi 不稳定后找到一行 Ath10k Linux 驱动修复\n开源开发者面对 Synaptics 对 DisplayLink 驱动的法律威胁挺身而出\nAI 生成、逆向工程的 NVDRIVER v0.1 发布，目标远大\nLinux 7.4-rc5 发布：“又一个巨大的 RC”，伴随所有 AI 活动\n观点：为什么这么多 O"
+  },
+  "c4140a9c576c80e9ecb81c9311021e1d": {
+    "id": "c4140a9c576c80e9ecb81c9311021e1d",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/FastFlowLM-Fully-Open-Source",
+    "title_en": "AMD's FastFlowLM NPU Backend For Ryzen AI Now \"Fully Open-Source\"",
+    "summary_en": "FastFlowLM \"FLM\" is the local AI inference runtime built for NPUs built out of university research and released as open-source while focusing on Ryzen AI NPU support and ultimately the developers joining AMD this past summer. FastFlowLM is what finally made AMD Ryzen AI NPUs useful under Linux since earlier this year. While an open-source project, it turns out there were some non-open-source blobs involved but as of this week is now considered \"fully open-source\"...",
+    "pub_date": "Mon, 07 Dec 2026 20:30:05 -0500",
+    "title_zh": "AMD为Ryzen AI打造的FastFlowLM NPU后端现已“完全开源”",
+    "summary_zh": "FastFlowLM是专为NPU设计的本地AI推理运行时，由大学研究项目开源，开发者已于今年夏季加入AMD。该项目对Linux下Ryzen AI NPU的可用性至关重要，并已集成到ROCm生态。此前虽为开源项目，但包含部分非开源二进制组件。随着v1.0.15版本发布，其NPU后端设计（包括引擎库、NPU内核和权重转换器）现已完全开源，有望推动更多Linux发行版打包及更广泛的生态支持。",
+    "fulltext_zh": "AMD为Ryzen AI打造的FastFlowLM NPU后端现已“完全开源”\n2026年12月7日 晚8:30 EST。\n\nFastFlowLM（“FLM”）是一款专为NPU构建的本地AI推理运行时，源自大学研究并以开源形式发布，专注于Ryzen AI NPU支持，其开发者已于今年夏季加入AMD。FastFlowLM正是今年早些时候让AMD Ryzen AI NPU在Linux下真正变得有用的关键。虽然它是一个开源项目，但事实证明其中涉及一些非开源二进制组件，而截至本周，它现在被视为“完全开源”。\n\nFastFlowLM在今年让AMD Ryzen AI NPU在Linux上变得有用方面发挥了非常重要的作用。自8月以来，它还被集成到了ROCm生态系统中。FastFlowLM被Lemonade AI服务器等所使用。\n\n今天标志着[版本发布]，现已支持在NPU上运行qwen4:35b-a3b 35B MoE视觉模型、多项性能优化、新的服务器API、GPU后端改进等。\n\n在今天的v1.0.15版本公告中并未提及，但在探究新版本时，我发现了一个有趣的细节：它现在“完全开源”：\n\n“2026/12/04 🎉 FLM NPU后端设计现已完全开源。引擎库、NPU内核（.xclbin）和权重转换器都在flm-dev-kit/中，每个部分都有构建说明。”\n\n我之前并未意识到FastFlowLM的AMD Ryzen AI NPU支持并非完全开源，而是存在预编译的NPU内核/引擎库/权重转换器。此前的沟通中也没有向我透明地传达这一限制。无论如何，很高兴看到Ryzen AI NPU支持现在“完全开源”，希望这将促使更多Linux发行版将其打包，并在除linux-firmware.git中作为NPU固件一部分的二进制文件之外，实现更广泛的开源/Linux生态系统支持。\n\n想要构建或查看这些新开放组件的人可以通过flm-dev-kit目录找到它们。\n\nLinux 7.5已准备好为AMD增强型SMT保护提供客户机支持\n新Linux补丁确认AMD Zen 6 CPU不受VMScape影响\n实验性HRX Loom后端登陆Lemonade 2026.49以实现更快的AI\nAMD发布GAIA 0.27，包含gaiacpp作为Python代码的轻量级替代方案\nZenSMU为AMD Ryzen监控/调优提供Rust CLI/TUI和GUI\n对AMD Zen 6上FRED性能优势的基准测试\n\nMichael Larabel是Phoronix.com的主要作者，于2004年创立该网站，专注于丰富Linux硬件体验。Michael已撰写超过20,000篇文章，涵盖Linux硬件支持状况、Linux性能、图形驱动及其他主题。Michael还是Phoronix Test Suite、Phoromatic和OpenBenchmarking.org自动化基准测试软件的首席开发者。可通过以下方式关注他：\n\n提醒：黑色星期五优惠及今年不幸的广告网络状况\nLinux 7.5将引入内核内QUIC实现\nLinus Torvalds在多年WiFi不稳定后找到一行Ath10k Linux驱动修复\n开源开发者面对Synaptics对DisplayLink驱动的法律威胁挺身而出\nAI生成、逆向工程的NVDRIVER v0.1发布，目标远大\nLinux 7.4-rc5发布：“又一个巨大的RC”，伴随所有AI活动\n观点：为何如此多的开源项目会 burnout\nWireGuard v2正在开发中，以防范AI在破解安全方面的进步\n\n同时享受无广告浏览、单页文章查看\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "614e599ff4e422e212b3f0ba21808002": {
+    "id": "614e599ff4e422e212b3f0ba21808002",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Dozens-Critical-Linux-Patches",
+    "title_en": "Linux Patches Posted Today For Dozens Of Critical & High Rated Kernel Bugs",
+    "summary_en": "It looks like it's going to be another busy week in the Linux kernel development space with the seemingly never-ending flow of security bugs discovered via AI/LLMs...",
+    "pub_date": "Mon, 07 Dec 2026 17:00:10 -0500",
+    "title_zh": "今日发布Linux补丁修复数十个关键和高危内核漏洞",
+    "summary_zh": "资深Linux内核开发者Lee Jones发布了一系列补丁，修复了数十个被评为“关键”和“高危”级别的内核安全漏洞。这些漏洞由Google开发的AI代码审查工具Sashiko发现，涉及NAND驱动、蓝牙、EDAC子系统、x86平台驱动和串口驱动等多个子系统。所有修复均已标记为向后移植到当前支持的稳定内核版本。",
+    "fulltext_zh": "看起来Linux内核开发领域又将迎来忙碌的一周，通过AI/LLM发现的安全漏洞似乎永无止境。\n\n自2022年起担任Google工程师的资深Linux内核开发者Lee Jones今日发布了数十个新的Linux内核补丁，用于修复一系列被评为“关键”和“高危”级别的安全漏洞。这些补丁跨越多个子系统，所有问题均由Google开发的AI代码/补丁审查工具发现。\n\n对于NAND存储器，存在10个关键和高危漏洞，涉及不同的NAND驱动：\n\n“本系列修复了Ingenic、Qualcomm、QPIC、Renesas FLCTL、FSMC和Nuvoton MA35D1 NAND驱动中的十个关键和高危问题，按驱动分组。修复内容涵盖ECC寄存器偏移、返回码和缓冲区边界，原始读取和坏块错误处理，命令描述符验证，DMA完成和取消映射路径，以及每芯片子页缓冲区分配。”\n\n在蓝牙领域，另有10个关键和高危漏洞影响6lowpan和HCI驱动：\n\n“本系列修复了蓝牙6LoWPAN、btintel_pcie、btmtkuart、hci_bcm和hci_qca中的十个关键和高危问题，按驱动分组。修复内容涵盖skb头部线性检查、6LoWPAN模块引用和设备拆除串行化、Intel PCIe环索引和NULL hdev验证、MediaTek skb释放后使用、Broadcom设备查找安全性，以及Qualcomm memdump工作取消。”\n\n对于Linux的错误检测与纠正（EDAC）子系统，有14个关键和高危漏洞，影响EDAC核心本身及各种驱动：\n\n“本系列修复了GHES、EDAC PCI核心、ThunderX、Altera、Versal NET、i82875p、i10nm和AMD64中的十四个关键和高危问题，按驱动分组。修复内容涵盖CPER位置缓冲区边界、EDAC PCI kobject生命周期和私有数据释放、ThunderX字符串边界和IRQ拆除、Altera Port B展开、Versal NET RPMsg验证、地址解码、日志记录和拆除、PCI引用计数、i10nm munit发现，以及AMD64 ECC状态恢复。”\n\n在x86平台驱动领域，另有10个关键和高危漏洞：\n\n“本系列修复了amd-pmc、hp-bioscfg、lenovo-yogabook和x86-android-tablets中的十个关键和高危问题，按驱动分组。修复内容涵盖devres拆除顺序、SMU命令错误检查、BIOS属性错误传播、整数溢出、sysfs kobject生命周期、ACPI缓冲区对齐、IRQ请求和释放顺序，以及平板电脑错误路径引用泄漏。”\n\n最后，至少截至撰写本文时，最后的补丁系列针对另外10个关键和高危漏洞，影响Linux的串口驱动：\n\n“本系列修复了ma35d1、8250、fsl_lpuart和arc_uart中的十个关键和高危问题，按驱动分组。修复内容涵盖别名边界、时钟验证、IRQ锁定和sysrq处理、控制台段不匹配、IRQ哈希锁定、GPIO和DMA指针拆除、端口数组清理，以及ARC UART移除和错误路径。”\n\n所有问题均由Sashiko报告，所有修复均由Lee Jones今日处理。除了正在进行的Linux 7.4周期外，这些补丁还被标记为向后移植到当前支持的Linux稳定内核版本。\n\nLinux 7.4-rc6发布，带来更多AI漏洞修复\nLinux 7.5终于更新了上世纪90年代末的Zlib DEFLATE代码\n亚马逊希望扩展Linux核心调度以抵御更多侧信道攻击\nGoogle工程师探索“Extmem”用于Linux NUMA感知启动内存划分\nLinux多内核工作现已支持RISC-V、AMD IOMMU集成\nLinux 5.10 LTS和5.15 LTS内核达到生命周期终点\nMichael Larabel是Phoronix.com的主要作者，于2004年创立该网站，专注于丰富Linux硬件体验。Michael已撰写超过20,000篇文章，涵盖"
+  },
+  "934b15d279a029fd30948461986fa637": {
+    "id": "934b15d279a029fd30948461986fa637",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/LLVM-Begins-Landing-Intel-PISA",
+    "title_en": "LLVM Begins Merging Intel's GPU Portable ISA - PISA Is Their Answer To NVIDIA's PTX",
+    "summary_en": "This year Intel's GPU software developers have been working a lot on PISA as their new GPU portable ISA. PISA is a programming model and ISA for general purpose parallel programming that is designed to offe \"close to the metal\" performance while being portable across different GPU models/families. Intel's PISA is akin to NVIDIA's PTX intermediate representation / ISA...",
+    "pub_date": "Mon, 07 Dec 2026 16:35:04 -0500",
+    "title_zh": "LLVM 开始合并 Intel GPU 可移植 ISA——PISA 是对标 NVIDIA PTX 的答案",
+    "summary_zh": "Intel 的 GPU 软件开发者今年一直在推进 PISA，这是一种面向通用并行编程的编程模型和 ISA，旨在提供接近硬件的性能，同时可跨不同 GPU 型号/系列移植。PISA 类似于 NVIDIA 的 PTX 中间表示/ISA。上周，Intel PISA 的初始支持已开始进入 LLVM 主线，包括目标注册、后端存根、IR 内联函数、寄存器文件、指令集、MC 层、GlobalISel 降低、指令选择器、代码生成流水线和汇编打印器等，形成了完整的端到端代码生成流水线。这些工作将出现在预计 2 月底发布的 LLVM 24.1 中。",
+    "fulltext_zh": "LLVM 开始合并 Intel GPU 可移植 ISA——PISA 是对标 NVIDIA PTX 的答案\n\n2026 年 12 月 7 日下午 4:35（美国东部时间）。\n\n今年，Intel 的 GPU 软件开发者一直在大力开发 PISA，作为其新的 GPU 可移植 ISA。PISA 是一种面向通用并行编程的编程模型和 ISA，旨在提供“接近硬件”的性能，同时可跨不同 GPU 型号/系列移植。Intel 的 PISA 类似于 NVIDIA 的 PTX 中间表示/ISA。\n\n除了在 Windows 和 Linux 上依赖 LLVM 的 GPU 计算栈的 Intel Compute Runtime 方面的工作外，截至上周，Intel PISA 的初始支持已开始进入 LLVM 主线。\n\nPISA 规范已通过公开渠道发布，供感兴趣者查阅。\n\n最近几天进入 LLVM Git 的内容包括：PISA 目标注册和后端存根、PISA IR 内联函数、PISA 寄存器文件、指令集和 MC 层、PISA GlobalISel 降低、PISA 指令选择器、PISA 代码生成流水线和降低遍、PISA 汇编打印器。有了这些新增内容，现在已具备完整的代码生成流水线，可为 Intel PISA 实现端到端代码发射。\n\n还有许多其他 PISA 拉取请求待处理。\n\n进入 LLVM Git 的工作将出现在预计 2 月底左右发布的 LLVM 24.1 编译器版本中。\n\nIntel 通过新的耦合功能进一步增强 USB4STREAM PC 到 PC 传输\nIntel Wildcat Lake R 的首个 Linux 补丁出现\nIntel Linux 显示驱动维护者在任职 12 年以上后卸任并离开公司\nIntel Nova Lake P 的 Xe3P 图形在 Linux 7.5 中默认启用\nIntel 工程师正在开发新的 Intel-Display 内核模块\nIntel 将 oneVPL AI 超分辨率集成贡献给 FFmpeg\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动和其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他。\n\n提醒：今年的黑色星期五优惠与不幸的广告网络状况\nLinux 7.5 将引入内核内 QUIC 实现\nLinus Torvalds 在多年 WiFi 不稳定后找到一行 Ath10k Linux 驱动修复\n开源开发者挺身对抗 Synaptics 对 DisplayLink 驱动的法律威胁\nAI 生成、逆向工程的 NVDRIVER v0.1 发布，目标远大\nLinux 7.4-rc5 发布：“又一个巨大的 RC”，伴随所有 AI 活动\n观点：为什么这么多开源项目会 burnout\nWireGuard v2 正在开发中，以防范 AI 在破解安全方面的进步\n\n同时享受无广告浏览、单页文章查看\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "70f0a2aaa61f1174e80e01557b9c1291": {
+    "id": "70f0a2aaa61f1174e80e01557b9c1291",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Kwi-0.2-Released",
+    "title_en": "Kwi 0.2 Released As KDE's New & Very Promising Terminal Emulator",
+    "summary_en": "Kwi 0.2 is out today as the newest feature release to this new and very promising terminal emulator for the KDE Plasma desktop...",
+    "pub_date": "Mon, 07 Dec 2026 16:09:21 -0500",
+    "title_zh": "Kwi 0.2 发布：KDE 全新且极具前景的终端模拟器",
+    "summary_zh": "Kwi 0.2 是 KDE Plasma 桌面全新终端模拟器的最新功能版本，基于 Ghostty 的 libghostty-vt 库，支持 OpenGL/Vulkan GPU 加速，速度远超 Konsole。新版本提升了文本渲染和粘贴大量文本时的性能，新增粗体/高亮文本外观、隐藏滚动条等配置选项，并改进了 Flatpak 构建、颜色样式和标签页。",
+    "fulltext_zh": "Kwi 0.2 于今日发布，这是 KDE Plasma 桌面这款全新且极具前景的终端模拟器的最新功能版本。\n\n它是一款比 Konsole 快得多的终端模拟器，利用 Ghostty 的 libghostty-vt 库承担繁重工作，同时与 KDE Frameworks 良好集成。Kwi 终端可通过 OpenGL 或 Vulkan 支持 GPU 加速。\n\nKwi 的首个版本是 Kwi v0.1，而今日首次亮相的是 Kwi v0.2。新版本在文本渲染以及粘贴大量文本时提供了更好的性能。\n\nKwi v0.2 还新增了配置选项，用于控制粗体/高亮终端文本的外观、是否隐藏滚动条等。Kwi 还改进了其 Flatpak 构建，进行了多项颜色/样式改进、标签页改进以及其他优化。\n\n可通过以下链接下载并了解更多关于今日 Kwi v0.1 终端模拟器版本的详细信息。"
+  },
+  "30870b8c5911b199de1dcb305aa5e808": {
+    "id": "30870b8c5911b199de1dcb305aa5e808",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/docker-vs-podman-vs-plain-systemd-the-choice-is-who-holds-root/",
+    "title_en": "Docker vs. Podman vs. plain systemd: The Choice is Who Holds Root",
+    "summary_en": "Compare Docker, Podman, and systemd to understand how root privileges, process isolation, and security models affect Linux application deployment.\nThe post Docker vs. Podman vs. plain systemd: The Choice is Who Holds Root appeared first on Linux Today.",
+    "pub_date": "Mon, 07 Dec 2026 08:33:55 +0000",
+    "title_zh": "Docker vs. Podman vs. 纯 systemd：选择在于谁掌握 root",
+    "summary_zh": "本文对比了 Docker、Podman 和纯 systemd 三种容器管理方案。Docker 运行 root 守护进程，Podman 去掉了守护进程，而 systemd 则完全舍弃了容器运行时。文章指出，真正重要的差异在于 root 权限、开机自启行为以及你为此放弃的东西。",
+    "fulltext_zh": "Docker vs. Podman vs. 纯 systemd：选择在于谁掌握 root\n\nDocker 运行一个 root 守护进程，Podman 去掉了它，systemd 则完全舍弃了容器运行时；真正重要的差异在于 root 权限、开机自启行为以及你为此放弃的东西。"
+  },
+  "d7bb18391fc726ea5ee6839bc07d73cb": {
+    "id": "d7bb18391fc726ea5ee6839bc07d73cb",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/system76-releases-pop_os-26-04-lts-with-an-enhanced-cosmic-desktop/",
+    "title_en": "System76 Releases Pop!_OS 26.04 LTS with an Enhanced COSMIC Desktop",
+    "summary_en": "System76 releases Pop!_OS 26.04 LTS with an enhanced COSMIC desktop, bringing improvements to the Linux desktop experience.\nThe post System76 Releases Pop!_OS 26.04 LTS with an Enhanced COSMIC Desktop appeared first on Linux Today.",
+    "pub_date": "Mon, 07 Dec 2026 08:25:04 +0000",
+    "title_zh": "System76 发布 Pop!_OS 26.04 LTS，搭载增强版 COSMIC 桌面",
+    "summary_zh": "System76 正式发布 Pop!_OS 26.04 LTS，该系统基于 Ubuntu 26.04 LTS 构建，带来 COSMIC Constellations、全新原生应用以及自动更新功能，进一步提升了桌面体验与系统易用性。",
+    "fulltext_zh": "System76 发布 Pop!_OS 26.04 LTS，搭载增强版 COSMIC 桌面。\n\nSystem76 正式推出 Pop!_OS 26.04 LTS，该系统基于 Ubuntu 26.04 LTS 构建，包含 COSMIC Constellations、全新原生应用以及自动更新功能。"
+  },
+  "d811b08ba8e7929ce233bfba42320a6a": {
+    "id": "d811b08ba8e7929ce233bfba42320a6a",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/all-things-ai-new-venue-and-expanded-programming/",
+    "title_en": "All Things AI: New Venue and Expanded Programming",
+    "summary_en": "All Things AI announces a new venue and expanded programming, offering attendees more opportunities to explore artificial intelligence.\nThe post All Things AI: New Venue and Expanded Programming appeared first on Linux Today.",
+    "pub_date": "Mon, 07 Dec 2026 08:23:09 +0000",
+    "title_zh": "All Things AI：新场地与扩展议程",
+    "summary_zh": "拥有开源根基的All Things AI大会在达勒姆连续两年售罄后，将迁至罗利更大的场地举办，并正在征集演讲者。",
+    "fulltext_zh": "All Things AI：新场地与扩展议程\n\n拥有开源根基的All Things AI大会在达勒姆连续两年售罄后，将迁至罗利更大的场地举办，并正在征集演讲者。"
+  },
+  "e5edbb78a7a5aa9c37ff44f5ffaa79a0": {
+    "id": "e5edbb78a7a5aa9c37ff44f5ffaa79a0",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/tails-7-18-privacy-focused-linux-distro-updates-tor-browser-and-tor/",
+    "title_en": "Tails 7.18 Privacy-Focused Linux Distro Updates Tor Browser and Tor",
+    "summary_en": "Flatpak 1.18.6 addresses two security vulnerabilities, strengthening application sandboxing and security for Linux users.\nThe post Tails 7.18 Privacy-Focused Linux Distro Updates Tor Browser and Tor appeared first on Linux Today.",
+    "pub_date": "Mon, 07 Dec 2026 08:16:52 +0000",
+    "title_zh": "Tails 7.18 隐私导向 Linux 发行版更新 Tor 浏览器和 Tor",
+    "summary_zh": "Tails 7.18 发布，将 Tor 浏览器更新至 16.0.3，Tor 更新至 0.4.9.17，并修复了 OnionShare 匿名聊天功能的问题。该版本继续专注于隐私保护，为用户提供更安全的匿名浏览和通信体验。",
+    "fulltext_zh": "Tails 7.18 隐私导向 Linux 发行版更新 Tor 浏览器和 Tor\n\nTails 7.18 将 Tor 浏览器更新至 16.0.3，Tor 更新至 0.4.9.17，同时修复了 OnionShare 匿名聊天功能的一个问题。"
+  },
+  "a4aaeae73da29fa400b839900e94f941": {
+    "id": "a4aaeae73da29fa400b839900e94f941",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/flatpak-1-18-6-patches-two-security-vulnerabilities/",
+    "title_en": "Flatpak 1.18.6 Patches Two Security Vulnerabilities",
+    "summary_en": "Flatpak 1.18.6 addresses two security vulnerabilities, strengthening application sandboxing and security for Linux users.\nThe post Flatpak 1.18.6 Patches Two Security Vulnerabilities appeared first on Linux Today.",
+    "pub_date": "Mon, 07 Dec 2026 08:14:30 +0000",
+    "title_zh": "Flatpak 1.18.6 修复两个安全漏洞",
+    "summary_zh": "Flatpak 1.18.6 版本发布，修复了两个安全漏洞，这些漏洞可能允许恶意应用程序获取 root 权限或逃逸沙箱环境。",
+    "fulltext_zh": "Flatpak 1.18.6 修复两个安全漏洞\n\nFlatpak 1.18.6 修复了两个安全漏洞，这些漏洞可能允许恶意应用程序获取 root 权限或逃逸沙箱。"
+  },
+  "2dfd4cbd4bb3cc543b1df78b7fb5866a": {
+    "id": "2dfd4cbd4bb3cc543b1df78b7fb5866a",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/mozilla-firefox-162-is-now-available-for-download-heres-whats-new",
+    "title_en": "Mozilla Firefox 162 Is Now Available for Download, Here’s What’s New",
+    "summary_en": "Mozilla Firefox 162 open-source web browser is now available for download with support for restoring windows to their saved positions on GNOME 51 and later.\nThe post Mozilla Firefox 162 Is Now Available for Download, Here&#8217;s What&#8217;s New appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Tue, 08 Dec 2026 04:00:40 +0000",
+    "title_zh": "Mozilla Firefox 162 现已可供下载，以下是新功能",
+    "summary_zh": "Mozilla Firefox 162 开源网页浏览器现已可供下载，新增支持在 GNOME 51 及更高版本上将窗口恢复到保存的位置。",
+    "fulltext_zh": "Mozilla Firefox 162 开源网页浏览器现已可供下载，支持在 GNOME 51 及更高版本上将窗口恢复到其保存的位置。\n\n文章 Mozilla Firefox 162 现已可供下载，以下是新功能 首次发布于 9to5Linux——未经许可请勿转载本文。本 RSS 源面向读者，而非抓取者。"
+  },
+  "1875e7de5553f2452f16ee2577dd0838": {
+    "id": "1875e7de5553f2452f16ee2577dd0838",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/openshot-4-3-open-source-video-editor-released-with-vulkan-gpu-acceleration",
+    "title_en": "OpenShot 4.3 Open-Source Video Editor Released with Vulkan GPU Acceleration",
+    "summary_en": "OpenShot 4.3 open-source video editor is now available for download with Vulkan GPU acceleration for preview, compositing, and many effects, two new effects, and other changes.\nThe post OpenShot 4.3 Open-Source Video Editor Released with Vulkan GPU Acceleration appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Tue, 08 Dec 2026 01:15:25 +0000",
+    "title_zh": "开源视频编辑器 OpenShot 4.3 发布，新增 Vulkan GPU 加速",
+    "summary_zh": "OpenShot 4.3 开源视频编辑器现已开放下载，新增 Vulkan GPU 加速，可提升预览、合成及多种特效的处理性能，同时加入两款新特效及其他改进。",
+    "fulltext_zh": "OpenShot 4.3 开源视频编辑器现已开放下载，为预览、合成及多种特效带来 Vulkan GPU 加速，新增两款特效及其他变更。\n\n文章《开源视频编辑器 OpenShot 4.3 发布，新增 Vulkan GPU 加速》首发于 9to5Linux——未经许可请勿转载本文。本 RSS 源面向读者，而非抓取程序。"
+  },
+  "7742355de12aa19225ccbe27638fe892": {
+    "id": "7742355de12aa19225ccbe27638fe892",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/slax-linux-2026-13-is-out-with-a-new-sign-in-and-multilingual-support",
+    "title_en": "Slax Linux 2026.13 Is Out with a New Sign-In and Multilingual Support",
+    "summary_en": "Slax Linux 2026.13 portable Linux distribution based on Debian is now available for download with multilingual support, a new sign-in, and more.\nThe post Slax Linux 2026.13 Is Out with a New Sign-In and Multilingual Support appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Tue, 08 Dec 2026 00:37:21 +0000",
+    "title_zh": "Slax Linux 2026.13 发布：新增登录界面与多语言支持",
+    "summary_zh": "基于 Debian 的便携式 Linux 发行版 Slax Linux 2026.13 现已开放下载，带来多语言支持、全新登录界面等更新。",
+    "fulltext_zh": "基于 Debian 的便携式 Linux 发行版 Slax Linux 2026.13 现已开放下载，带来多语言支持、全新登录界面等更新。\n\n文章《Slax Linux 2026.13 发布：新增登录界面与多语言支持》首发于 9to5Linux——未经许可请勿转载本文。本 RSS 源面向读者，而非抓取程序。"
+  },
+  "b932cc6790fee90db9a277d1c393ae6b": {
+    "id": "b932cc6790fee90db9a277d1c393ae6b",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/icewm-4-2-lightweight-window-manager-released-with-various-improvements",
+    "title_en": "IceWM 4.2 Lightweight Window Manager Released with Various Improvements",
+    "summary_en": "IceWM 4.2 lightweight window manager is now available with drag-and-drop support for the scrollbars in the window list and other changes.\nThe post IceWM 4.2 Lightweight Window Manager Released with Various Improvements appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Mon, 07 Dec 2026 22:41:31 +0000",
+    "title_zh": "IceWM 4.2 轻量级窗口管理器发布，带来多项改进",
+    "summary_zh": "IceWM 4.2 轻量级窗口管理器正式发布，新增窗口列表中滚动条的拖放支持，并包含其他多项改进。",
+    "fulltext_zh": "IceWM 4.2 轻量级窗口管理器现已发布，为窗口列表中的滚动条带来了拖放支持以及其他变更。\n\n文章《IceWM 4.2 轻量级窗口管理器发布，带来多项改进》首发于 9to5Linux——未经许可请勿转载本文。本 RSS 源面向读者，而非抓取者。"
+  },
+  "2b8baec4a48d3ea0d155f4879750b1be": {
+    "id": "2b8baec4a48d3ea0d155f4879750b1be",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/mozilla-firefox-163-is-now-available-for-public-beta-testing-heres-what-to-expect",
+    "title_en": "Mozilla Firefox 163 Is Now Available for Public Beta Testing, Here’s What to Expect",
+    "summary_en": "Mozilla Firefox 163 open-source web browser is now available for public beta testing with various new features and improvements for all supported platforms.\nThe post Mozilla Firefox 163 Is Now Available for Public Beta Testing, Here&#8217;s What to Expect appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Mon, 07 Dec 2026 19:34:16 +0000",
+    "title_zh": "Mozilla Firefox 163 现已开放公开测试，以下是值得期待的新特性",
+    "summary_zh": "Mozilla Firefox 163 开源网页浏览器现已开放公开测试，面向所有支持的平台带来多项新功能与改进。",
+    "fulltext_zh": "Mozilla Firefox 163 开源网页浏览器现已开放公开测试，为所有支持的平台带来各种新功能和改进。\n\n文章 Mozilla Firefox 163 现已开放公开测试，以下是值得期待的新特性 首发于 9to5Linux——未经许可请勿转载本文。本 RSS 源面向读者，而非抓取程序。"
   }
 }
