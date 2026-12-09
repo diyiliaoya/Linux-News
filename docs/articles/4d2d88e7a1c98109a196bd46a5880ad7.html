@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenShot 4.3 发布，支持 GPU 加速视频特效 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月09日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">OMG! Ubuntu</span>
+  </div>
+
+  <h1>OpenShot 4.3 发布，支持 GPU 加速视频特效</h1>
+
+  <div class="article-summary">OpenShot 4.3 版本发布，通过 Vulkan 实现 GPU 加速视频特效，可加速 35 种特效和 24 种混合模式，官方测试显示大部分特效速度提升高达 24 倍。新版本还原生支持 Wayland，新增项目修复工具、预览变形效果和音高变换效果，并改进了时间轴跟随播放头及 10-bit/HDR 素材处理。Ubuntu 用户可通过官方 Snap 包安装体验完整加速管线。</div>
+
+  <div class="article-body"><p>开源视频编辑器 OpenShot 发布了新版本，通过 Vulkan 带来 GPU 加速的视频特效，这应能让特效处理速度大幅提升。</p><p>OpenShot 4.3 可利用显卡而非 CPU 来加速 35 种特效和 24 种混合模式，从而带来显著的性能提升。OpenShot 自家的测试显示，大部分特效的速度提升高达 24 倍，这不容小觑。</p><p>不过，这些数据来自一台配备 NVIDIA RTX 5070 和 AMD Ryzen 9 5900XT 的 PC 上的测试，且不包含编码时间（在这样的系统上，导出视频根本不在话下）。</p><p>如果显卡具备编码器，导出以及屏幕和摄像头录制也可以利用显卡的编码器。</p><p>OpenShot 的创造者 Jonathan Thomas 称，完整加速管线的加入“如此有效”，令他大为震撼，并补充道：“在内存有限的中端笔记本上实时编辑 4K 视频，来吧！”</p><p>要在 Ubuntu 上受益于此，请使用官方 Snap 包，它基于 26.04 使用更新的核心运行时，以提供完整的加速管线（当然取决于硬件），包括 Vulkan 视频解码和编码。</p><p>OpenShot 4.3 的其他变化</p><p>预览变形和重新设计的“关于”对话框</p><p>撇开 GPU 加速不谈，OpenShot 4.3 现在通过使用修补版的 Qt 原生运行于 Wayland。它还新增了一个新的项目修复工具。这或许能挽救损坏的项目文件，但无法恢复你已删除的链接媒体。</p><p>时间轴在播放期间会跟随播放头，并增强了对 10-bit 或高动态范围（HDR）素材的处理能力——不过 HDR 内容的实际编辑和导出仅支持 SDR。</p><p>最后是新加的变形效果，可直接在预览中变形剪辑；以及新的音高效果，嗯，可以在不影响速度和时长的情况下改变剪辑音频的音高。</p><p>下载 OpenShot 4.3</p><p>想试试看？</p><p>从官方网站下载 OpenShot 4.3，适用于 Windows、macOS 或 Linux（AppImage）。在 Ubuntu 上，你可以在应用中心搜索 openshot-qt，选择 Snap 包并安装。</p><p>或在终端中运行：</p><p>sudo snap install openshot-qt</p><p>升级或安装 OpenShot 4.3 后，前往偏好设置 &gt; 性能，选择“自动 (Vulkan)”以启用加速行为。如果无法使用 Vulkan，OpenShot 不会罢工——它会回退到使用处理器。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.omgubuntu.co.uk/2026/12/openshot-4-3-vulkan-gpu-acceleration" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

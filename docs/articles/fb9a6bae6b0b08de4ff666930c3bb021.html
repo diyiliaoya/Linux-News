@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMD Linux 图形驱动为“这是 APU 吗？”准备了一个简单答案 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月09日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>AMD Linux 图形驱动为“这是 APU 吗？”准备了一个简单答案</h1>
+
+  <div class="article-summary">AMD 为 AMDGPU Linux 内核图形驱动提交新补丁，通过 sysfs 暴露“apu”文件，值为 1 表示 APU/iGPU，0 表示独立显卡，方便用户空间脚本直接判断。此前需检查 PCI ID 或匹配型号。该功能由 Omarchy Linux 内核负责人请求，目前正在 amd-gfx 邮件列表审查，可能进入 Linux 7.5 或更晚版本。</div>
+
+  <div class="article-body"><p>AMD Linux 图形驱动为“这是 APU 吗？”准备了一个简单答案</p><p>2026 年 12 月 8 日 20:52 EST 发布。</p><p>随着 2026 年接近尾声，AMDGPU Linux 内核图形驱动一个早该处理的低垂果实终于被解决，预计会出现在 2027 年的 Linux 内核版本中，它让用户空间脚本可以轻松判断当前运行的图形处理器是否为 iGPU/APU。</p><p>今天为 AMDGPU 内核图形驱动发布的一个补丁，让脚本和其他用户空间软件通过查询 sysfs 就能轻松确定正在使用的 AMD 图形是 APU 而非独立 GPU。此前，简单的 Linux 脚本要想判断是否为 iGPU/APU 图形，除了检查 PCI 设备 ID、匹配型号名称或其他非简单步骤外，没有直接的方法。</p><p>AMDGPU 内核驱动有一个“AMD_IS_APU”标志，现在终于通过 sysfs 暴露给用户空间，以便轻松查询是 APU 还是 dGPU。与 AMDGPU ioctl 交互的用户空间软件可以查询此信息，但如果只是想通过简单 shell 脚本得到一个简单问题的答案，则无法做到。</p><p>AMD Linux 工程师 Mario Limonciello 提出的补丁在 DRM sysfs 下暴露一个“apu”文件，值为“1”表示 APU，否则“0”表示独立 GPU。该功能请求来自 Krzysztof Wilczyński，他是 Omarchy Linux 发行版内核工作的负责人。</p><p>该补丁已在 amd-gfx 邮件列表上等待审查。现在判断它能否被塞进 v7.5 内核还是会被推迟到 v7.6+ 还为时过早。其他驱动（如 Intel 图形）是否也会采用“apu”sysfs 报告也值得关注。</p><p>AMD 为 Linux 7.5 准备更多 GFX13/RDNA5 支持及其他显示更新</p><p>AMD 发布针对 AMDGPU PF SR-IOV 主机驱动的大型 Linux 补丁系列</p><p>Radeon Software For Linux 26.17 包含 HDMI 2.1 支持</p><p>初始 AMD RDNA5 支持将出现在 Linux 7.5 中</p><p>Mesa 27.0 RadeonSI Gallium3D 默认禁用 Radeon 内核驱动支持</p><p>AMD 为 Linux 7.5 准备更多图形驱动修复，更多 DCN6 支持</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他：</p><p>Linus Torvalds 在多年 WiFi 不稳定后找到一行 Ath10k Linux 驱动修复</p><p>提醒：黑色星期五优惠及今年不幸的广告网络状况</p><p>Linux 7.5 将引入内核内 QUIC 实现</p><p>开源开发者挺身对抗 Synaptics 对 DisplayLink 驱动的法律威胁</p><p>观点：为什么这么多开源项目会 burnout</p><p>Linux 7.5 终于更新了 1990 年代末的 Zlib DEFLATE 代码</p><p>WireGuard v2 正在开发，以防范 AI 在破解安全方面的进步</p><p>systemd 263-rc2 为 Thunderbolt/USB4 外设带来一项有用变更</p><p>享受无广告浏览、单页文章查看</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026</p><p>所有使用的商标均为其各自所有者的财产。保留所有权利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/AMDGPU-Linux-sysfs-APU" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
