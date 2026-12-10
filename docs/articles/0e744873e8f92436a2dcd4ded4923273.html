@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RADV 驱动现已在 GCN 1.0 GPU 上为计算队列提供良好支持 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月10日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>RADV 驱动现已在 GCN 1.0 GPU 上为计算队列提供良好支持</h1>
+
+  <div class="article-summary">Valve 的 Timur Kristóf 重新启用了 Mesa 27.0 中 RADV 驱动对 GFX6（GCN 1.0/南岛）硬件的计算队列支持。他修复了最后一个导致 GPU 挂起的缓存刷新问题，此前在运行《古墓丽影 2013》等 DXVK 游戏时会出现挂起。现在所有已知问题均已解决，近 15 年前发布的 GCN 1.0 显卡的开源驱动栈仍在持续改进。</div>
+
+  <div class="article-body"><p>RADV 驱动现已在 GCN 1.0 GPU 上为计算队列提供良好支持</p><p>2026 年 12 月 10 日 06:22 AM EST。</p><p>去年圣诞节，Valve Linux 图形团队的 Timur Kristóf 为在 Linux 上使用旧款 AMD Radeon GPU 的用户送上了一份绝佳礼物……GCN 1.0/1.1 GPU 从传统的 Radeon 驱动迁移到了 AMDGPU 驱动。这带来了 Vulkan 支持、更好的性能等。一年后，他仍在开源 Linux 驱动栈上增强旧款 GCN 1.0/1.1 时代的显卡。今年的礼物是计算队列现在能在这些 GFX6 时代的 GPU 上良好运行。</p><p>本周提交到 Mesa 27.0 的改动是重新启用 RADV 驱动在 GFX6 硬件上的计算队列。提醒一下，GFX6 对应的是 GCN 1.0 / 南岛显卡。</p><p>Timur 指出，GFX6 硬件上 Vulkan 计算队列的所有已知问题现在都应该已修复。此前在这些旧显卡上使用计算队列时曾出现 GPU 挂起的情况。</p><p>此次重新启用是在他定位到最后一个挂起问题之后进行的，该问题在通过 Proton 运行《古墓丽影 2013》等 DXVK 游戏时出现。Timur 在合并请求中写道：</p><p>“我调查了 GFX6 计算队列上一些莫名其妙的挂起。我发现 GFX6 上另一个与缓存刷新相关的问题，它也会影响计算队列。最简单的解决方案是始终在 PFP 上执行 SURFACE_SYNC 数据包（注意，与更新的 GPU 不同，GFX6 计算队列有 PFP）。复现挂起的最简单方法是在 Cape Verde 芯片上通过 Proton 运行 DXVK 游戏，比如《古墓丽影 2013》，它会很快挂起。</p><p>至此，我无法再复现 GFX6 计算队列的任何问题，所以让我们（再次）重新启用它们。”</p><p>因此，对于那些仍想在近 15 年前（2012 年 1 月）发布的 AMD GCN 1.0 显卡上享受 Linux 游戏的人来说，在 2026 年即将结束之际，开源驱动栈仍在不断改进。</p><p>AMD 在 Mesa Linux 驱动中启用更多 GFX13 支持，揭示更多 RDNA5 细节</p><p>AMD Linux 图形驱动为“这是 APU 吗？”准备了一个简单答案</p><p>AMD 为 Linux 7.5 准备更多 GFX13/RDNA5 启用及其他显示更新</p><p>AMD 发布针对 AMDGPU PF SR-IOV 主机驱动的大型 Linux 补丁系列</p><p>Radeon Software For Linux 26.17 包含 HDMI 2.1 支持</p><p>AMD RDNA5 初步支持将出现在 Linux 7.5 中</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他：</p><p>Linus Torvalds 在多年 WiFi 不稳定后找到一行 Ath10k Linux 驱动修复</p><p>Linux 7.5 将引入内核内 QUIC 实现</p><p>开源开发者挺身对抗 Synaptics 对 DisplayLink 驱动的法律威胁</p><p>观点：为何如此多开源项目会 burnout</p><p>Linux 7.5 终于更新了 1990 年代末的 Zlib DEFLATE 代码</p><p>Linux 7.4-rc6 发布，带来更多 AI 错误修复</p><p>WireGuard v2 正在开发中，以防范 AI 在破解安全方面的进步</p><p>systemd 263-rc2 带来一项对 Thunderbolt/USB4 外设有用的变更</p><p>同时享受无广告浏览、单页文章查看</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026</p><p>所有使用的商标均为其各自所有者的财产。保留所有权利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/RADV-GFX6-Compute-Queues" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

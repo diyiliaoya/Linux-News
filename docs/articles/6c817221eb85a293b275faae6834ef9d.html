@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zorin OS 18.2 发布，带来全新默认浏览器 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月10日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">OMG! Ubuntu</span>
+  </div>
+
+  <h1>Zorin OS 18.2 发布，带来全新默认浏览器</h1>
+
+  <div class="article-summary">Zorin OS 18.2 正式发布，基于 Ubuntu 24.04 LTS，支持至2029年。新版本更换了默认浏览器，扩展了 Windows 应用识别数据库至430余款，并加入大量开源字体替代微软等专有字体，避免文档排版错乱。此外还新增浏览器选择界面，方便新用户挑选心仪浏览器。</div>
+
+  <div class="article-body"><p>Zorin OS 18.2 发布，包含全新默认浏览器</p><p>Zorin OS 新版本现已可供下载，带来了新的默认网页浏览器，并更好地处理用户尝试安装的 Windows 软件。</p><p>Zorin OS 18.2 基于 Ubuntu 24.04 LTS，后者由 Canonical 提供关键及高影响安全与软件更新，支持至2029年。</p><p>Zorin OS 深受从 Windows 转向 Linux 的用户欢迎。此次更新扩展了该发行版为此类用户提供的便利。</p><p>该发行版的 Windows 应用数据库已扩充，现在能够识别超过430款 Windows 应用——较 Zorin OS 18.1 的230款有所增加——当用户尝试通过 .exe 安装时，系统会推荐原生替代方案。</p><p>并非每款应用都有 Linux 对应版本，因此 Zorin 包含了</p><p>Zorin OS 18.2 缓解的痛点不仅限于 Windows 软件。它还添加了一系列微软及其他知名专有字体的替代字体。此举旨在确保文档不会出现布局偏移或格式错乱。</p><p>“由于这些专有字体如此普及，这一问题对希望从 Windows 转向 Linux 办公的用户构成了重大障碍”，</p><p>为解决这一问题，Zorin OS 18.2 附带了一批与知名字体开源且度量兼容的等效字体。据称这些字体“看起来几乎一模一样”，且字符尺寸相同。系统还会自动进行替换。</p><p>，Microsoft Office 365 中的默认字体）；</p><p>（Comic Sans）——等等。</p><p>在文档编辑方面，Zorin OS 18.2 升级至最新</p><p>新默认浏览器 + 选择界面</p><p>字体修复与浏览器选择界面</p><p>其默认网页浏览器</p><p>在 v18 中取代了 Mozilla Firefox。本次发布再次更换，这次从</p><p>是</p><p>的精简版本（因此仍基于 Chromium），移除了 Rewards、Wallet、VPN 及该公司的 Leo AI 助手等功能。在 Linux 上可免费使用，但在其他平台需要付费订阅。</p><p>仅全新安装的 Zorin OS 18.2 默认获得</p><p>，而升级用户保留常规版本（当然可以自行安装）。该发行版还新增了浏览器选择界面，让新用户无需繁琐操作即可挑选并安装偏好的浏览器。</p><p>除此之外，大量软件已更新至较新版本，内置了错误修复，ISO 现在从 Linux 7.0 内核启动，该内核于今年早些时候随 Ubuntu 24.04 LTS 的最终 HWE 版本推送给用户。</p><p>下载 Zorin OS 18.2</p><p>Zorin OS 18.2 可从以下地址免费下载，适用于64位 Intel/AMD 设备，提供“Core”（免费）和“Pro”（约48英镑）版本，后者包含额外主题、桌面布局和预装软件。</p><p>此前购买过 Zorin OS 18 Pro 的用户可从原始购买邮件中的链接下载 18.2（显然，也可就地升级，无需重新下载任何内容）。</p><p>与它所基于的 Ubuntu 24.04 LTS 一样，Zorin OS 18.2 至少支持至2029年4月的更新和安全补丁。这一稳定窗口使其非常适合那些希望专注于使用设备而非不断升级的用户。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.omgubuntu.co.uk/2026/12/zorin-os-18-2-released" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

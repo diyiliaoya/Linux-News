@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proton 的新开源编码代理也支持 Linux — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月10日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>Proton 的新开源编码代理也支持 Linux</h1>
+
+  <div class="article-summary">Proton 为其隐私优先的 AI 助手 Lumo 新增了编码代理 Lumo Code，可在项目文件夹内修复 bug、更新依赖、添加功能并运行测试。它默认使用 Lumo 2.0 Max 模型，也支持连接 OpenAI、DeepSeek、Google、Anthropic 或本地模型。开发者可控制其权限，变更以 diff 形式审查，并可通过 AGENTS.md 或 CLAUDE.md 设定规则。同时推出的 Lumo API 兼容 OpenAI 接口，支持工具调用、视觉、流式传输等功能，且承诺不将 API 请求用于训练。</div>
+
+  <div class="article-body"><p>Proton 的新开源编码代理也支持 Linux</p><p>Lumo Code 随附一个现有 OpenAI 兼容客户端即可使用的 API。</p><p>Proton 为其注重隐私的 AI 助手 Lumo 新增了一款编码代理。它名为 Lumo Code，可在开发者的项目文件夹内工作，修复 bug、更新依赖、添加功能并运行测试。</p><p>在这里，Lumo 2.0 Max 是默认模型，但开发者可以自由连接 OpenAI、DeepSeek、Google 或 Anthropic 的模型，或者通过本地方式运行模型。</p><p>当然，发送给外部提供商的内容受该提供商的数据处理政策约束，因此在选择这些选项之前请仔细阅读细则。</p><p>开发者可以选择赋予它多少自由度。Plan 模式为只读，用于探索场景；其他设置的范围从批准每项更改到允许无需逐项签核即可编辑。</p><p>它的访问权限止于启动时所在的项目文件夹。更改可以通过统一或并排 diff 逐文件检查，需要重做时可在单行上添加评论。</p><p>项目的 AGENTS.md 或 CLAUDE.md 文件可用于设定 Lumo Code 遵循的规则，它还可连接至相关服务。</p><p>在 Proton 的一个演示中，一条 AGENTS.md 规则要求每次更改都附带测试。Lumo Code 进行编辑，编写 3 个测试并运行，全部通过。👇</p><p>它也可在 Zed 及其他支持 Agent Client Protocol（ACP）的编辑器内工作，ACP 是连接编辑器与编码代理的共享标准。</p><p>该功能让 Lumo Code 监视已连接工具中的支持工单、错误和失败的 CI 运行。它对相关报告进行分组，调查可能的原因，并通过 Slack、电子邮件或桌面通知开发者。</p><p>Lumo API 让其他应用通过 OpenAI 兼容端点使用 Lumo。已经使用该格式的客户端只需新的模型名称、基础 URL 和 API 密钥。</p><p>工具调用、视觉、流式传输、多轮对话和聊天补全均受支持。仪表板让开发者可以创建密钥、设置过期日期并撤销访问权限，Proton 表示通过 API 发送的任何内容都不会用于训练。</p><p>使用 Lumo 自有模型时，请求在到达位于欧洲的 Lumo 服务器之前会在设备上加密。Proton 表示这些服务器不存储日志，也绝不会用请求进行训练。</p><p>可选的隐私模式还可以在请求离开设备前将电话号码、卡号和 API 密钥等详细信息替换为占位符，然后在回复中恢复它们。</p><p>在谈到这些发布时，Proton 的 ML 与 AI 工程总监指出：</p><p>AI 应该帮助人们构建自己的想法，而不是将这些想法置于风险之中。开发者不应被迫在使用强大的 AI 工具与保护使其企业有价值的知识产权之间做出选择。</p><p>通过 Lumo Code 和 Lumo API，我们为人们提供了强大的开发工具，同时将数据模型和代码的控制权留在他们手中。</p><p>Lumo Code 为 Linux 上的开发者提供了一个编码代理，它停留在项目文件夹内，并使用他们选择的模型。</p><p>该 API 使 Lumo 超越了聊天机器人的范畴。Proton 的目标客户是那些不愿将专有代码或未发表研究交给可能构建竞争产品的 AI 公司的组织。</p><p>我也相信这将是 Proton 展示 Lumo 对比情况的好方式。</p><p>你可以从终端安装 Lumo Code 以用于各种支持的平台，但使用它需要 API 密钥。该密钥可以来自 Lumo 或其他受支持的提供商。</p><p>Lumo API 包含在新的 Lumo 计划中，密钥可以从 Lumo 的侧边栏（或桌面应用）创建。</p><p>你可以在 Proton 的代码库中找到 Lumo Code 的源代码。撰写本文时文件尚不可用，但应该很快就会出现。</p><p>这些发布之前，Lumo 的相关功能已经推出；如果你对 Lumo Code 没有用处，可以查看它们。</p><p>Proton 的 Lumo 终于有用了，并给了我们……</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/proton-lumo-code-api-launch/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
