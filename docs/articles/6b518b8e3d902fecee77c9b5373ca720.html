@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>资深工程师因谷歌“违背不为自主武器开发AI的承诺”而离职 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月11日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>资深工程师因谷歌“违背不为自主武器开发AI的承诺”而离职</h1>
+
+  <div class="article-summary">谷歌资深工程师杰夫·克林纳在任职近14年后离职，公开信指责谷歌违背2018年自主武器承诺，于2025年改写AI原则删除武器禁令，并与五角大楼签署允许“任何合法政府目的”的合同。他还批评AI安全小组无效、资源过度倾斜Gemini团队，并呼吁前沿AI公司员工效仿或施加影响推动安全。</div>
+
+  <div class="article-body"><p>一位在谷歌工作14年的工程师因AI武器问题离职</p><p>资深工程师因谷歌“违背不为自主武器开发AI的承诺”而离职</p><p>谷歌当前的AI原则页面不再提及武器，而4月与五角大楼的协议据报道涵盖“任何合法的政府目的”。</p><p>杰夫·克林纳博士几乎全部时间都在翻译团队度过，本周他离开了，并留下了一封信。</p><p>信中给出两个理由。一是武器，二是前沿实验室构建AI的速度之快，尤其是当AI帮助构建更好的AI时。</p><p>他说自己签署了2018年的致命自主武器承诺。</p><p>谷歌未能信守武器方面的承诺，2025年改写AI原则时未设禁令，并于今年签署了五角大楼合同。</p><p>他说自己加入了面向员工的AI安全小组，但其会议、通讯和讲座没有改变任何重要事情，最好的模型和最大份额的token似乎都流向了Gemini团队。</p><p>谷歌的原则，当时和现在，都排除了为主要旨在伤害人类的武器构建AI。同一篇帖子称，网络安全和救援行动等其他领域的军事工作将继续进行。</p><p>当谷歌在2025年2月改写原则时，宣布这一变化的帖子将其与全球AI领导权竞争和国家安全联系起来，只字未提武器或早先排除的用例清单。</p><p>当前原则页面保持同样的三项信条，武器、监控和军事在这里都没有出现。</p><p>今年早些时候，4月，谷歌签署了其五角大楼机密工作合同的修正案。一位发言人证实了此事，一位了解该交易的匿名人士称，它允许“任何合法的政府目的”。</p><p>超过600名谷歌员工曾在那周联名致信桑达尔·皮查伊，敦促他拒绝该交易。</p><p>据报道，合同语言不鼓励在人类未适当控制时使用自主武器和大规模国内监控。它也让谷歌无权否决政府如何合法运作。</p><p>同一人士称，当政府要求时，谷歌必须帮助调整其AI安全过滤器。发言人表示，这些过滤器是为消费者构建的，经常为企业客户更改。</p><p>克林纳进一步补充说，合同对致命自主武器的使用没有设限。</p><p>这本身看起来就令人担忧。再加上最近一连串的网络攻击和AI赋能武器的使用，它描绘出AI整体状况的非常黑暗的图景。</p><p>在文章结尾，克林纳说：</p><p>我看到比我更优秀、更聪明、更有洞察力和影响力的人试图引导谷歌走向谨慎，全都未能成功。鉴于我对公司日益增长的不信任，以及我的声音在试图改变它方面的无效，我决定离开。</p><p>响应约书亚·本吉奥和许多其他人的呼吁，我已辞职。我鼓励前沿AI公司的其他人也这样做，或者利用你拥有的任何影响力，让世界对我们所有人更安全。</p><p>喜欢这个更新？支持独立的Linux新闻报道</p><p>It's FOSS过去14年一直在帮助人们使用Linux。帮助我们保持独立于大型科技公司。成为Plus会员，享受无广告阅读并获得5本电子书。</p><p>一次付费，永久享受</p><p>任意金额，无承诺</p><p>跳过谷歌结果中的AI垃圾和SEO垃圾</p><p>告诉谷歌你更喜欢It's FOSS，当你在搜索时，它会更频繁地显示我们由经验丰富的Linux用户创建的Linux新闻和教程。只需点击一下。</p><p>设为首选来源</p><p>🐧 今天就来玩Tuxdle——每日Linux单词谜题 →</p><p>在收件箱获取FOSS Weekly</p><p>一份健康的Linux通讯，包含最新发布、相关新闻、技巧和教程、冷知识、梗图、测验和桌面Linux用户的优惠。每周免费。</p><p>一个热衷于开源软件、定制PC装机、赛车运动以及探索这个世界无限可能的技术迷。</p><p>维护者抱怨GitHub Sponsor漏洞拿走了他们100%的捐款</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/google-engineer-quits-over-ai-weapons/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>维护者抱怨GitHub赞助漏洞吞掉了他们100%的捐款 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #10b9811a; color: #10b981;
+    border: 1px solid #10b98130;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月11日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">软件应用</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>维护者抱怨GitHub赞助漏洞吞掉了他们100%的捐款</h1>
+
+  <div class="article-summary">OpenFreeMap创建者指出，GitHub的赞助漏洞将一次性赞助金额与费用颠倒，导致一笔1000美元捐款仅到账60美元，个人捐款甚至完全未出现在交易记录中。GitHub确认该漏洞影响不到20名维护者，涉及金额不足2万美元，已修复并直接通过Stripe补付。此前2024年12月的类似报告因无法复现且仅一例而未获修复。</div>
+
+  <div class="article-body"><p>OpenFreeMap的维护者称一笔1000美元的捐款到他手中只有60美元</p><p>维护者抱怨GitHub赞助漏洞吞掉了他们100%的捐款</p><p>该漏洞在一次性付款中调换了赞助金额和费用。GitHub表示已直接通过Stripe向受影响的维护者付款。</p><p>OpenFreeMap的创建者公开指责GitHub对自2024年9月以来该项目一次性捐款的处理方式。部分资金从未出现在他的交易导出记录中，他质疑还有多少其他项目受到影响。OpenFreeMap是一个开源地图项目，基于OpenStreetMap数据提供免费矢量地图瓦片，无需API密钥、注册或请求限制。该项目旨在通过捐款覆盖运营成本。GitHub此后已确认存在漏洞并表示已修复。</p><p>收据显示的内容</p><p>仅是一个展示OpenFreeMap 3D演示的占位符。</p><p>12月7日一笔来自某组织的1000美元一次性赞助仅支付了60美元。收据将赞助金额列为60美元，费用列为1000美元，捐赠者总共被收取1060美元。Zsolt表示收据将两个数字弄反了。</p><p>个人捐款则完全从他的交易导出记录中缺失。他发布的一张个人收据显示赞助金额为0.00美元，费用为200美元。据他估计，约5400美元的一次性赞助被作为费用扣留，其中超过4200美元来自个人捐款。</p><p>该导出记录中每笔组织捐款都带有6%的费用，且每笔付款恰好为6%。GitHub的计费文档列明个人赞助不收费，组织赞助最高收取6%。</p><p>他曾建议捐赠者在漏洞修复前坚持使用月度赞助，并表示已向GitHub提交了支持工单。</p><p>(cassidoo)代表GitHub回复。</p><p>GitHub已在[平台]上回应了这些说法。它称该问题是一个“影响不到20名维护者、总额不足2万美元未被正确分配的漏洞”。GitHub表示修复已上线，并已直接通过[Stripe]向维护者支付了未结的一次性付款。它还在审查如何处理2024年同一问题的早期报告。</p><p>一位开源开发者于2024年12月11日在GitHub社区讨论中[报告]，称多笔数千美元的一次性赞助出现在他的活动动态中但未出现在付款中。一位社区维护者次日关闭了该讨论，称社区无法升级该工单。GitHub现在表示当时无法复现该问题，且仅有一份报告，因此未计划修复。提交该问题的开发者Robin Goetz在最近的回复中表示他的支持工单仍然开放。</p><p>如果你对GitHub感到不满，那么有许多平台可以促进开源项目的资助。</p><p>用这些平台轻松资助开源项目</p><p>你想为开源项目获取资金或支持它们吗？这些平台应该能满足你的需求。</p><p>喜欢这篇更新？支持独立的Linux新闻报道</p><p>It's FOSS在过去14年里一直帮助人们使用Linux。帮助我们保持独立于大型科技公司。成为Plus会员，享受无广告阅读并获得5本电子书。</p><p>一次付费，永久享受</p><p>任意金额，无承诺</p><p>跳过Google结果中的AI垃圾和SEO垃圾</p><p>告诉Google你更喜欢It's FOSS，它会在你搜索时更频繁地展示我们由经验丰富的Linux用户创建的Linux新闻和教程。只需点击一下。</p><p>设为首选来源</p><p>🐧 今天就来玩Tuxdle——每日Linux单词谜题 →</p><p>在收件箱中获取FOSS Weekly</p><p>一份健康的Linux通讯，包含最新发布、相关新闻、技巧和教程、趣闻和模因、测验和桌面Linux用户的优惠。每周免费。</p><p>一个热衷于开源软件、定制PC组装、赛车运动以及探索世界无限可能的技术宅。</p><p>高级工程师因谷歌“违背不为自主武器开发AI的承诺”而辞职</p><p>SuperPoD</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/github-sponsors-one-time-donation-bug/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

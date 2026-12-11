@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent技能提交至Linux 7.5 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月11日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>AI Agent技能提交至Linux 7.5</h1>
+
+  <div class="article-summary">NVIDIA工程师Sasha Levin向Linus Torvalds提交了为Linux 7.5内核添加AI Agent技能的拉取请求。这些技能以Agent Skills格式组织，为AI助手提供常见内核开发任务的指导，包括生成Fixes标签、编写KUnit测试、撰写补丁信息、查找同类缺陷以及判断稳定版回移植候选。部分开发者对新增顶层目录有异议，但文档采用Markdown格式且布局独立。</div>
+
+  <div class="article-body"><p>AI Agent技能提交至Linux 7.5</p><p>2026年12月11日 06:23 AM EST。</p><p>内核开发对AI/LLM的最新拥抱即将在Linux 7.5中引入：AI Agent技能。</p><p>最近讨论的Linux内核AI Agent技能确实旨在纳入即将发布的Linux 7.5内核。NVIDIA工程师、长期Linux内核开发者Sasha Levin向Linus Torvalds发送了将Agent技能添加到主线内核的拉取请求。Linux 7.5合并窗口要到本月晚些时候才开启，但由于假期原因，Torvalds已要求内核维护者提前提交拉取请求。</p><p>Linux 7.5的Agent技能为AI Agent提供多项常见Linux内核开发任务的指导，例如帮助生成补丁的“Fixes:”标签、生成KUnit测试、编写简洁的补丁信息和封面信、尝试查找同类缺陷，以及决定哪些补丁应作为回移植到稳定版Linux内核补丁的候选。</p><p>Sasha在今天的“Agent skills for v7.5”中写道：</p><p>“添加agents/作为编码助手技能的存放处。技能使用Agent Skills格式：每个技能一个目录，以SKILL.md为入口点。每个技能指向涵盖其任务的流程文档，并仅补充助手容易出错的内容。</p><p>- find-fixes确定缺陷修复的Fixes标签，当无法确定缺陷来源时不返回标签</p><p>- stable-tag决定修复是否进入稳定版以及应到达哪些版本</p><p>- find-siblings在代码树中查找相同缺陷，可用时使用Coccinelle，并报告发现的站点</p><p>- commit-message编写或审查提交信息、封面信和拉取请求文本，保持简短</p><p>- writing-kunit-tests，来自Ted Ts'o，设计、编写、验证和审查KUnit测试</p><p>coding-assistants.rst列出了这些技能，其缺陷修复流程使用前四个。这四个仅进行检查和报告：它们不修改文件、不创建提交或标签，也不发送邮件。”</p><p>Sasha确实承认一些内核开发者不喜欢新增顶层目录，并主张它应放在Documentation/下，但Sasha指出AI Agent技能文档是Markdown格式，其布局与传统内核文档不同。</p><p>我们将在本月末Linux 7.5合并窗口开启后看看Linus Torvalds怎么说，但鉴于他对AI的热情，这些AI Agent技能想必会进入下一个内核版本。</p><p>Sashiko 0.9.6现为LLVM/Clang和Binutils-GDB提供一流的AI代码审查</p><p>Sashiko AI推出Linux性能专家审查阶段</p><p>AI驱动的Sashiko引入实验性补丁系列设计评估</p><p>OpenAI在Linux内核中发现948个本地权限提升缺陷</p><p>PostgreSQL 19因AI/LLM负担而进度落后</p><p>Modular的MAX源代码现已完全开放，采用新的MAX许可证</p><p>Michael Larabel是Phoronix.com的主要作者，于2004年创立该网站，专注于丰富Linux硬件体验。Michael已撰写超过20,000篇文章，涵盖Linux硬件支持状况、Linux性能、图形驱动及其他主题。Michael还是Phoronix Test Suite、Phoromatic和OpenBenchmarking.org自动化基准测试软件的首席开发者。可通过以下方式关注他：</p><p>Linus Torvalds在多年WiFi不稳定后找到一行Ath10k Linux驱动修复</p><p>开源开发者挺身对抗Synaptics对DisplayLink驱动的法律威胁</p><p>Zed编辑器拆分出其GPUI Rust UI框架</p><p>观点：为何如此多开源项目 burnout</p><p>Linux 7.5终于更新了1990年代末的Zlib DEFLATE代码</p><p>Linux 7.4-rc6发布，带来更多AI缺陷修复</p><p>WireGuard v2正在开发中，以防范AI在破解安全方面的进步</p><p>今日发布的Linux补丁针对数十个关键和高危内核缺陷</p><p>在拥有</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/AI-Agent-Skills-For-Linux-7.5" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collabora Office桌面版发布一年后获得企业支持 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月11日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>Collabora Office桌面版发布一年后获得企业支持</h1>
+
+  <div class="article-summary">Collabora Office桌面版在发布一年后正式提供企业支持，覆盖Linux、macOS和Windows平台。订阅用户可获得每个主要版本三年的支持，包括每月安全与错误修复更新以及Collabora工程师的技术支持。新版本还增强了云文件集成，用户可直接从云存储打开文档，并支持离线编辑和实时协作。Collabora表示该应用已通过压力测试，适合生产环境使用。</div>
+
+  <div class="article-body"><p>Collabora Office桌面版发布一年后获得企业支持</p><p>每个主要版本提供三年支持，包括每月安全与错误修复更新，以及Collabora工程师的支持。</p><p>依赖Collabora Office桌面版的组织现在可以在Linux、macOS和Windows上获得付费支持。该应用还可以直接从云存储打开文档。</p><p>此消息紧随Collabora Office for Web（原Collabora Online）的近期更新，供应商测试显示其每个打开文档的服务器内存占用降低了高达55%。</p><p>Collabora在[缺失年份]推出桌面应用时没有企业支持。当时，他们将企业支持列为“即将推出”，并邀请客户和合作伙伴测试，以便在2026年使用。</p><p>首个版本涵盖了[缺失内容]、矢量图形，并以[缺失内容]包形式面向Windows 11发布，[缺失内容]在Writer中增加了重做的文档比较、Calc中的每用户工作表视图以及Impress中的跟随演示，但Collabora仍称其为预览版。</p><p>快进到现在，企业支持已经可用。Collabora表示，过去一年他们对该应用进行了压力测试和 tightening，现在它已适合生产使用。</p><p>选择此支持的组织需要订阅，每个主要版本提供三年支持，包括每月安全、维护和错误修复更新。</p><p>云文件，本地或实时</p><p>对用户来说最重要的变化是文档如何进入应用。您通过“添加云”选项登录云服务，然后该账户会显示在本地文件旁边。</p><p>文档直接打开，而像[缺失内容]这样的云提供商在发布时即可用，并计划支持更多平台。</p><p>接下来，您可以选择工作方式。本地副本可以离线编辑，适合不稳定/慢速连接，一旦重新上线，您的更改会同步到共享文件。</p><p>另一种选择是实时编辑，您可以看到协作者在文档中工作，他们的名字显示在光标旁边。</p><p>由于它是桌面应用，本地字体和打印机也可用。您还可以在它和其他应用程序之间复制粘贴。</p><p>Collabora的公告帖子有完整细节。想要订阅的组织可以通过其[缺失内容]咨询，并且与企业部署通常情况一样，不公开报价。</p><p>谈到企业版发布，Collabora Productivity首席执行官Michael Meeks表示：</p><p>“认为开源软件不适合企业？再想想。我们的企业版经过加固、测试，并由构建它的工程师提供支持。把它交给你的IT团队，来考验我们吧。”</p><p>如果您想亲自体验他们的编辑器，可以试用Collabora Office桌面版。</p><p>[缺失内容]，该应用通过[缺失内容]包分发。Windows用户可以从[缺失内容]获取，macOS用户可以从[缺失内容]获取。</p><p>Matrix通信协议</p><p>成功赢得了</p><p>一些欧洲政府的青睐。</p><p>开放协议Matrix正在赢得欧洲政府</p><p>瑞典的41个机构eSam计划现在正式推荐Matrix用于政府机构之间的聊天。Elements表示，全球有超过2亿人使用基于Matrix的通信。</p><p>喜欢这个更新？支持独立的Linux新闻报道</p><p>It's FOSS在过去14年一直帮助人们使用Linux。帮助我们保持独立于大科技公司。成为Plus会员，享受无广告阅读并获得5本电子书。</p><p>一次付费，永久享受</p><p>任意金额，无承诺</p><p>跳过Google结果中的AI垃圾和SEO垃圾</p><p>告诉Google你更喜欢It's FOSS，当您搜索时，它会更频繁地显示我们由经验丰富的Linux用户创建的Linux新闻和教程。只需点击一下。</p><p>设为首选来源</p><p>🐧 今天玩Tuxdle——每日Linux单词谜题 →</p><p>在您的收件箱获取FOSS Weekly</p><p>一份健康的Linux新闻通讯，包含最新发布、相关新闻、技巧和教程、琐事和模因、测验和优惠</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/collabora-office-desktop-enterprise/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

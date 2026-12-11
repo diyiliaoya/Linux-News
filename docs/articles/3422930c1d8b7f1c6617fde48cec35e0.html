@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SuperPoD OS：openEuler 将整机架服务器视为单台计算机的尝试 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #8b5cf61a; color: #8b5cf6;
+    border: 1px solid #8b5cf630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月11日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">桌面环境</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>SuperPoD OS：openEuler 将整机架服务器视为单台计算机的尝试</h1>
+
+  <div class="article-summary">openEuler 推出 SuperPoD OS，通过修改内核和周边软件，让多台紧密连接的服务器共享内存，像一台大机器一样运行。该操作系统面向运行大型 AI 代理和推理工作负载的数据中心，采用 UnifiedBus 高速互连，将跨机通信从消息语义转为内存语义，把八步操作缩减为三步，显著降低小消息延迟。普通桌面或家庭实验室用户并不适用，但反映了操作系统在 AI 时代的重要演进方向。</div>
+
+  <div class="article-body"><p>SuperPoD OS：openEuler 将整机架服务器视为单台计算机的尝试</p><p>openEuler 的 SuperPoD OS 让程序几乎像使用自己的内存一样使用另一台机器上的内存。它专为 AI 数据中心设计，而非你的台式机。但这仍然值得了解。</p><p>简而言之：openEuler 正在修改内核及其周边软件，使多台紧密连接的服务器能够共享内存，并像一台大机器一样运行。</p><p>它面向那些在专用数据中心级硬件上运行大型 AI 代理和推理工作负载的公司。如果你在笔记本电脑或家庭实验室中运行 Linux，那么 SuperPoD OS 并不适合你。不过，了解行业的发展方向仍然值得。</p><p>上周，我写了一篇关于 openEuler 自称“代理式操作系统”的文章。有些人告诉我，那篇文章过于堆砌术语，从未解释任何东西实际能做什么。说得对。所以这次我拿出计划中的一部分——SuperPoD OS——来好好拆解一下。</p><p>这里的核心思想很简单。操作系统一直假设一台机器、一个内核、一个内存池。openEuler 希望操作系统能扩展到数十台机器（服务器），使一台机器上的程序可以读写另一台机器上的内存。</p><p>到底什么是 SuperPoD？</p><p>SuperPoD 是华为推广的一个术语，指通过极高速互连连接起来的大型 AI 加速服务器集群。这里的互连是指机器之间的直接硬件链路，比常规网络快得多。这种专用版本被称为 UnifiedBus。</p><p>为什么要费这个劲？因为 AI 代理。代理要处理长任务，保留大量数据，并在并行工作器之间不断传递小块信息。当这些数据位于另一台机器上时，每次往返都要耗费时间，从而对性能产生负面影响。</p><p>openEuler 正通过 SuperPoD OS 解决这个问题。openEuler 是中国流行的企业级 Linux。可以把它等同于 Red Hat Enterprise Linux。他们在操作系统层面引领创新，尤其是在 AI 方面。SuperPoD 就是这项努力的一部分。</p><p>发送消息 vs 访问共享内存</p><p>以下是 openEuler 试图解决的实际问题。如今，当一台服务器需要另一台服务器的数据时，使用的是所谓的消息语义。想象一下向另一栋楼的同事要一份文件。你写一个请求，它被打包、运送、拆包、复制到他们的系统中，然后他们确认收到。</p><p>openEuler 自己的描述称，这个过程至少有八个步骤，数据还要在途中进行格式转换。即使通过 RDMA（一种让一台机器以更少 CPU 参与写入另一台机器内存的技术）这样的高速链路也是如此。</p><p>内存语义是这里的替代方案。现在想象你同事的文件柜就在你的房间里。你只需打开抽屉。这个类比当然是假设性的。</p><p>从技术上讲，集群中的所有内存获得一组共享地址（统一地址空间），程序使用与本地内存相同的指令来读写远程内存。openEuler 表示，这样八个步骤减少为三个：找到地址、读取或写入、计算。</p><p>最大的收益来自小消息。这样想：寄平信时，信封和邮票的固定成本在寄一张便利贴时最为重要。代理工作负载中充满了“便利贴”，比如缓存查找、路由决策、工作器之间的相互确认。</p><p>openEuler 表示，通过内存语义进行的机器间调用降至数百纳秒。</p><p>这也是为什么 openEuler 认为仅靠快速硬件还不够。如果操作系统仍然把每台服务器当作通过网络通信的独立盒子，那么即使在更快的硬件上，它仍会沿用大部分旧有开销。</p><p>那么这是操作系统的改变，还是仅仅捆绑的工具？</p><p>这个问题在评论中出现了</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/superpod-os-openeuler/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

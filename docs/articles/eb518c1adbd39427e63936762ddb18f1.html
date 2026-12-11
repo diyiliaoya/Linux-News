@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>红帽修复了1000多个隐藏的Java漏洞，其余修复现在取决于上游 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月11日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>红帽修复了1000多个隐藏的Java漏洞，其余修复现在取决于上游</h1>
+
+  <div class="article-summary">红帽与IBM合作的AI辅助Lightwell项目已发现并修复了1000多个无CVE记录的Java漏洞，并向付费客户提供修复。目前仅250多个修复提交上游，其余因项目维护者缺乏资源、版本遗留或安全禁令而进展缓慢。红帽警告，稳定不等于安全，AI可快速串联低危漏洞形成攻击。非付费用户需等待上游合并才能获得修复。</div>
+
+  <div class="article-body"><p>红帽修复了1000多个隐藏的Java漏洞，其余修复现在取决于上游</p><p>红帽表示，其AI辅助的Lightwell项目已发现并修复了1000多个没有CVE的Java漏洞。付费客户现在可以获得这些修复。其他人只有在上下游合并这些修复后才能获得，目前已提交250多个。</p><p>那个深藏在你依赖树中的旧Java库？它能用，多年未变，没人担心它。但这并不意味着它安全。这可能只是意味着没人仔细检查过。</p><p>红帽现在有了一个数字来说明这一点。其与IBM联合运行的Lightwell项目已经突破了1000个此前未知的漏洞——这些漏洞已被发现、修复并打包用于生产Java环境。它们都没有附带CVE。</p><p>我们向红帽发送了几个问题，询问这对付费客户群之外的人意味着什么。红帽Lightwell工程副总裁McGrath回答了这些问题。</p><p>Lightwell突破1000个未记录的Java漏洞</p><p>如果你错过了，IBM和红帽于2026年5月启动了Lightwell，承诺投入50亿美元和超过2万名工程师。其理念是利用AI发现开源库中的安全漏洞，然后由工程师回移修复。回移意味着将修复应用于公司实际运行的旧版本，而不是强迫它们升级到最新版本。</p><p>10月，两家公司表示Lightwell已发现并修复了企业Java中400多个此前未知的漏洞。现在McGrath表示这个数字已经超过1000。Lightwell还为Java和Python交付了超过10万个经过验证的软件包，并且超过250个修复已提交给上游维护者。</p><p>据红帽称，这些漏洞中的每一个都存在于银行、电信和医疗保健系统中使用的成熟、广泛部署的Java包中。由于没有记录在案，标准安全扫描器没有任何可标记的内容。</p><p>红帽更大的论点是，“稳定”和“安全”不再是同一回事。其《安全信号》报告声称，AI代理可以以机器速度将不同库中的几个次要的低严重性漏洞串联成一个可用的漏洞利用。旧代码因为没人费心攻击而安全，但不再因此安全。</p><p>大多数修复尚未到达上游</p><p>在1000多个修复中，超过250个已进入上游。我们询问有多少实际已被合并、拒绝或仍在等待。红帽没有给出细分。</p><p>McGrath确实解释了为什么上游路径缓慢。这些是针对旧版本的修复，并非每个项目都愿意处理回移。有些缺乏人员或时间，有些不想拖慢新版本的工作。还有几个修复严重到仍处于项目禁令之下。</p><p>然后还有不再有人维护的项目。对于这些，红帽表示正在与Linux基金会于6月启动的安全工作合作，该工作充当没有活跃维护者的关键包的“最后维护者”。目标是记录这些漏洞并分配CVE。</p><p>至于一般的CVE，McGrath表示红帽不是大多数这些库的CVE编号机构（CNA，允许为项目分配CVE ID的机构），因此它无法自行分配。相反，它将修复连同SBOM（软件组件列表）和VEX数据（关于产品是否实际受漏洞影响的声明）一起发送给项目。</p><p>关于严重性，McGrath告诉It's FOSS，“这1000多个新漏洞都是严重问题，如果不是关键问题的话。”他没有分享有多少是关键或确认可利用的。他还说，“我们尚未看到这些漏洞的任何野外利用”，同时承认没有人能看到这些依赖项被使用的所有地方。</p><p>这1000多个新漏洞都是严重问题，如果不是关键问题的话。</p><p>如果你不是Lightwell客户怎么办？</p><p>Lightwell是一项付费的、基于会员的服务，主要面向大型</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/red-hat-lightwell-1000-java-vulnerabilities/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

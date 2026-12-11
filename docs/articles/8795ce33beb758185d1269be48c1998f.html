@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ubuntu 或将以自有工具取代 GNOME 初始设置 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月11日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">OMG! Ubuntu</span>
+  </div>
+
+  <h1>Ubuntu 或将以自有工具取代 GNOME 初始设置</h1>
+
+  <div class="article-summary">Ubuntu 正在开发一款基于 Flutter 的全新首次运行欢迎工具，未来可能取代现有的 GNOME Initial Setup 向导。新工具不仅提供主题色选择、位置检测等基础设置，还可能整合发行版亮点展示，并承接部分原本在安装阶段完成的配置步骤。目前该项目尚处早期，未确定随哪个版本发布，但有望让桌面初始设置体验更完善。</div>
+
+  <div class="article-body"><p>Ubuntu 已开始着手开发一款经过改造的首次运行欢迎工具，它可能在未来的版本中取代当前的 GNOME Initial Setup 向导。</p><p>全新安装后首次登录（或在现有系统上首次登录新用户账户）时，你会看到一个欢迎屏幕。目前，这个屏幕除了提供 Ubuntu Pro、展示几个可选开关以及链接到发行说明之外，几乎不做其他事情。</p><p>但它能否做得更多呢？</p><p>Canonical 的开发者们正在开发一款改进的、基于 Flutter 的 GNOME Initial Setup 替代品。目前尚处早期，尚未完成，也未绑定或包含在任何开发版本中——所以暂时不要过度解读（这话是我这个写它的人说的）。</p><p>但在 2024 年，当推出桌面配置操作系统安装器时，Canonical 曾提出计划，将一些配置步骤从安装阶段推迟到安装之后。这个新工具可能是一个放置这些步骤的巧妙位置。</p><p>我不知道这是否就是该工具的计划，但根据设计稿来看，合理猜测它并非只是为了给 GNOME Initial Setup 向导所询问的相同问题（选择强调色、启用位置检测等）提供一个 Flutter 主题的前端。</p><p>对这次改造的早期一瞥——参见顶部区域与 GNOME Initial Setup 工具的对比图——可以让人了解所采取的方向。一条面包屑导航有助于指示流程将经过哪些步骤。</p><p>关于操作系统功能的更多细节也将在工具内展示：</p><p>发行亮点将在向导内一目了然</p><p>我一直觉得，要求用户点击一个 URL，在浏览器中打开论坛页面（而他们可能还没设置好浏览器），仅仅为了了解版本中的“新功能”，这对一个引导“旅程”（用 LinkedIn 上那类人的说法）来说是个破坏性的开端。</p><p>虽然代码中的当前文案读起来是那种平庸、陈述式的写作风格，但 Canonical 的高级用户体验设计师表示，在它真正面世之前，将对“应用内的所有文案”进行全面审查。</p><p>至于什么时候面世？Ubuntu 27.04 是个猜测。不知道这个猜测靠不靠谱。虽然 Ubuntu 26.04 LTS 版本将在 2027 年初迎来第二个点版本（26.04.2），但 LTS 的性质决定了不会在那里引入重大变更。</p><p>尽管如此，看到有一些工作让桌面设置比现在更精致，无论最终是面向经典版、核心版还是仅面向 OEM/预装用户，都是件好事。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.omgubuntu.co.uk/2026/12/ubuntu-redesigned-welcome-screen" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
