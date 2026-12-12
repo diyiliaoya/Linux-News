@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vulkan 1.4.371 发布，带来三项新 NVIDIA 扩展和新的 Mesa Doraji 驱动 ID — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月12日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>Vulkan 1.4.371 发布，带来三项新 NVIDIA 扩展和新的 Mesa Doraji 驱动 ID</h1>
+
+  <div class="article-summary">Vulkan 1.4.371 本周发布，新增三项 NVIDIA 厂商扩展：VK_NV_application_driver_state 用于捕获和恢复应用特定的驱动状态，VK_NV_video_encode_downsampled_pictures 允许应用向视频编码操作提供降采样输入图像，VK_NV_video_encode_rate_limited_quantization_map 在现有量化映射基础上支持速率限制。同时为树外 Mesa Doraji 驱动新增驱动 ID，该驱动面向较旧的 Qualcomm Adreno 500 系列 GPU。NVIDIA 同日发布 621.73.04 Linux 驱动测试版。</div>
+
+  <div class="article-body"><p>Vulkan 1.4.371 于今日早些时候发布，作为本周的 Vulkan API 规范更新，带来了三项新的 NVIDIA 厂商扩展以及一个新的 Mesa 驱动 ID。</p><p>新的 Vulkan 扩展分别是 VK_NV_application_driver_state、VK_NV_video_encode_downsampled_pictures 和 VK_NV_video_encode_rate_limited_quantization_map。</p><p>VK_NV_application_driver_state 允许 Vulkan 实现捕获和恢复应用特定的驱动状态数据块。该数据块是不透明的、驱动内部使用的，可用于自适应编译功能和其他优化。</p><p>VK_NV_video_encode_downsampled_pictures 用于让应用向视频编码操作提供编码输入图像的降采样版本。</p><p>“本文档概述了一项提案，允许应用以一个或多个降采样因子（2x2、4x4、8x8 或 16x16）向视频编码操作提供编码输入图像的降采样版本。</p><p>其编码器调优配置包含在降低分辨率图像上工作的分析阶段的实现，可以使用这些图像而不是自行生成，并且它们会按视频配置文件和视频编码质量级别报告是否从中受益以及使用哪些降采样因子。</p><p>实现自身将参考图像的降采样版本与 DPB 图像一起保存在为此目的创建的 DPB 图像所提供的存储中。</p><p>无论实现如何执行分析，应用都会为每个编码图像记录一次视频编码操作。”</p><p>最后是 VK_NV_video_encode_rate_limited_quantization_map，它建立在现有的 VK_KHR_video_encode_quantization_map 之上，允许应用将量化增量映射标记为速率受限。</p><p>今天 NVIDIA 还发布了新的 NVIDIA 621.73.04 Linux 驱动测试版，包含其最新的 Vulkan 改进。</p><p>今天的 Vulkan API 更新还为树外 Mesa Doraji 驱动添加了驱动 ID。Doraji 是一个正在开发中的开源 Vulkan 驱动，面向较旧的 Qualcomm Adreno 500 系列 GPU，这些 GPU 早于 Mesa TURNIP 驱动的支持。Adreno 5xx 不太适合 TURNIP 的无绑定驱动设计，因此作为 Doraji 驱动单独开发。Doraji 驱动目前通过此 GitHub 仓库进行开发。</p><p>关于今天 Vulkan 1.4.371 更新的更多细节，请参阅：</p><p>Vulkan 1.4.370 首次亮相，带来一些有用的新扩展</p><p>Vulkan 1.4.369 引入新的 AMD 扩展以提升光线追踪性能</p><p>Vulkan 1.4.368 发布，带来 Valve 和 NVIDIA 的新扩展</p><p>Vulkan 1.4.367 发布，带来 VK_KHR_maintenance12</p><p>Vulkan 1.4.366 发布，支持 SMPTE ST 2094-50 HDR</p><p>KosmicKrisp 现已符合 Vulkan 1.4，性能较 Apple 的 Metal 有所提升</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他：</p><p>Linus Torvalds 在多年 WiFi 不稳定后找到一行 Ath10k Linux 驱动修复</p><p>开源开发者挺身对抗 Synaptics 针对 DisplayLink 驱动的法律威胁</p><p>Zed 编辑器拆分出其 GPUI Rust UI 框架</p><p>Linus Torvalds 呼吁对疯狂、愚蠢和垃圾的文件/目录名设置大小限制</p><p>观点：为什么这么多开源项目会 burnout</p><p>Linux 7.5 终于更新了 1990 年代末的 Zlib DEFLATE 代码</p><p>Linux 7.4-rc6 发布，带来更多 AI 错误修复</p><p>WireGuard v2 正在开发中，以防范 AI 在破解安全方面的进步</p><p>同时享受无广告浏览、单页文章查看</p><p>法律免责声明，P</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Vulkan-1.4.371" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
