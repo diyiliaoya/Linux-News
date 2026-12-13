@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bcachefs 完成从 C 到 Rust 的转换，现已“100% Rust” — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #10b9811a; color: #10b981;
+    border: 1px solid #10b98130;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月13日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">软件应用</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>Bcachefs 完成从 C 到 Rust 的转换，现已“100% Rust”</h1>
+
+  <div class="article-summary">Bcachefs 文件系统已完成从 C 到 Rust 的转换，1.40 版本实现“100% Rust”，仅保留内核 Rust 支持的 shim 代码。转换后进行了大规模重构，改用 Rust 异步模型，移除不安全代码并清理架构。该版本还带来磁盘格式更新、纠删码改进、新 journal_replicas 选项和更少构建依赖。开发者称转换过程中发现大量 bug，CI 状态良好，对用户而言最明显的变化可能是更少 bug。</div>
+
+  <div class="article-body"><p>Bcachefs 现已“100% Rust”，从 C 的转换已完成</p><p>2026 年 12 月 12 日上午 10:34 EST。</p><p>Kent Overstreet 的 Bcachefs 文件系统实现现已“100% Rust”，完成了从 C 到 Rust 编程语言的转换。</p><p>今天的 Bcachefs 1.40 发布说明中写道：</p><p>“代码库中不再保留任何 C 代码，除了 vendored 内核 Rust 支持中的 shim 代码。初始翻译完成后，进行了大规模重构，将手动 C 延续传递风格转换为 Rust 异步，以移除不安全代码，并进行总体架构清理。</p><p>值得注意的是，这也为我们带来了可移植性的重大改进；新的 os/ 可移植层比之前的 C 头文件兼容性混乱要容易处理得多，随着我们将库代码拆分为 nostd crate，os/ 兼容层本身也将减少。”</p><p>Bcachefs 1.40 还带来了磁盘格式更新、纠删码改进、新的“journal_replicas”选项、更少的构建依赖以及各种其他更新。</p><p>Bcachefs 首席开发者 Kent Overstreet 在 [链接] 上关于今天的“100% Rust”成就写道：</p><p>“100% Rust。除了 vendored shim 之外没有留下任何 C，转换后的清理工作已基本完成（尽管总有更多工作！）</p><p>这是期待已久的 :) 考虑到为此投入的所有工作以及它酝酿了多久，我感觉就像维多利亚时代人们分离元素，终于得到了氟——“先生们，我们现在面对的是——氟！”</p><p>那么这一切意味着什么？</p><p>对于最终用户来说，短期内应该不会有明显变化，或许只是 bug 更少。转换过程中发现了相当数量的 bug，转换后的折磨测试和 CI 研磨——CI 看起来非常干净，即使在转换期间为各种奇怪的 fsck 修复路径添加了一大堆测试之后也是如此。有趣的是，我认为没有发现任何一个 bug 是活跃的内存安全 bug——人们最倾向于 Rust 的借用检查器，但较少被谈论的是，当你拥有合适的类型系统时，逻辑 bug 如何消失、变得不可表示。</p><p>但在底层，有很多事情在发生。”</p><p>这是 Bcachefs 在假期前的一项不错的成就。我希望很快有时间进行一些 Bcachefs 1.40 基准测试。</p><p>Linus Torvalds 呼吁对疯狂、愚蠢和垃圾的文件/目录名称设置大小限制</p><p>RAID5/RAID6 软件 RAID 在 Linux 7.5 中可以看到更好的性能</p><p>Linux 上的 HFS/HFS+ 正在修复以处理 2040 年后的时间戳</p><p>更快的 MD RAID6 即将登陆 Linux x86_64 系统</p><p>Linux 7.4-rc6 为 Micron 2100 和 UMIS AM6B0 SSD 带来变通方案</p><p>OpenZFS 2.4.5 发布，支持 Linux 7.3</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 撰写了超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动和其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。他可以通过 [链接] 关注。</p><p>Linus Torvalds 在多年不可靠 WiFi 后揭示了一行 Ath10k Linux 驱动修复</p><p>开源开发者挺身对抗 Synaptics 对 DisplayLink 驱动的法律威胁</p><p>Linus Torvalds 呼吁对疯狂、愚蠢和垃圾的文件/目录名称设置大小限制</p><p>Systemd 收紧规则，使机器无法劫持或遮蔽全局 DNS 命名空间中的名称</p><p>Zed 编辑器拆分出其 GPUI Rust UI 框架</p><p>观点：为什么这么多开源项目会 burnout</p><p>Linux 7.5 终于更新了 1990 年代末的 Zlib DEFLATE 代码</p><p>Linux 7.4-rc6 发布，带来更多 AI bug 修复</p><p>同时拥有无广告浏览、</p><p>单页文章查看</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026，[链接]</p><p>所有使用的商标均为其各自所有者的财产。保留所有权利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Bcachefs-100p-Rust" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

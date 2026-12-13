@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开源 Nouveau 驱动在 Linux 7.5 中迎来 NVIDIA GV11B 支持 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #10b9811a; color: #10b981;
+    border: 1px solid #10b98130;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月13日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">软件应用</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>开源 Nouveau 驱动在 Linux 7.5 中迎来 NVIDIA GV11B 支持</h1>
+
+  <div class="article-summary">Linux 7.5 合并窗口的 drm-misc-next 更新中，Nouveau 驱动终于加入对 NVIDIA Volta 架构 GV11B 集成显卡的支持，覆盖 Jetson Xavier 等硬件。同时，该更新移除了缺乏测试的 Broadcom V3D 3.3/4.1 及 BCM7268/BCM7278 SoC 支持。由于 Volta 无 GSP，此支持对开源覆盖尤为重要。</div>
+
+  <div class="article-body"><p>今天发出了针对即将到来的 Linux 7.5 合并窗口的最后一轮 drm-misc-next 功能更新。最引人注目的是，面向当前上游（Nova 之前）NVIDIA 显卡的 Nouveau 驱动终于看到了对基于 Volta 的 GV11B 显卡的支持。</p><p>GV11B 作为自 2018 年以来在 Jetson Xavier 硬件中集成的 Volta 显卡，终于在 Linux 7.5 中获得了 Nouveau 支持。近十年来，一直有针对 GV10B（Xavier NX 的缩减配置）的开源补丁，而直到现在才看到对 AGX Xavier 和 DRIVE AGX Xavier 等最高 512 个 CUDA 核心和 64 个张量核心的完整 GV11B 支持。NVIDIA 工程师 Mikko Perttunen 负责了使 Nouveau 支持 GV11B GPU 的剩余工作。</p><p>除了 Nouveau 上的 NVIDIA GV11B 工作外，本周的 drm-misc-next 拉取还退役——即移除——V3D 内核驱动中对 Broadcom V3D 3.3 和 V3D 4.1 的支持。它还移除了对 BCM7268 和 BCM7278 SoC 的支持，因为这些产品没有看到太多外部采用，进而缺乏 Linux 驱动测试。更多细节见之前的文章《部分 Broadcom V3D 图形支持因缺乏测试而面临移除》。</p><p>由于 NVIDIA Volta 没有 GPU 系统处理器（GSP），这一 Nouveau 支持对于开源覆盖很重要，因为正在开发中的 Nova 驱动不支持它。</p><p>关于 Linux 6.5 的这些 drm-misc-next 更新的更多细节，请参见相关文章：</p><p>《Linux 7.4-rc7 将修复 LLC 调度性能回归》</p><p>《Linux DRM 内核启动日志客户端在 Linux 7.5 中得到改进》</p><p>《Linux 7.5 将合入更多加速内核构建过程的补丁》</p><p>《Adreno 829 与 Adreno 753 图形将由 Linux 7.5 支持》</p><p>《Linux 内核安全修复今年增长了 500%》</p><p>《今天发布的 Linux 补丁针对数十个关键和高危内核漏洞》</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。</p><p>《Linus Torvalds 在多年 WiFi 不稳定后找到一行 Ath10k Linux 驱动修复》</p><p>《开源开发者面对 Synaptics 对 DisplayLink 驱动的法律威胁挺身而出》</p><p>《Linus Torvalds 呼吁对疯狂、愚蠢和垃圾的文件/目录名设置长度限制》</p><p>《Systemd 收紧规则，使机器无法劫持或遮蔽全局 DNS 命名空间中的名称》</p><p>《Zed 编辑器拆分出其 GPUI Rust UI 框架》</p><p>《观点：为何如此多的开源项目会 burnout》</p><p>《Linux 7.5 终于更新了 1990 年代末的 Zlib DEFLATE 代码》</p><p>《Linux 7.4-rc6 发布，带来更多 AI 错误修复》</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Nouveau-Linux-7.5-GV11B" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

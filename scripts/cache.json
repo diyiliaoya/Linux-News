@@ -25925,5 +25925,93 @@
     "title_zh": "Mesa 26.3.2 开源图形栈发布，带来更多驱动修复",
     "summary_zh": "Mesa 26.3.2 作为 Mesa 26.3 稳定系列的第二个错误修复更新现已发布，为 ANV、RADV、Dozen、NVK、Freedreno 和 PanVK 等驱动带来多项改进。",
     "fulltext_zh": "Mesa 26.3.2 现已发布，作为最新 Mesa 26.3 稳定系列的第二个错误修复更新，为 ANV、RADV、Dozen、NVK、Freedreno 和 PanVK 驱动带来多项改进。\n\n该文章首次出现在 9to5Linux 上——未经许可不得转载本文。此 RSS 源面向读者，而非抓取者。"
+  },
+  "d80442323ef0d9b6531b1bdbba0e6ec4": {
+    "id": "d80442323ef0d9b6531b1bdbba0e6ec4",
+    "source": "OMG! Ubuntu",
+    "url": "https://www.omgubuntu.co.uk/2026/12/gtasks-linux-google-tasks",
+    "title_en": "A Linux to-do app that syncs with Google Tasks (if you want to)",
+    "summary_en": "GTasks is a GNOME app that puts your Google Tasks in a native desktop window, and it can keep local lists too if there are things you'd rather not sync.\nYou're reading A Linux to-do app that syncs with Google Tasks (if you want to), a blog post from OMG! Ubuntu. Do not reproduce elsewhere without permission.",
+    "pub_date": "Sun, 13 Dec 2026 02:08:06 +0000",
+    "title_zh": "一款可与Google Tasks同步的Linux待办应用（如果你需要的话）",
+    "summary_zh": "GTasks是一款基于GTK4/libadwaita构建的免费开源任务管理器，通过GNOME在线账户使用官方Google Tasks API同步任务，但也支持本地列表。它支持列表分组、子任务、截止日期和备注，可隐藏已完成任务，但不支持星标、重复任务或附件，且离线时无法编辑Google任务。适合需要简单任务管理并可选Google同步的用户。",
+    "fulltext_zh": "如果你使用Google Tasks来管理待办事项，但希望能从桌面应用添加、编辑和管理它们，那么GTasks值得一试。\n\nGTasks是一款基于GTK4/libadwaita构建的免费开源任务管理器。它使用官方的Google Tasks API，并通过GNOME在线账户（GOA）连接。如果你在设置 > 在线账户中添加了Google账户，它就能检测到。\n\nGTasks显示云任务\n\n不过你完全不需要Google账户。GTasks是一个GNOME应用，可在原生桌面窗口中管理你的Google Tasks，但它也支持本地列表。如果你有些事项不想扔进Google帝国的巨口，不必勉强。\n\n这种灵活性在安排时间时很有用。将不需要关注（或暂时不会完成）的任务移出视线（即你手机上查看的云任务列表），可以提高完成事情的几率。\n\n你还可以选择显示或隐藏已完成任务，并取消勾选那些过早完成的任务。\n\n这不是一个Getting Things Done（GTD）设置或重型项目规划器。GTasks仅支持列表分组、子任务、截止日期和备注，但不支持所有Google Tasks功能，因此没有星标、重复任务或附件。\n\n另一个问题是，你只能在线编辑Google Tasks（即使它们会缓存在本地），因为没有“更改队列”来在重新连接后同步离线编辑。\n\nGoogle是唯一原生支持的云选项（尽管不是硬性要求），因此这非常适合那些需要简单（但不会简单到像文本文件）任务管理方法，并在需要时可用Google同步的用户。\n\n可从Flathub在Ubuntu上安装（链接如下），或从其源代码构建。\n\n办公与生产力应用"
+  },
+  "1979c4446ce9bcf334cc46ce86e06b58": {
+    "id": "1979c4446ce9bcf334cc46ce86e06b58",
+    "source": "It's FOSS News",
+    "url": "https://itsfoss.com/news/french-organizations-jira-confluence-alternative/",
+    "title_en": "French Organizations Are Chipping in to Build a Jira and Confluence Alternative",
+    "summary_en": "The platform builds on OpenProject and XWiki, and the organizations that fund it will shape its roadmap.",
+    "pub_date": "Sat, 12 Dec 2026 13:22:58 GMT",
+    "title_zh": "法国组织共同出资打造Jira和Confluence替代方案",
+    "summary_zh": "法国多个大型公共和私营组织联合发起倡议，基于开源项目OpenProject和XWiki构建项目与知识管理平台，以替代Jira和Confluence等专有软件。该平台由成员共同出资开发，出资方将参与塑造路线图。目前已有12家组织签署共同出资协议，承诺三年订阅，收入由两个解决方案平分，其中三分之一再投资于路线图开发。平台现进入试点和迁移测试阶段。",
+    "fulltext_zh": "法国组织共同出资打造Jira和Confluence替代方案\n\n该平台基于OpenProject和XWiki构建，资助它的组织将塑造其路线图。\n\n法国一批大型公共和私营组织（均为“The Open Source I Trust”成员）已经明确了他们对项目与知识管理工具的需求，并制定了相关计划。\n\n这类工具处于IT部门的核心，因为它们涵盖项目规划和知识共享。少数专有厂商主导着这一市场，该组织表示，这使欧洲组织依赖于它们。\n\nTOSIT在Cigref的支持下牵头该倡议。成员们计划共同资助开发，而背后的发行商……\n\n一个现有的基金会，保持开放\n\n并非从零开始构建，因为OpenProject已经填补了这一角色，两者之间进行了集成。\n\n法国的XWiki SAS和德国的OpenProject GmbH\n长期致力于该集成，TOSIT和成员们帮助开发了它。\n\n试点和迁移项目目前正在测试该平台，面向大型组织，OpenProject和XWiki已经提供了迁移工具。\n\nOpenProject以GPLv3发布，XWiki以LGPL 2.1发布，资助的工作仍保留在这些许可证下。\n\n谁付费，谁决定？\n\n成员们投入资金进行开发，并分享他们从自身试点和迁移中学到的经验。在平台建设过程中，资助者和贡献者可以塑造路线图。\n\n该发布并未说明谁在资助以及决策如何做出。我们向XWiki提出了三个问题。\n\n1. 到目前为止，哪些组织在资助？他们总共承诺了大约多少资金？\n\n出于保密原因，我们现阶段无法披露参与组织的名称。但我们可以确认，它们包括TOSIT和/或Cigref的主要成员。\n\n到目前为止，已有12家组织签署协议，共同资助XWiki和OpenProject的开发。它们代表广泛的行业，包括公共和私营部门组织。\n\n我们目前不披露承诺的总金额。\n\n2. 资金如何到达XWiki和OpenProject？是一个共享基金还是与每个组织单独协议？其中是否有来自公共来源（如Caisse des Dépôts）的资金？\n\n参与组织承诺为期3年的订阅，涵盖XWiki和OpenProject，订阅收入在两个解决方案之间平均分配。其中三分之一的收入直接再投资于路线图开发。\n\n参与组织也是这两个解决方案的用户，在生产中部署它们并受益于相关支持服务。因此，他们的承诺将软件的采用与对其持续开发的投入结合起来。\n\n为给组织更大灵活性，他们可以直接与XWiki签订两个解决方案的合同，也可以分别向XWiki和OpenProject下单。\n\n关于个别参与者的具体资助安排，包括可能涉及公共资金来源（如Caisse des Dépôts），我们无法置评。\n\n3. 发布称路线图将由资助组织塑造。当资助者意见不一致时，如何决定优先级？较小用户和更广泛社区如何发声？\n\n为准备这一共同融资倡议，我们制定了初步开发计划，并根据与参与组织的讨论以及我们开发两个产品的经验确定了优先级。\n\n该计划随着工作进展而演变，考虑到我们开发团队的能力、技术约束以及功能之间的依赖关系。参与组织给予我们管理这些优先级的灵活性，同时定期会议……"
+  },
+  "8781a545dc5918591bd0478b5e7db494": {
+    "id": "8781a545dc5918591bd0478b5e7db494",
+    "source": "DistroWatch",
+    "url": "https://distrowatch.com/13071",
+    "title_en": "Distribution Release: Lightwhale 3.1.0",
+    "summary_en": "The DistroWatch news feed is brought to you by TUXEDO COMPUTERS.  Stephan Henningsen has announced the release of Lightwhale 3.1.0, an updated build of the project's single-purpose Linux distribution designed to run Docker containers effortlessly. The extensive changelog lists all the recent changes and improvements: \"Replaced group 'sudo' with 'wheel' for sudo rights; group 'sudo' is now deprecated and....",
+    "pub_date": "",
+    "title_zh": "发行版发布：Lightwhale 3.1.0",
+    "summary_zh": "Lightwhale 3.1.0 发布，这是一个专为轻松运行 Docker 容器而设计的单用途 Linux 发行版。新版本将 sudo 权限组从 'sudo' 改为 'wheel'，新增对 cloud-init（NoCloud 数据源）的部分支持、Hyper-V 客户机支持、串行控制台支持，重构了启动过程为两阶段序列，默认启用遥测，并加入自动迁移系统以处理版本间的配置迁移。",
+    "fulltext_zh": "Stephan Henningsen 宣布发布 Lightwhale 3.1.0，这是该项目单用途 Linux 发行版的一个更新版本，旨在轻松运行 Docker 容器。详细的变更日志列出了所有最近的更改和改进：“将 sudo 权限组从 'sudo' 替换为 'wheel'；'sudo' 组现已弃用并从 /etc/groups 中移除；Lightwhale 将在首次启动时自动将用户 'op' 添加到 'wheel' 组。您必须手动迁移任何具有 'sudo' 权限的自定义用户；新增对 cloud-init（NoCloud 数据源）的部分支持；新增对在 Hyper-V 虚拟机监控程序上作为客户机运行的支持；新增对串行控制台的支持——启动菜单、内核日志和登录提示现在可在 VGA 和串行端口（当存在串行端口时）上使用；将 Lightwhale 启动过程重构为两阶段序列；遥测现在默认启用，以了解有多少 Lightwhale 实例在使用；新增自动迁移系统，可轻松处理 Lightwhale 版本之间的任何配置迁移；启动进入 Lightwhale 3.1.0 时自动迁移；新增对 Intel 以太网控制器 I225-LM/I225-V 的模块支持....”\n\nlightwhale-3.1.0-x86.iso\n\n近期相关新闻和发布\n发行版发布：Lightwhale 3.1.0\n更多 Lightwhale 新闻...\nLightwhale 是一个独立开发的、极简的、单用途 Linux 发行版，旨在轻松运行 Docker 容器。该 live ISO 镜像直接启动进入功能完整的 Docker 引擎，无需安装或配置。该发行版的核心系统是不可变的，而数据和自定义内容完全分离存储在专用设备上。Lightwhale 主要设计用于家庭实验室、裸机计算机、虚拟化环境、边缘节点或集群。\nhttps://lightwhale.asklandd.dk/"
+  },
+  "a43b4d08579e70eb54b3f5329e718348": {
+    "id": "a43b4d08579e70eb54b3f5329e718348",
+    "source": "DistroWatch",
+    "url": "https://distrowatch.com/13070",
+    "title_en": "BSD Release: MidnightBSD 4.1.0",
+    "summary_en": "The DistroWatch news feed is brought to you by TUXEDO COMPUTERS.  The MidnightBSD project has published a new release, version 4.1.0, which includes several security fixes and it also drops support for less commonly-used architectures. \"I'm happy to announce the availability of MidnightBSD 4.1 for amd64 and i386. This release includes a large number of security fixes, updates to....",
+    "pub_date": "",
+    "title_zh": "BSD 发行版：MidnightBSD 4.1.0",
+    "summary_zh": "MidnightBSD 4.1.0 发布，包含大量安全修复、第三方软件更新、新的可选 init 系统 prowld、新版 mport 包管理器、年龄验证支持以及首次启动时的新默认桌面选项。同时移除了对 MIPS、PowerPC 和 sparc64 等旧架构的支持。包管理器现在记录并检查共享库依赖，支持非 root 用户查询，并新增 aarch64 和 riscv64 架构。",
+    "fulltext_zh": "BSD 发行版：MidnightBSD 4.1.0（DistroWatch.com 新闻）\n\n该项目发布了新版本 4.1.0，包含多项安全修复，并放弃了对不常用架构的支持。\n\n“我很高兴宣布 MidnightBSD 4.1 面向 amd64 和 i386 的可用性。此版本包含大量安全修复、第三方软件更新、新的可选 init 系统（prowld）、新版 mport 包管理器、年龄验证支持，以及首次启动时的新默认桌面选择。对旧版 MIPS、PowerPC 和 sparc64 架构的支持已被移除。”\n\n包管理器也获得了更新：“软件包现在记录提供和所需的共享库，并在安装时进行检查。版本比较遵循 pkg(8) 的排序规则。非 root 用户可以运行检查命令（search、query、info、list、stats）。包括年龄限制在内的包注解现在可以正常工作。新增了 aarch64 和 riscv64 架构。mport add 增加了 -l 选项，mport version 可以与索引或 ports 树进行比较，并且有许多事务、回滚、TOCTOU 和内存安全修复。”\n\n更多细节可以在以下文件中找到：\nMidnightBSD-4.1.0--amd64-disc1.iso\nMidnightBSD-4.1.0--amd64-memstick.img\n\n近期相关新闻和发布：\nBSD 发行版：MidnightBSD 4.1.0\nBSD 发行版：MidnightBSD 4.0\nBSD 发行版：MidnightBSD 3.2.0\nBSD 发行版：MidnightBSD 3.0.0\nBSD 发行版：MidnightBSD 2.2.0\nBSD 发行版：MidnightBSD 2.1.0\n更多 MidnightBSD 新闻...\n\nMidnightBSD 是一个衍生自 FreeBSD 的操作系统。该项目的一个关键目标是创建一个易于使用的桌面环境，具有图形化 ports 管理，并使用 GNUstep 进行系统配置。操作系统的绝大多数将保持 BSD 许可证。MidnightBSD 从 FreeBSD 6.1 beta 分叉而来。\n\nhttps://www.midnightbsd.org/\nhttps://www.midnightbsd.org/mailman/listinfo\n\n替代用户论坛\nhttps://www.midnightbsd.org/documentation/\nhttps://www.midnightbsd.org/screenshots/\nhttps://www.midnightbsd.org/download/\nDistroWat"
+  },
+  "e7eed2ae543cd495a7358bf25b594f1b": {
+    "id": "e7eed2ae543cd495a7358bf25b594f1b",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Nouveau-Linux-7.5-GV11B",
+    "title_en": "Open-Source Nouveau Driver Seeing NVIDIA GV11B Support With Linux 7.5",
+    "summary_en": "Sent out today was the last round of drm-misc-next feature updates aiming for the upcoming Linux 7.5 merge window. Most notable is the Nouveau driver for the current upstream (pre-Nova) NVIDIA graphics finally seeing support for the Volta-based GV11B graphics...",
+    "pub_date": "Sat, 12 Dec 2026 21:02:22 -0500",
+    "title_zh": "开源 Nouveau 驱动在 Linux 7.5 中迎来 NVIDIA GV11B 支持",
+    "summary_zh": "Linux 7.5 合并窗口的 drm-misc-next 更新中，Nouveau 驱动终于加入对 NVIDIA Volta 架构 GV11B 集成显卡的支持，覆盖 Jetson Xavier 等硬件。同时，该更新移除了缺乏测试的 Broadcom V3D 3.3/4.1 及 BCM7268/BCM7278 SoC 支持。由于 Volta 无 GSP，此支持对开源覆盖尤为重要。",
+    "fulltext_zh": "今天发出了针对即将到来的 Linux 7.5 合并窗口的最后一轮 drm-misc-next 功能更新。最引人注目的是，面向当前上游（Nova 之前）NVIDIA 显卡的 Nouveau 驱动终于看到了对基于 Volta 的 GV11B 显卡的支持。\n\nGV11B 作为自 2018 年以来在 Jetson Xavier 硬件中集成的 Volta 显卡，终于在 Linux 7.5 中获得了 Nouveau 支持。近十年来，一直有针对 GV10B（Xavier NX 的缩减配置）的开源补丁，而直到现在才看到对 AGX Xavier 和 DRIVE AGX Xavier 等最高 512 个 CUDA 核心和 64 个张量核心的完整 GV11B 支持。NVIDIA 工程师 Mikko Perttunen 负责了使 Nouveau 支持 GV11B GPU 的剩余工作。\n\n除了 Nouveau 上的 NVIDIA GV11B 工作外，本周的 drm-misc-next 拉取还退役——即移除——V3D 内核驱动中对 Broadcom V3D 3.3 和 V3D 4.1 的支持。它还移除了对 BCM7268 和 BCM7278 SoC 的支持，因为这些产品没有看到太多外部采用，进而缺乏 Linux 驱动测试。更多细节见之前的文章《部分 Broadcom V3D 图形支持因缺乏测试而面临移除》。\n\n由于 NVIDIA Volta 没有 GPU 系统处理器（GSP），这一 Nouveau 支持对于开源覆盖很重要，因为正在开发中的 Nova 驱动不支持它。\n\n关于 Linux 6.5 的这些 drm-misc-next 更新的更多细节，请参见相关文章：\n《Linux 7.4-rc7 将修复 LLC 调度性能回归》\n《Linux DRM 内核启动日志客户端在 Linux 7.5 中得到改进》\n《Linux 7.5 将合入更多加速内核构建过程的补丁》\n《Adreno 829 与 Adreno 753 图形将由 Linux 7.5 支持》\n《Linux 内核安全修复今年增长了 500%》\n《今天发布的 Linux 补丁针对数十个关键和高危内核漏洞》\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。\n\n《Linus Torvalds 在多年 WiFi 不稳定后找到一行 Ath10k Linux 驱动修复》\n《开源开发者面对 Synaptics 对 DisplayLink 驱动的法律威胁挺身而出》\n《Linus Torvalds 呼吁对疯狂、愚蠢和垃圾的文件/目录名设置长度限制》\n《Systemd 收紧规则，使机器无法劫持或遮蔽全局 DNS 命名空间中的名称》\n《Zed 编辑器拆分出其 GPUI Rust UI 框架》\n《观点：为何如此多的开源项目会 burnout》\n《Linux 7.5 终于更新了 1990 年代末的 Zlib DEFLATE 代码》\n《Linux 7.4-rc6 发布，带来更多 AI 错误修复》"
+  },
+  "0a9e79a98f5cbf408a1ca2a21a8e37df": {
+    "id": "0a9e79a98f5cbf408a1ca2a21a8e37df",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Linux-7.4-rc7-Sched-Perf-Fix",
+    "title_en": "Linux 7.4-rc7 To Fix An LLC Scheduling Performance Regression",
+    "summary_en": "Tomorrow's Linux 7.4-rc7 kernel is set to fix a performance regression that was reported on smaller systems (32 cores or less per LLC) around the Last Level Cache (LLC) scheduling behavior...",
+    "pub_date": "Sat, 12 Dec 2026 15:25:33 -0500",
+    "title_zh": "Linux 7.4-rc7 将修复 LLC 调度性能回归问题",
+    "summary_zh": "Linux 7.4-rc7 内核将修复一个自 Linux 7.2 起出现的 LLC 调度性能回归，该问题导致小型系统（每 LLC 32 核或更少）上的 CPU 密集型多线程工作负载性能下降 12~19%。修复方案通过扩大 SIS_UTIL 扫描深度，使小型 LLC 系统表现得像 32 核系统，从而提升工作负载效率。该补丁将合并至 Linux Git，并计划回溯移植到 Linux 7.3。",
+    "fulltext_zh": "Linux 7.4-rc7 将修复 LLC 调度性能回归问题\n2026年12月12日下午3:25（美国东部时间）。\n\n明天的 Linux 7.4-rc7 内核将修复一个在小型系统（每 LLC 32 核或更少）上报告的、与末级缓存（LLC）调度行为相关的性能回归问题。\n\n上个月有报告称，自 Linux 7.2 起出现了一个性能回归，导致 CPU 密集型多线程工作负载相比 Linux 7.1 及更早版本最多慢 12~19%。该测试是在一台配备 12 个 Arm CPU 核心的 Orange Pi 6 上进行的。Llama.cpp 及其他软件受到影响。\n\nLinux 7.4-rc7 以及随后将回溯移植到 Linux 7.3 的补丁，通过扩大小型 LLC 系统的 SIS_UTIL 扫描深度来修复该问题。Intel 工程师 Chen Yu 在补丁中解释道：\n\n“有报告称，在 LLC 较小的系统上扫描更多 CPU 对工作负载的益处大于限制扫描深度，因为扫描更多 CPU 的成本不高，而且更倾向于保持工作守恒。在提交 61ea17a63719（“sched/fair: Add SIS_UTIL support to select_idle_capacity()”）之后，James 报告称，在他的 big.LITTLE arm64 板 Orange Pi 6 上，一个 CPU 密集型多线程工作负载受到了一定影响。\n\n扩大扫描深度，使每 LLC 少于 32 个 CPU 的系统表现得像 32 核系统。这样，对于这类小型系统，扫描数量就可以相应增加。”\n\nIntel 服务器通常每 LLC 有超过 23 个 CPU，而 AMD 低于每 LLC 32 核的阈值，因此也可能受益。一位 AMD 工程师进行了测试，并认为该补丁带来了一些好处。\n\n该 LLC 调度性能回归修复已于今日通过本周的拉取请求合并到 Linux Git。与此同时，Linux 7.4 稳定版有望在下周日，即 12 月 20 日发布。\n\n开源 Nouveau 驱动将在 Linux 7.5 中支持 NVIDIA GV11B\nLinux DRM 内核启动日志客户端将在 Linux 7.5 中改进\nLinux 7.5 将合入更多加速内核构建过程的补丁\nAdreno 829 与 Adreno 753 显卡将在 Linux 7.5 中获得支持\nLinux 内核安全修复今年增长 500%\n今日发布的 Linux 补丁针对数十个关键及高危内核漏洞\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、显卡驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他：\n\nLinus Torvalds 在多年 WiFi 不稳定后找到一行 Ath10k Linux 驱动修复\n开源开发者面对 Synaptics 就 DisplayLink 驱动的法律威胁挺身而出\nLinus Torvalds 呼吁对疯狂、愚蠢和垃圾的文件/目录名设置长度限制\nSystemd 收紧规则，使机器无法劫持或遮蔽全局 DNS 命名空间中的名称\nZed 编辑器拆分出其 GPUI Rust UI 框架\n观点：为何如此多的开源项目会 burnout\nLinux 7.5 终于更新了 1990 年代末的 Zlib DEFLATE 代码\nLinux 7.4-rc6 发布，带来更多 AI 缺陷修复\n\n享受无广告浏览、\n单页文章查看\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "93003b79f1fe86ffc4d024634cfa1c07": {
+    "id": "93003b79f1fe86ffc4d024634cfa1c07",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Bcachefs-100p-Rust",
+    "title_en": "Bcachefs Now \"100% Rust\" With Conversion Complete From C",
+    "summary_en": "The Bcachefs file-system implementation by Kent Overstreet is now \"100% Rust\" after finishing the conversion from C to the Rust programming language...",
+    "pub_date": "Sat, 12 Dec 2026 10:34:56 -0500",
+    "title_zh": "Bcachefs 完成从 C 到 Rust 的转换，现已“100% Rust”",
+    "summary_zh": "Bcachefs 文件系统已完成从 C 到 Rust 的转换，1.40 版本实现“100% Rust”，仅保留内核 Rust 支持的 shim 代码。转换后进行了大规模重构，改用 Rust 异步模型，移除不安全代码并清理架构。该版本还带来磁盘格式更新、纠删码改进、新 journal_replicas 选项和更少构建依赖。开发者称转换过程中发现大量 bug，CI 状态良好，对用户而言最明显的变化可能是更少 bug。",
+    "fulltext_zh": "Bcachefs 现已“100% Rust”，从 C 的转换已完成\n2026 年 12 月 12 日上午 10:34 EST。\n\nKent Overstreet 的 Bcachefs 文件系统实现现已“100% Rust”，完成了从 C 到 Rust 编程语言的转换。\n\n今天的 Bcachefs 1.40 发布说明中写道：\n“代码库中不再保留任何 C 代码，除了 vendored 内核 Rust 支持中的 shim 代码。初始翻译完成后，进行了大规模重构，将手动 C 延续传递风格转换为 Rust 异步，以移除不安全代码，并进行总体架构清理。\n\n值得注意的是，这也为我们带来了可移植性的重大改进；新的 os/ 可移植层比之前的 C 头文件兼容性混乱要容易处理得多，随着我们将库代码拆分为 nostd crate，os/ 兼容层本身也将减少。”\n\nBcachefs 1.40 还带来了磁盘格式更新、纠删码改进、新的“journal_replicas”选项、更少的构建依赖以及各种其他更新。\n\nBcachefs 首席开发者 Kent Overstreet 在 [链接] 上关于今天的“100% Rust”成就写道：\n“100% Rust。除了 vendored shim 之外没有留下任何 C，转换后的清理工作已基本完成（尽管总有更多工作！）\n\n这是期待已久的 :) 考虑到为此投入的所有工作以及它酝酿了多久，我感觉就像维多利亚时代人们分离元素，终于得到了氟——“先生们，我们现在面对的是——氟！”\n\n那么这一切意味着什么？\n\n对于最终用户来说，短期内应该不会有明显变化，或许只是 bug 更少。转换过程中发现了相当数量的 bug，转换后的折磨测试和 CI 研磨——CI 看起来非常干净，即使在转换期间为各种奇怪的 fsck 修复路径添加了一大堆测试之后也是如此。有趣的是，我认为没有发现任何一个 bug 是活跃的内存安全 bug——人们最倾向于 Rust 的借用检查器，但较少被谈论的是，当你拥有合适的类型系统时，逻辑 bug 如何消失、变得不可表示。\n\n但在底层，有很多事情在发生。”\n\n这是 Bcachefs 在假期前的一项不错的成就。我希望很快有时间进行一些 Bcachefs 1.40 基准测试。\n\nLinus Torvalds 呼吁对疯狂、愚蠢和垃圾的文件/目录名称设置大小限制\nRAID5/RAID6 软件 RAID 在 Linux 7.5 中可以看到更好的性能\nLinux 上的 HFS/HFS+ 正在修复以处理 2040 年后的时间戳\n更快的 MD RAID6 即将登陆 Linux x86_64 系统\nLinux 7.4-rc6 为 Micron 2100 和 UMIS AM6B0 SSD 带来变通方案\nOpenZFS 2.4.5 发布，支持 Linux 7.3\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 撰写了超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动和其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。他可以通过 [链接] 关注。\n\nLinus Torvalds 在多年不可靠 WiFi 后揭示了一行 Ath10k Linux 驱动修复\n开源开发者挺身对抗 Synaptics 对 DisplayLink 驱动的法律威胁\nLinus Torvalds 呼吁对疯狂、愚蠢和垃圾的文件/目录名称设置大小限制\nSystemd 收紧规则，使机器无法劫持或遮蔽全局 DNS 命名空间中的名称\nZed 编辑器拆分出其 GPUI Rust UI 框架\n观点：为什么这么多开源项目会 burnout\nLinux 7.5 终于更新了 1990 年代末的 Zlib DEFLATE 代码\nLinux 7.4-rc6 发布，带来更多 AI bug 修复\n\n同时拥有无广告浏览、\n单页文章查看\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026，[链接]\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "046902cc1c1a7627d8d3648c42d032a2": {
+    "id": "046902cc1c1a7627d8d3648c42d032a2",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/9to5linux-weekly-roundup-december-13th-2026",
+    "title_en": "9to5Linux Weekly Roundup: December 13th, 2026",
+    "summary_en": "9to5Linux Weekly Roundup for December 13th 2026, brings news about Firefox 162, KDE Gear 26.12, Slax 2026.13, IceWM 4.2, Tails 7.19, OpenShot 4.3, Zorin OS 18.2, GNOME 51.2, Grml 2026.12, PPSSPP 2.0, KDE Frameworks 6.33, Thunderbird 162, Transmission 4.1.5, DXVK 3.2.1, Cairo-Dock 3.7, Shelly 3.4.3, Mesa 26.3.2, GStreamer 1.28.10, and more.\nThe post 9to5Linux Weekly Roundup: December 13th, 2026 appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intend",
+    "pub_date": "Sun, 13 Dec 2026 10:21:21 +0000",
+    "title_zh": "9to5Linux 每周综述：2026年12月13日",
+    "summary_zh": "本期9to5Linux每周综述汇总了2026年12月13日当周的重要Linux新闻，涵盖Firefox 162、KDE Gear 26.12、Slax 2026.13、IceWM 4.2、Tails 7.19、OpenShot 4.3、Zorin OS 18.2、GNOME 51.2、Grml 2026.12、PPSSPP 2.0、KDE Frameworks 6.33、Thunderbird 162、Transmission 4.1.5、DXVK 3.2.1、Cairo-Dock 3.7、Shelly 3.4.3、Mesa 26.3.2、GStreamer 1.28.10等软件更新。",
+    "fulltext_zh": "9to5Linux 2026年12月13日每周综述，带来关于 Firefox 162、KDE Gear 26.12、Slax 2026.13、IceWM 4.2、Tails 7.19、OpenShot 4.3、Zorin OS 18.2、GNOME 51.2、Grml 2026.12、PPSSPP 2.0、KDE Frameworks 6.33、Thunderbird 162、Transmission 4.1.5、DXVK 3.2.1、Cairo-Dock 3.7、Shelly 3.4.3、Mesa 26.3.2、GStreamer 1.28.10 等更多新闻。\n\n帖子《9to5Linux 每周综述：2026年12月13日》首次出现在 9to5Linux - 未经许可请勿转载本文。本 RSS 源旨在"
   }
 }
