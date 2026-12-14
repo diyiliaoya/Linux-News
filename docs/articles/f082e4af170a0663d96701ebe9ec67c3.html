@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux 的 Intel coretemp CPU 温度驱动重新有了维护者 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月14日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>Linux 的 Intel coretemp CPU 温度驱动重新有了维护者</h1>
+
+  <div class="article-summary">自 2025 年 8 月 Intel 裁员后，Linux 内核中的 Intel coretemp CPU 温度驱动被标记为无人维护。一年多后，两名非 Intel 的内核开发者自愿接手，其中 Asaf Nuri Bertizlioğlu 先成为指定审阅者，随后与另一位开发者共同担任维护者。相关补丁已进入 Linux 7.5 的 hwmon-next 树，该驱动将不再处于孤立状态。</div>
+
+  <div class="article-body"><p>Linux 的 Intel coretemp CPU 温度驱动重新有了维护者 - Phoronix</p><p>Linux 的 Intel coretemp CPU 温度驱动重新有了维护者</p><p>发布于 2026 年 12 月 14 日美国东部时间上午 06:31。</p><p>自 2025 年 8 月 Intel 裁员以来，Intel 的“coretemp”Linux CPU 温度驱动一直处于无人维护状态。没有 Intel 工程师被正式指派负责监督这个用于报告 CPU 温度的 Linux 内核 HWMON 驱动。一年多之后，现在有两名非 Intel 的 Linux 内核开发者站出来担任这个实用驱动的维护者。</p><p>Intel 在 2025 年的裁员导致多个驱动被标记为无人维护，公司内部无人正式监督相关代码。幸运的是，Intel coretemp 驱动在最新的 Panther Lake 和 Wildcat Lake 处理器上仍能继续工作，并且已通过社区/独立开发者获得了一些修复。</p><p>在面向 Linux 7.5 内核的硬件监控 hwmon-next Git 树中，已有补丁排队用于 coretemp 的维护者任命。Asaf Nuri Bertizlioğlu 将自己列为 coretemp 驱动的审阅者：</p><p>“coretemp 驱动被标记为 Orphan（孤立），没有专门的维护者或审阅者。自 2026 年 10 月起我一直在测试 coretemp 的改动，自 11 月起一直在审阅这些改动，并且我有一台混合架构的 Intel 系统（Core i7-14700F）可用于测试。</p><p>将我添加为指定审阅者，以便 coretemp 补丁会抄送给我。状态仍保持 Orphan，补丁继续通过 hwmon 树提交。</p><p>此变更日志由基于 LLM 的编码助手起草，并由我审阅。”</p><p>随后的一份后续补丁将身份从审阅者提升为维护者，成为 coretemp 驱动的维护者，并将其从孤立驱动转为有维护的驱动。</p><p>因此，从 Linux 7.5 开始，Intel coretemp 驱动不再被标记为孤立，并有了两名志愿维护者。不过，Intel 让这个驱动无人维护、且没有正式指派任何员工负责监督 Linux 上的 CPU 温度报告，仍然有些令人意外。</p><p>Intel 宣布开源纹理集神经压缩“TSNC”</p><p>Intel LPMD 0.1.1 发布，新增按进程 CPU 亲和性功能，支持 Nova Lake</p><p>Linux 7.5 将把 Intel GPU D 系列“Crescent Island”驱动支持视为稳定</p><p>LLVM 开始合并 Intel 的 GPU 可移植 ISA——PISA 是他们对抗 NVIDIA PTX 的答案</p><p>Intel 通过新的耦合功能进一步增强 USB4STREAM PC 到 PC 传输</p><p>Intel Wildcat Lake R 的首个 Linux 补丁出现</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创办该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他</p><p>Linus Torvalds 在多年 WiFi 不稳定后找到一行 Ath10k Linux 驱动修复</p><p>开源开发者挺身对抗 Synaptics 针对 DisplayLink 驱动的法律威胁</p><p>Linus Torvalds 呼吁对疯狂、愚蠢和垃圾的文件/目录名设置长度限制</p><p>Systemd 收紧规则，使机器无法劫持或遮蔽全局 DNS 命名空间中的名称</p><p>Zed 编辑器拆分出其 GPUI Rust UI 框架</p><p>观点：为什么如此多的开源项目会 burnout</p><p>Linux 7.5 终于更新了来自 1990 年代末的 Zlib DEFLATE 代码</p><p>Linux 7.4-rc6 发布，带来大量 AI 缺陷修复</p><p>同时享受无广告浏览、</p><p>单页文章视图</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026</p><p>所有使用的商标均为其各自所有者的财产。保留所有权利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Intel-coretemp-New-Maintainers" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

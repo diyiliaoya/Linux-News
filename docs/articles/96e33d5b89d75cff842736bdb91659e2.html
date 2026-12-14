@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>尽管有禁止AI代码的政策，Haiku OS仍被LLM漏洞报告淹没 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月14日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>尽管有禁止AI代码的政策，Haiku OS仍被LLM漏洞报告淹没</h1>
+
+  <div class="article-summary">Haiku操作系统项目发布2026年11月状态报告，指出尽管项目禁止在代码库中使用AI/LLM生成的代码，但仍收到大量由LLM代理发现的漏洞报告。这些报告部分源于AI驱动的Haiku分支（如RenkuOS）中修复的问题。项目团队澄清：欢迎任何方式发现的真实漏洞，但禁止在漏洞追踪器或论坛中发布LLM生成的文字描述，测试代码可附在工单中但不得进入源码树。团队承认目前处理速度已落后于报告涌入速度，但认为漏洞数量有限，最终会平息。</div>
+
+  <div class="article-body"><p>尽管有禁止AI代码的政策，Haiku OS仍被LLM漏洞报告淹没 - Phoronix</p><p>尽管有禁止AI代码的政策，Haiku OS仍被LLM漏洞报告淹没</p><p>发布于2026年12月14日 06:20 AM EST。</p><p>受BeOS启发的Haiku操作系统项目发布了最新的月度状态报告。Haiku涵盖2026年11月的报告详细说明了他们如何被AI/LLM代理提出的问题所产生的大量漏洞报告所淹没，尽管Haiku本身不允许在其源码树中使用AI生成的代码。</p><p>Haiku不允许其代码库中出现任何AI/LLM生成的代码，这导致了该项目的多个分支。例如，RenkuOS是Haiku的AI驱动分支之一（https://www.phoronix.com/news/RenkuOS-AI-Haiku-Vulkan）。这促使一些人关注那里正在进行的更改/修复，然后针对Haiku创建漏洞报告。这导致团队澄清了他们在漏洞报告方面对LLM使用的立场：</p><p>“同样值得注意的是，现在Haiku中出现了很多更改，这是因为开发者注意到在支持LLM的Haiku分支中问题被修复了（或者说是‘修复’了，在很多情况下是错误的修复）。虽然Haiku不接受任何LLM生成的代码，因此所有更改都是手写的，但漏洞就是漏洞，无论它是如何被发现的，所以我们认为这是‘公平竞争’。</p><p>但不要把这当作向漏洞追踪器或论坛发布LLM生成的漏洞报告的邀请：虽然‘LLM生成’的测试如果附在工单中可能会被容忍（它们仍然不会被允许进入源码树），但漏洞报告或论坛帖子中不允许出现LLM生成的文字（散文）。如果你遇到了问题，请用你自己的话描述它；如果LLM‘报告’了一个问题，但你无法用自己的话描述它（尤其是如果你没有任何东西表明它实际上是一个实际问题），那么请不要为此提交工单。”</p><p>Haiku在11月在终端事件方面有更多工作，改进了对鼠标事件的支持等。</p><p>Haiku还修复了XFS文件系统读取属性的问题，以及其他文件系统修复。在驱动方面，HDA音频驱动、PS/2驱动、USB驱动等中的一些逻辑错误和竞态条件得到了修复。</p><p>Haiku还通过在更多情况下避免缓冲区拷贝来改进了UDP性能。</p><p>还有大量其他漏洞修复……是的，由于LLM发现了许多漏洞。报告指出，由于LLM驱动的漏洞报告，12月预计将出现更多的漏洞报告/代码活动。不幸的是，他们指出由于所有这些漏洞报告，他们开始落后了：</p><p>“一开始，我们基本上能跟上LLM发现的漏洞流，但到了现在，我们有些落后了。我想这是可以预料的，因为现在有很多人在各个分支上用LLM生成更改，虽然很多漏洞很小，可以快速解决，但有些更大，需要仔细分析、测试和更重大的更改。</p><p>总的来说，我认为我们不应该对此过于担心。任何给定的代码行中漏洞数量都是有限的，虽然我们现在看到源源不断的漏洞，但最终会平息下来，我预计；如果你来Haiku是为了逃避这类事情的‘苦差事’，那么请随意忽略所有这些；毕竟，由于我是受雇在Haiku上工作的，做‘无聊的事情’在某种程度上是我‘工作描述’的一部分，这样其他人就可以花更多时间做‘有趣的事情’。:)</p><p>我也不认为我们应该过于担心被‘甩在后面’或变得‘无关紧要’（Haiku曾经‘相关’过吗？）。Haiku是一个面向‘个人计算’的操作系统，正如我们主页上的使命声明所说；将开发——即使是小补丁和漏洞修复——让渡给机器，对我来说听起来相当‘非个人化’（除了所有其他担忧之外，</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Haiku-OS-November-2026" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
