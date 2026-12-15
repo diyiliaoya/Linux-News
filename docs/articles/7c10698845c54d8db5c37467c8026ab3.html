@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMD将其内部开源操作系统迁移至Linux 7.3，并带来其他改进 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月15日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>AMD将其内部开源操作系统迁移至Linux 7.3，并带来其他改进</h1>
+
+  <div class="article-summary">AMD发布Ryzen AI开发者平台2026年11月更新，基于Debian 13.8并升级至Linux 7.3内核，同时移植AMD IOMMU特性以提升iGPU系统10~20%性能。该发行版还引入ROCm 10.1、vLLM 0.33、PyTorch 2.14等软件更新，并增强开发者中心的包管理、LLM模型管理、容器更新与固件更新功能。</div>
+
+  <div class="article-body"><p>AMD将其内部开源操作系统迁移至Linux 7.3，并带来其他改进</p><p>2026年12月15日 06:21 AM EST</p><p>今年AMD带来的一个令人惊喜的意外是，在推出其系统时，他们最终打造了自己的内部Linux发行版，而不是仅仅提供Ubuntu或类似系统。这个AMD Linux发行版名为Ryzen AI开发者平台（Ryzen AI Developer Platform），是一个定制的基于Debian Linux的操作系统，开箱即用地支持利用AMD硬件进行AI和计算。</p><p>昨晚发布了Ryzen AI开发者平台的2026年11月更新。它现在基于Debian 13.8，同时将其定制内核升级至上游版本，该版本预计也将是今年的LTS内核版本。Linux 7.3带来了一些不错的改进，很高兴看到AMD在Ryzen AI开发者平台上迅速迁移到新的Linux内核版本。</p><p>借助其Linux 7.3内核，他们还移植了AMD IOMMU特性，可在AMD iGPU系统上带来10~20%的性能提升。确实，该特性已经带来了不错的性能增益。</p><p>更新后的Ryzen AI开发者平台还引入了ROCm 10.1的变更以及各种其他软件更新，如vLLM 0.33、PyTorch 2.14、Lemonade 2026.46.2等。</p><p>Ryzen AI开发者平台还增强了Ryzen AI开发者中心，现已使用PackageKit进行包管理，改进了LLM模型管理、用户可控的容器更新、固件更新改进以及其他变更。</p><p>关于AMD内部Linux发行版这一新更新的更多细节可通过[链接]查看。值得关注的是AMD在2027年将为其AI优化Linux发行版做些什么。</p><p>AMD的FastFlowLM 1.0.16为Linux带来OGA-HIPEP以实现GPU加速</p><p>AMD的MOAT正在使用AI代理将NVIDIA CUDA程序移植到ROCm/HIP</p><p>AMD发布MLIR-AIE 1.5为下一代NPU做准备</p><p>LLVM获得新的AMD Zen 4调度模型修复/增强</p><p>AMD面向Ryzen AI的FastFlowLM NPU后端现已“完全开源”</p><p>Linux 7.5已就绪，支持AMD增强型SMT保护的客户机支持</p><p>Michael Larabel是Phoronix.com的主要作者，于2004年创立该网站，专注于丰富Linux硬件体验。Michael已撰写超过20,000篇文章，涵盖Linux硬件支持状况、Linux性能、图形驱动及其他主题。Michael还是Phoronix Test Suite、Phoromatic和OpenBenchmarking.org自动化基准测试软件的首席开发者。可通过[链接]关注他。</p><p>Oracle VirtualBox似乎已走到尽头</p><p>Linus Torvalds在多年WiFi不稳定后找到一行Ath10k Linux驱动修复</p><p>Linus Torvalds呼吁对疯狂、愚蠢和垃圾文件/目录名设置长度限制</p><p>Linux 7.4-rc7发布——Torvalds：“这个季节就忽略那些LLM噪音吧”</p><p>systemd收紧规则，使机器无法劫持或遮蔽全局DNS命名空间中的名称</p><p>Zed编辑器拆分出其GPUI Rust UI框架</p><p>Bcachefs现已“100% Rust”，从C的转换已完成</p><p>PureDarwin 2026.12发布——8年来首个版本，基于Apple开源代码构建</p><p>享受无广告浏览、单页文章查看</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026</p><p>所有使用的商标均为其各自所有者的财产。保留所有权利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Ryzen-AI-Dev-Platform-Linux-7.3" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

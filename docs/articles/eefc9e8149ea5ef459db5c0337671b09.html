@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firefox 让在 Ubuntu 上从 Snap 切换到 DEB 变得更加容易 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月15日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">OMG! Ubuntu</span>
+  </div>
+
+  <h1>Firefox 让在 Ubuntu 上从 Snap 切换到 DEB 变得更加容易</h1>
+
+  <div class="article-summary">Mozilla 推出新的命令行脚本，简化了在 Linux 上安装 Firefox 的流程。该脚本可自动检测系统并选择最合适的安装方式（APT、RPM、Flatpak、Snap 或二进制包），还支持安装 beta、nightly 或开发者版本。在 Ubuntu 上，脚本默认使用 Mozilla 的 APT 仓库安装 DEB 版本，自动完成添加仓库、导入密钥和设置包优先级等步骤，防止 Snap 版本被重新安装。</div>
+
+  <div class="article-body"><p>Firefox 让在 Ubuntu 上从 Snap 切换到 DEB 变得更加容易 - OMG! Ubuntu</p><p>新的命令行脚本</p><p>它让在 Linux 上安装 Firefox 变得更加容易——包括那些想要运行 DEB 版本而非 Snap 版本的 Ubuntu 用户。</p><p>该脚本通过命令行获取，可在所有主流 Linux 发行版上运行。</p><p>它会检测哪种软件包最合适——APT 或 RPM 仓库、Flatpak、Snap 或二进制构建——并能在几次按键操作中完成设置和安装。</p><p>如果用户愿意，它还可以让用户安装不同的版本，即 beta、nightly 或开发者构建（后者在 Snap Store 上不可用）。</p><p>要运行该脚本，请打开终端并输入：</p><p>curl https://linux.firefox.com/ | sh</p><p>Ubuntu 不会预装 curl。如果你收到提示未安装的错误，请运行：</p><p>sudo apt install curl</p><p>该脚本（你可以在运行前查看其内容以了解它的功能）会选择“适合你系统的安装方式”——毕竟，如果它试图在 openSUSE 上设置 Mozilla 的 APT 仓库，那就太奇怪了。</p><p>Mozilla 对该脚本的偏好排序如下：</p><p>Mozilla 的 APT 仓库（Debian、Ubuntu 等）；</p><p>Mozilla 的 RPM 仓库（Fedora、openSUSE、RHEL 等）；</p><p>Flatpak；</p><p>Snap；</p><p>二进制构建（即 tarball）作为最后的选择</p><p>如果你想要特定的软件包，可以通过保存脚本并使用相应标志和所需格式来运行，从而覆盖默认建议：</p><p>要选择发布通道，请向脚本传递相应参数以及 beta、nightly 或 developer，不过脚本默认使用 release（无需指定通道）。</p><p>Mozilla 表示，为其所有官方软件包提供“一个入口”使在 Linux 上安装和配置 Firefox 更加简单——至少对于那些熟悉命令行的用户来说是这样。</p><p>在 Ubuntu 上轻松获取 Firefox DEB</p><p>该脚本在 Ubuntu 26.04 LTS 上运行</p><p>在 Ubuntu 上，Firefox 安装脚本默认使用 Mozilla 的 APT 仓库和 DEB 构建。</p><p>该脚本让在 Ubuntu 上安装 Firefox DEB 变得更加省力，因为它自动化了添加仓库、导入密钥以及设置包优先级以防止 Firefox snap 通过 Ubuntu 的“虚拟”Firefox DEB 包被重新安装等各个步骤。</p><p>这听起来可能像是在冷落 Canonical 的原生格式——Firefox Snap 是官方构建——但这是合理的：Firefox snap 在 Ubuntu 上是预装的，因此人们不需要运行脚本来安装该浏览器。</p><p>鉴于其命令行性质，这主要面向那些知道自己想要哪种格式以及为什么想要它的用户。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.omgubuntu.co.uk/2026/12/firefox-install-script-linux" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

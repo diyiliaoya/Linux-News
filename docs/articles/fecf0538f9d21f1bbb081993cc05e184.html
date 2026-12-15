@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>U盘上的加密Linux：Slax再次迎来重大更新 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #10b9811a; color: #10b981;
+    border: 1px solid #10b98130;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月15日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">软件应用</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>U盘上的加密Linux：Slax再次迎来重大更新</h1>
+
+  <div class="article-summary">Slax 2026.13 Build 3为U盘上的保存更改增加了加密功能，可保护文件、已安装应用和设置；同时新增访客账户和37种语言的登录界面。该版本基于全新的Debian 13软件包重建，支持中日韩离线输入，并改进了桌面缩放、虚拟机和USB安装体验。</div>
+
+  <div class="article-body"><p>Slax现在可以为你保存在U盘上的所有内容设置密码保护</p><p>U盘上的加密Linux：Slax再次迎来重大更新</p><p>Slax 2026.13 Build 3现在可以加密你保存到U盘上的更改，从文件到已安装的应用。它还新增了访客账户和37种语言的登录界面。</p><p>如果你把Slax Linux装在U盘上随身携带，现在可以用密码锁定它保存的内容。Slax 2026.13 Build 3会加密你保存的更改和命名的保存状态，因此即使U盘丢失，你的文件、已安装的应用和设置也会保持锁定。</p><p>这是该项目在经历约三年停滞后于11月由Tomas重新接手以来一系列更新中的最新一版。自那以后，他增加了可从中恢复文件的保存状态、用于管理保存更改的Slax Status托盘小部件，以及图形化登录界面。2026.13还带来了登录时的37种语言选择和独立的访客账户。</p><p>加密保存的更改</p><p>你可以从Slax Status中加密、解密或更改密码。如果你已经有保存的更改，Slax会在桌面运行时进行转换，因此你不必先结束会话。</p><p>此后，Slax会在启动时要求输入密码，然后才会解锁你保存的会话或某个命名的保存状态。</p><p>这正是Slax成为真正可以随身携带的桌面的原因。在此之前，任何插上你U盘的人都能读取你保存会话中的所有内容。</p><p>Slax 2026.13的其他内容</p><p>已以三个构建版本发布（ISO名称中编号为1、2和3）。本文涵盖所有这些版本。</p><p>Tomas原本预计2026.12会为这一年收尾，但随后他成功让中文、日文和韩文的离线输入等功能正常工作。</p><p>Slax 2026.13基于全新的Debian 13软件包重建，构建1使用Linux 6.12.118内核，构建2和3使用6.12.121内核。</p><p>首次登录时现在会显示37种语言供你选择，你的选择会设置桌面和应用启动器的语言，并配置匹配的键盘布局。</p><p>安装程序、Chromium和SciTE会在有翻译的情况下跟随该选择，只要保存了更改，Slax就会记住这一选择。</p><p>中文、日文和韩文也可以离线输入，支持拼音、注音、罗马字和韩文。面板指示器可让你在活动输入法和英文之间切换。</p><p>早期版本会直接进入root，但现在登录界面允许你在“root”账户和访客账户之间选择；访客账户的文件和设置相互独立，且没有root权限。</p><p>在你从终端设置密码之前，任一账户都可以一键登录，保存更改后密码会在重启后保留。</p><p>桌面缩放和文字大小现在各有独立控制，如果你保存更改，Slax会为每台显示器记住这两项设置。</p><p>柔和窗口阴影等效果默认启用，晃动窗口为可选项。由于桌面现在只重绘发生变化的部分，它占用的CPU也更少。</p><p>新增了一个可缩放、旋转、裁剪和全屏的图像查看器，并且可以打开……</p><p>现在注销会直接返回登录界面，无需重启图形服务器，VirtualBox也会从此保持屏幕尺寸和鼠标指针匹配。</p><p>图形启动失败时也会使用回退驱动重试。</p><p>构建2允许每个用户为每种桌面语言设置托盘中的键盘菜单，默认时区现在会跟随登录时选择的语言，除非你自行选择。</p><p>它还阻止Ventoy在启动时触发误报的恢复警告，并让中文、日文和韩文的候选窗口保持在光标旁边。</p><p>构建3会在登录时恢复你上次的输入设置，加快保存状态列表的加载速度，并提升USB安装速度。</p><p>ISO是一个约507.6 MB的小型下载文件，可安装在虚拟机和裸机系统上。</p><p>安装程序可在Linux和Windows上运行，并可从下载的ISO启动。它还可以将Slax写入U盘，或在受支持的配置下将其安装在现有系统旁边。</p><p>喜欢这次更新？支持独立的Linux新闻报道</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/slax-2026-13-release/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oracle的VirtualBox陷入沉寂：11月仅4次提交，一位22年开发者离开 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #10b9811a; color: #10b981;
+    border: 1px solid #10b98130;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月15日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">软件应用</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>Oracle的VirtualBox陷入沉寂：11月仅4次提交，一位22年开发者离开</h1>
+
+  <div class="article-summary">VirtualBox项目近期开发活动急剧放缓：11月仅有4次提交且全部来自同一名Oracle开发者，多数为库更新；两位长期工程师据称已于10月和11月离开Oracle，其中一人曾负责维护VirtualBox与新Linux内核的兼容性。自10月20日发布v7.2.22以来再无新版本，邮件列表也自10月起无新动态。目前尚无官方说明，但Linux用户需关注内核更新可能带来的兼容性风险。</div>
+
+  <div class="article-body"><p>Oracle的VirtualBox陷入沉寂：11月仅4次提交，一位22年开发者离开</p><p>Oracle的VirtualBox陷入沉寂：11月仅4次提交，一位22年开发者离开</p><p>VirtualBox在11月仅有四次提交，全部来自一名Oracle开发者，且两位资深工程师似乎已经离开。以下是代码仓库所显示的情况。</p><p>自10月以来，该项目的每一次提交都来自同一名Oracle开发者，其中大多数是库更新。</p><p>Phoronix最先发现了这一放缓迹象，而Oracle对此没有任何表态。我翻阅了代码仓库，以了解情况究竟严重到什么程度。</p><p>截至9月下旬的两周内，有三个人向该仓库提交了至少35次；而11月只有四次，并且自10月20日发布v7.2.22以来再无新版本发布。</p><p>两位资深工程师似乎也于10月和11月离开了Oracle，据称其中一人曾致力于保持VirtualBox与新Linux内核的兼容性。</p><p>当然，这一切都不能确认项目已经终结。VirtualBox网站仍在列出发布版本，并将该项目描述为由Oracle支持的社区努力。</p><p>代码仓库显示的内容</p><p>自10月初以来，该仓库的每一次提交都来自一名Oracle员工。10月有18次提交，11月有四次，12月至今有六次。</p><p>工作内容本身也收窄了。在这段时间的28次提交中，有19次是OpenSSL、zlib、libslirp和libpng的升级与测试。</p><p>这19次提交归结起来就是三个月内的四次库升级。10月升级了libslirp和libpng，11月是zlib，12月是OpenSSL。</p><p>其余九次提交是修复和合并的拉取请求。</p><p>VirtualBox网站从7月到10月20日的v7.2.22期间大约每月列出一个新版本，而此后数周再无后续。</p><p>与更早的发布节奏相比，这也是一个很长的空档。</p><p>两位离职者的信息均来自他们各自的LinkedIn个人资料，其中未说明原因。</p><p>其中一人称自2004年起就从事VirtualBox工作，另一人则在最近结束的Oracle任职中工作了近六年。</p><p>Phoronix称还有更多开发者离开，但我们只能确认这两位。</p><p>该媒体还提到一个关于在应用商店中添加VirtualBox Flatpak的讨论帖，其中一名开发者表示，那里被标记的人中已无人能够更新官方仓库。</p><p>请注意，该讨论帖是一位外部打包者未完成的草稿，而那条评论说的是谁有权访问VirtualBox仓库，而非开发是否已经停止。</p><p>邮件列表也很安静。两个邮件列表自10月以来都没有任何新动态。</p><p>今年早些时候，Oracle开始向VirtualBox的开发代码中添加KVM后端，正如Phoronix在2月所报道的那样。鉴于当前的放缓，尚不清楚这是否能最终进入稳定版本。</p><p>一个易主的免费工具</p><p>VirtualBox让你在同一台计算机上运行一个操作系统于另一个操作系统之中，支持Linux、Windows和macOS。</p><p>德国公司InnoTek于2007年1月发布了VirtualBox，同时推出了基于GPL的开源版本。</p><p>Sun于2008年收购了InnoTek，而Oracle于2010年1月收购了Sun。</p><p>如果你使用VirtualBox，这意味着什么</p><p>VirtualBox 7.2.22仍然可用，一切不会一夜之间改变。对Linux用户而言，真正的风险在于内核更新。VirtualBox依赖自己的内核模块，而据称离职的工程师之一曾负责保持其与新Linux内核的兼容性。如果修复速度放缓，未来的内核更新可能会让你的系统上的VirtualBox无法使用。</p><p>如果你想要备用方案，基于KVM的工具如virt-manager和GNOME Boxes已内置于大多数发行版中。我们在Linux虚拟化软件列表中介绍了更多选项。</p><p>目前，证据指向的是放缓而非定局。它最终是暂停、仅做错误修复，还是彻底停止，最终由Oracle决定。</p><p>喜欢这篇更新？支持独立的Linux新闻报道</p><p>It's FOSS在过去14年里一直帮助人们使用Linux。帮助我们保持独立于大型科技公司。成为Plus会员</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/virtualbox-development-slowdown/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
