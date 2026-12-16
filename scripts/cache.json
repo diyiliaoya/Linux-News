@@ -26343,5 +26343,104 @@
     "title_zh": "Raspberry Pi Imager 2.1 发布，不再以 root 或管理员身份运行",
     "summary_zh": "Raspberry Pi Imager 2.1 现已可供下载，带来多项改进和错误修复。最显著的变化是该刷写工具不再以 root 或管理员身份运行，从而提升了安全性。",
     "fulltext_zh": "Raspberry Pi Imager 2.1 刷写工具现已可供下载，适用于 Raspberry Pi 设备，带来多项改进和错误修复。以下是新内容！\n\n文章 Raspberry Pi Imager 2.1 发布，不再以 root 或管理员身份运行 首先出现在 9to5Linux 上——未经许可请勿转载本文。本 RSS 源面向读者，而非抓取工具。"
+  },
+  "5ff945b5bd73c70eb194d9a8c8e632c2": {
+    "id": "5ff945b5bd73c70eb194d9a8c8e632c2",
+    "source": "OMG! Ubuntu",
+    "url": "https://www.omgubuntu.co.uk/2026/12/virtualbox-7-2-24-future-in-doubt",
+    "title_en": "VirtualBox has a new release, but does it have a future?",
+    "summary_en": "Oracle has released a security update to VirtualBox, as speculation grows over the future of the virtualisation software. VirtualBox 7.2.24 is billed only as a &#8216;maintenance release with security-related fixes&#8217;. No specifics are linked to or listed in the official changelog. A welcome sign of life? The arrival arrived the same time as reports that Oracle has laid off key members of the VirtualBox development team and has seen a dramatic slowdown in code commits on the project&#8217;s ",
+    "pub_date": "Wed, 16 Dec 2026 00:01:56 +0000",
+    "title_zh": "VirtualBox 发布新版本，但它还有未来吗？",
+    "summary_zh": "Oracle 发布了 VirtualBox 的安全更新，但与此同时，有报道称 Oracle 裁掉了 VirtualBox 开发团队的关键成员，GitHub 仓库的代码提交量也大幅下降。一名 VirtualBox 工程师暗示官方开发者已无法更新仓库，另有新创建的 GitHub 账号声称 Oracle 已裁掉整个开发团队并放弃该项目。Oracle 未公开回应，但此次维护版本表明项目尚未被彻底砍掉。",
+    "fulltext_zh": "Oracle 已为 VirtualBox 发布安全更新，与此同时，关于这款虚拟化软件未来的猜测日益增多。\n\n此次发布仅被描述为“包含安全相关修复的维护版本”。官方更新日志中没有链接或列出任何具体内容。\n\n这是令人欣慰的生命迹象吗？此次发布的同时，有报道称 Oracle 裁掉了 VirtualBox 开发团队的关键成员，且该项目 GitHub 仓库的代码提交量急剧放缓。\n\n本周有报道援引内部消息称：\n\n“[多]名 VirtualBox 开发者已不再受雇于 Oracle，在过去两个月内离职。最引人注目的是 Knut St. Osmundsen 自十月起不再受雇于 Oracle。Knut St. Osmundsen 自 2002 年 InnoTek 时期起就是 VirtualBox 的所有者和架构师，当时该公司尚未被 Sun Microsystems 收购。”\n\n担忧最初出现在 Flathub GitHub 的评论中，当时正在推进添加官方 VirtualBox 包的工作。一位评论者指出所请求的更改缺乏进展，建议标记 VirtualBox 开发者。\n\nVirtualBox 工程师 Klaus Espenlaub 回应称，对于官方开发者来说情况并不“简单”，“你 ping 的那些人都无法再更新官方 VirtualBox 仓库了”。\n\n如果这个暗示还不够明显，一个新创建的 GitHub 账号在几小时后跟进称：“不要指望上游有任何反应，Oracle 裁掉了整个开发团队并放弃了该项目。”\n\nOracle 尚未公开谈论 VirtualBox 的状况。鉴于它今天（2026 年 12 月 15 日）发布了新的维护版本，该项目显然没有被彻底砍掉。\n\n但“维护”有不同的含义（问问那些被维护的软件就知道了）。Oracle 今年确实拥抱了裁员——裁掉了 13% 的员工——押注 AI 来进一步推高利润，并让（剩余的）员工交付更多“创新”。\n\n可以说，多年来 VirtualBox 在 Oracle 那里一直不像是一个优先事项。工程师裁员、代码贡献下降以及缺乏可见的功能开发或愿景，这些显然都无法描绘出令人鼓舞的前景。"
+  },
+  "6e7d56a7aa8d09086f7663b7c925759d": {
+    "id": "6e7d56a7aa8d09086f7663b7c925759d",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Fedora-46-DRM-Log",
+    "title_en": "Fedora 46 Looks To Default To DRM_Log In Place Of FBDEV Emulation For Boot Messages",
+    "summary_en": "Following Fedora 45 switching to KMSCON as a replacement to the frame-buffer console (FBCON) for the normal virtual terminal (VT), Fedora 46 is looking to make use of the DRM Log code in place of having to enable FBDEV emulation...",
+    "pub_date": "Tue, 15 Dec 2026 20:32:42 -0500",
+    "title_zh": "Fedora 46 计划默认使用 DRM_Log 替代 FBDEV 模拟来显示启动消息",
+    "summary_zh": "Fedora 46 计划将内核默认的 DRM 客户端从 fbdev 模拟改为 drm_log，用于显示启动时的内核消息。此前 Fedora 45 已用 KMSCON 替代帧缓冲控制台（FBCON），因此 drm_log 成为淘汰传统帧缓冲组件的下一步。该变更仅需调整内核配置并添加 console=drm_log 启动参数，对用户基本无感，尚待 FESCo 投票批准。",
+    "fulltext_zh": "Fedora 46 计划默认使用 DRM_Log 替代 FBDEV 模拟来显示启动消息\n\n2026 年 12 月 15 日 20:32 EST 发布。\n\n继 Fedora 45 改用 KMSCON 替代帧缓冲控制台（FBCON）作为常规虚拟终端（VT）之后，Fedora 46 正考虑使用 DRM Log 代码，而无需启用 FBDEV 模拟。\n\n（DRM_Log）用于在不使用 Plymouth 或类似启动画面时显示内核消息，例如启动期间的消息。随着 KMSCON 现已在 Fedora Linux 上良好运行并替代 FBCON 的使用，DRM_Log 的使用是逐步淘汰传统帧缓冲组件的下一步。\n\n“Linux 内核提供两种 DRM 客户端：\n- fbdev 模拟，供 fbcon 使用\n- drm_log，仅显示内核日志，但不处理输入或终端。\n因此，既然所有 fbcon 的使用都已被 kmscon 替代，drm_log 可以成为内核中的默认选项。此更改可通过内核命令行逆转。当前的 Fedora 内核已经内置了 fbdev 模拟和 drm_log，但默认使用 fbdev 模拟。\n要将 drm_log 设为默认，只需更改此内核配置：将 CONFIG_DRM_CLIENT_DEFAULT=\"log\" 而非 \"fbdev\"，并在内核命令行中添加 console=drm_log（遗憾的是，fbcon 的控制台 tty0 在内核中是硬编码的，无法轻易改为 drm_log）。”\n\nDRM Log 更现代、更轻量，直接使用直接渲染管理器（Direct Rendering Manager）接口，避免了在早期启动日志中使用 FBDEV 模拟和帧缓冲控制台。\n\n该提案仍需由 Fedora 工程与指导委员会（FESCo）投票表决，但由于这是一项直接的内核配置更改，且对用户基本不可见，预计将在春季随 Fedora 46 落地。\n\nFedora 事件响应政策草案已起草，以改进工作流程与安全披露\nRPM v6 格式已获批准用于 Fedora 46，ThinLTO 标志被拒绝\nFedora 45 发布，带来众多前沿 Linux 创新\nFedora Linux 45 将于 11 月 3 日下周发布\nFedora 45 遭遇第二次 NO-GO：推迟至 11 月发布\nFedora 46 考虑转向 RPM v6 软件包格式\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他\n\nOracle VirtualBox 似乎已走到尽头\nLinus Torvalds 在多年 WiFi 不稳定后找到一行 Ath10k Linux 驱动修复\nLinus Torvalds 呼吁对疯狂、愚蠢和垃圾文件/目录名设置长度限制\nLinux 7.4-rc7 发布——Torvalds：“这个季节就忽略那些 LLM 噪音吧”\nSystemd 收紧规则，使机器无法劫持或遮蔽全局 DNS 命名空间中的名称\nZed 编辑器拆分出其 GPUI Rust UI 框架\nPureDarwin 2026.12 发布——8 年来首个版本，基于 Apple 开源代码构建\nBcachefs 现已“100% Rust”，从 C 转换完成\n\n在享受无广告浏览的同时，\n单页文章视图\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "07af86785425f8384507ef329d4df786": {
+    "id": "07af86785425f8384507ef329d4df786",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/FreeBSD-450k-AI-Bug-Hunting",
+    "title_en": "FreeBSD Receiving $450k+ USD For Work On AI-Assisted Vulnerability Discovery",
+    "summary_en": "The FreeBSD Foundation announced today (well, last week originally but a mistake led them to retract the announcement and re-announce today; in case you are experiencing deja vu) they are receiving more than $450k USD in additional funding to expand its use of AI to discover and prevent security vulnerabilities in FreeBSD...",
+    "pub_date": "Tue, 15 Dec 2026 16:11:31 -0500",
+    "title_zh": "FreeBSD 获得超过 45 万美元资助，用于 AI 辅助漏洞发现工作",
+    "summary_zh": "FreeBSD 基金会宣布获得 Alpha-Omega 项目和主权技术机构合计超过 45 万美元的额外资助，用于扩展 AI 在 FreeBSD 安全漏洞发现与预防中的应用。其中主权技术机构资助的工作侧重于通过工具和自动化主动应对未来漏洞，Alpha-Omega 资助的工作则侧重于响应新的漏洞报告、分类与修复。主权技术机构投资于 2027 年 3 月结束后，项目将回归单一由 Alpha-Omega 资助的工作流。",
+    "fulltext_zh": "FreeBSD 获得超过 45 万美元资助，用于 AI 辅助漏洞发现工作\n2026 年 12 月 15 日 下午 04:11 EST 发布。\n\nFreeBSD 基金会今天宣布（嗯，最初是上周宣布的，但由于一个错误导致他们撤回了公告并于今天重新宣布；如果你感到似曾相识的话），他们获得了超过 45 万美元的额外资助，用于扩大 AI 在发现和预防 FreeBSD 安全漏洞方面的应用。\n\nAlpha-Omega 项目和主权技术机构（Sovereign Tech Agency）将在未来几个月内合计提供超过 45 万美元，用于对 FreeBSD 代码库中现有问题进行 AI 辅助漏洞发现，并通过在开发者工具中利用 AI 来帮助防范未来代码变更中的漏洞。\n\n“在双重资助期间，主权技术机构投资所支持的活动将侧重于通过工具和自动化主动应对未来漏洞。在这一工作流下，我们将开发、评估、记录并分享 AI 辅助漏洞发现方法和开发者工具。\n\n与此同时，Alpha-Omega 资助的活动将侧重于响应新的漏洞报告。这一工作流将处理运营层面的漏洞响应、分类和修复。\n\n在主权技术机构于 2027 年 3 月结束投资后，该项目将回归单一由 Alpha-Omega 资助的工作流，范围将扩大，以建立在两个工作流成果的基础之上并加以应用。”\n\n虽然 Linux 今年经历了大量 AI 驱动的缺陷/安全报告，内核安全修复数量全年增长了 500%，但 FreeBSD 也未能幸免。他们同样开始看到更多 AI 驱动的安全报告，并且在新的一年里可能会继续收到更多报告，尤其是在这项额外工作的情况下。\n\n更多公告详情请参阅 FreeBSDFoundation.org 博客。\n\nFreeBSD 基金会最近还获得了其他资助，用于 UEFI 安全启动、改进 Bhyve，以及正在进行的 FreeBSD 笔记本电脑支持计划。\n\nFreeBSD 15.2 发布，支持后量子密码学并改进驱动\nMidnightBSD 4.1 发布，内置年龄验证和软件包年龄限制\nFreeBSD 16.0 为基于 pkgbase 的打包基础系统做准备\nFreeBSD 15.2 发布因 AI 驱动的安全公告及其他修复而延迟\nFreeBSD 获得 46.4 万欧元，用于 UEFI 安全启动、改进 Bhyve 等\nFreeBSD 15.2-RC1 带来最后一刻的修复\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创办该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他。\n\nOracle VirtualBox 似乎走到了尽头\nLinus Torvalds 在多年 WiFi 不稳定后找到一行 Ath10k Linux 驱动修复\nLinus Torvalds 呼吁对疯狂、愚蠢和垃圾的文件/目录名设置长度限制\nLinux 7.4-rc7 发布——Torvalds：“这个季节就忽略那些 LLM 噪音吧”\nSystemd 收紧规则，使机器无法劫持或遮蔽全局 DNS 命名空间中的名称\nZed 编辑器拆分出其 GPUI Rust UI 框架\nPureDarwin 2026.12 发布——8 年来首个版本，基于 Apple 开源代码构建\nBcachefs 现已“100% Rust”，从 C 转换完成\n\n享受无广告浏览、单页文章查看\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "072a4cd483429c403aab17c7e87c60de": {
+    "id": "072a4cd483429c403aab17c7e87c60de",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/chipStar-1.4",
+    "title_en": "chipStar 1.4 Brings Experimental Vulkan Back-End For Running AMD HIP Programs",
+    "summary_en": "The open-source chipStar project, which has been focused on allowing AMD HIP and NVIDIA CUDA programs to run on SPIR-V and in turn OpenCL and Level Zero APIs, now has an experimental Vulkan back-end alternative. AMD HIP programs are now running with this experimental Vulkan code-path. From there you can even go layering crazy and get HIP programs running on macOS by chipStar atop Vulkan, interfacing with the Mesa KosmicKrisp driver, and from there interfacing with the Apple Metal drivers...",
+    "pub_date": "Tue, 15 Dec 2026 13:50:26 -0500",
+    "title_zh": "chipStar 1.4 引入实验性 Vulkan 后端以运行 AMD HIP 程序",
+    "summary_zh": "开源项目 chipStar 发布 1.4 版本，新增实验性 Vulkan 后端，使 AMD HIP 程序可跨厂商 GPU 运行，包括 AMD、Intel、NVIDIA 及 Apple Silicon。该后端尚未默认构建，依赖未上游化的 SPIR-V 改动、Vulkan 1.3 驱动和 libclc 支持，已通过 HIP 单元测试套件，但仍有性能差距和已知缺陷。",
+    "fulltext_zh": "chipStar 1.4 引入实验性 Vulkan 后端以运行 AMD HIP 程序\n2026 年 12 月 15 日 13:50 EST 发布。\n\n开源项目 chipStar 一直致力于让 AMD HIP 和 NVIDIA CUDA 程序运行在 SPIR-V 之上，进而通过 OpenCL 和 Level Zero API 执行，如今它新增了一个实验性的 Vulkan 后端替代方案。AMD HIP 程序现在可以通过这条实验性的 Vulkan 代码路径运行。更进一步，你甚至可以层层叠加，让 HIP 程序在 macOS 上运行：chipStar 位于 Vulkan 之上，对接 Mesa KosmicKrisp 驱动，再由此对接 Apple Metal 驱动。\n\n今日发布的 chipStar 1.4 以引入这一实验性 Vulkan 后端为最大亮点。这个新的 Vulkan 后端“让 chipStar 能够面向所有厂商的 GPU”——除了显而易见的 AMD、Intel 和 NVIDIA 之外，借助 Mesa KosmicKrisp 驱动甚至还支持 Apple Silicon。\n\n该 Vulkan 后端目前是实验性的，默认不构建，依赖于尚未上游合入 LLVM 的 SPIR-V 改动，并且需要底层设备驱动支持 Vulkan 1.3 以及 libclc 支持。Apple M4、AMD Radeon W6400、Intel Arc B570 和 NVIDIA GeForce GTX 1650 GPU 已在该 Vulkan 后端上完成测试。该后端足以在所有上述 GPU 上运行 HIP 单元测试套件。此外，HeCBench HIP 基准测试等也能在该后端上运行，但仍存在一些已知的性能差距和缺陷。\n\n对那些对以跨厂商、跨平台方式在 Vulkan API 之上运行 HIP 软件的前景感兴趣的人，可以在 chipStar 1.4 的公告中了解更多关于该 Vulkan 后端的信息。"
+  },
+  "a642263b40f2bca98bddd271706d87d0": {
+    "id": "a642263b40f2bca98bddd271706d87d0",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/wireshark-5-0-packet-analyzer-released-with-process-aware-packet-capturing/",
+    "title_en": "Wireshark 5.0 Packet Analyzer Released with Process-Aware Packet Capturing",
+    "summary_en": "Wireshark 5.0 introduces process-aware packet capturing, helping users associate network traffic with applications and improve network troubleshooting.\nThe post Wireshark 5.0 Packet Analyzer Released with Process-Aware Packet Capturing appeared first on Linux Today.",
+    "pub_date": "Tue, 15 Dec 2026 08:31:30 +0000",
+    "title_zh": "Wireshark 5.0 数据包分析器发布，支持进程感知的数据包捕获",
+    "summary_zh": "Wireshark 5.0 正式发布，新增进程感知的数据包捕获功能，可将网络流量与应用程序关联起来，帮助用户更高效地排查网络问题。",
+    "fulltext_zh": "Wireshark 5.0 引入了进程感知的数据包捕获功能，帮助用户将网络流量与应用程序关联起来，并改进网络故障排查。\n\n文章《Wireshark 5.0 数据包分析器发布，支持进程感知的数据包捕获》最先出现在 Linux Today 上。"
+  },
+  "1e4f7581636df02a2605e596e920f6b4": {
+    "id": "1e4f7581636df02a2605e596e920f6b4",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/how-linux-ended-up-with-tux-the-penguin-as-its-mascot/",
+    "title_en": "How Linux Ended up with Tux the Penguin as its Mascot",
+    "summary_en": "Discover how Tux the Penguin became the Linux mascot, from Linus Torvalds' fondness for penguins to Larry Ewing's iconic design.\nThe post How Linux Ended up with Tux the Penguin as its Mascot appeared first on Linux Today.",
+    "pub_date": "Tue, 15 Dec 2026 08:29:17 +0000",
+    "title_zh": "Linux如何选定企鹅Tux作为吉祥物",
+    "summary_zh": "本文讲述了Linux吉祥物企鹅Tux的由来：从Linus Torvalds对企鹅的喜爱，到Larry Ewing创作出这一标志性设计的过程。",
+    "fulltext_zh": "了解企鹅Tux如何成为Linux吉祥物，从Linus Torvalds对企鹅的喜爱到Larry Ewing的标志性设计。\n\n这篇文章《Linux如何选定企鹅Tux作为吉祥物》最初发布于Linux Today。"
+  },
+  "065f3ab76fba50168836682518ee8930": {
+    "id": "065f3ab76fba50168836682518ee8930",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/epic-games-brings-fortnite-to-linux-with-easy-anti-cheat-via-proton/",
+    "title_en": "Epic Games Brings Fortnite to Linux with Easy Anti-Cheat via Proton",
+    "summary_en": "Epic Games brings Fortnite to Linux through Proton and Easy Anti-Cheat support, expanding gaming accessibility for Linux users.\nThe post Epic Games Brings Fortnite to Linux with Easy Anti-Cheat via Proton appeared first on Linux Today.",
+    "pub_date": "Tue, 15 Dec 2026 08:24:15 +0000",
+    "title_zh": "Epic Games通过Proton和Easy Anti-Cheat将《堡垒之夜》带到Linux平台",
+    "summary_zh": "Epic Games宣布通过Proton和Easy Anti-Cheat支持，将《堡垒之夜》引入Linux平台，进一步扩大Linux用户的游戏可及性。",
+    "fulltext_zh": "Epic Games通过Proton和Easy Anti-Cheat支持，将《堡垒之夜》带到Linux平台，扩大了Linux用户的游戏可及性。\n\n该文章《Epic Games通过Proton和Easy Anti-Cheat将〈堡垒之夜〉带到Linux平台》最初发布于Linux Today。"
+  },
+  "6e5d3283bc856d184aa93dcc310a752a": {
+    "id": "6e5d3283bc856d184aa93dcc310a752a",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/mocaccinoos-26-12-released-with-cosmic-1-12-grub-2-16-mesa-26-3-and-more/",
+    "title_en": "MocaccinoOS 26.12 Released with COSMIC 1.12, GRUB 2.16, Mesa 26.3, and More",
+    "summary_en": "MocaccinoOS 26.12 introduces COSMIC 1.12, GRUB 2.16, and Mesa 26.3, bringing desktop, bootloader, and graphics updates.\nThe post MocaccinoOS 26.12 Released with COSMIC 1.12, GRUB 2.16, Mesa 26.3, and More appeared first on Linux Today.",
+    "pub_date": "Tue, 15 Dec 2026 08:22:12 +0000",
+    "title_zh": "MocaccinoOS 26.12 发布，搭载 COSMIC 1.12、GRUB 2.16、Mesa 26.3 等更新",
+    "summary_zh": "MocaccinoOS 26.12 正式发布，本次更新带来 COSMIC 1.12 桌面环境、GRUB 2.16 引导加载程序以及 Mesa 26.3 图形驱动，涵盖桌面、引导和图形方面的多项改进。",
+    "fulltext_zh": "MocaccinoOS 26.12 引入了 COSMIC 1.12、GRUB 2.16 和 Mesa 26.3，带来桌面、引导加载程序及图形方面的更新。\n\n该文章《MocaccinoOS 26.12 发布，搭载 COSMIC 1.12、GRUB 2.16、Mesa 26.3 等更新》最初发表于 Linux Today。"
+  },
+  "f893cc09d6e2cbb1716c8fc867aa51ba": {
+    "id": "f893cc09d6e2cbb1716c8fc867aa51ba",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/firefox-161-0-1-fixes-severe-memory-leak-on-kde-plasma-wayland-with-amd-gpus/",
+    "title_en": "Firefox 161.0.1 Fixes Severe Memory Leak on KDE Plasma/Wayland with AMD GPUs",
+    "summary_en": "Firefox 161.0.1 fixes a severe memory leak affecting KDE Plasma users running Wayland with AMD GPUs, improving browser stability.\nThe post Firefox 161.0.1 Fixes Severe Memory Leak on KDE Plasma/Wayland with AMD GPUs appeared first on Linux Today.",
+    "pub_date": "Tue, 15 Dec 2026 08:17:09 +0000",
+    "title_zh": "Firefox 161.0.1 修复 KDE Plasma/Wayland 环境下 AMD GPU 的严重内存泄漏问题",
+    "summary_zh": "Firefox 161.0.1 版本发布，修复了在 KDE Plasma 桌面环境、Wayland 显示协议下使用 AMD GPU 时出现的严重内存泄漏问题，提升了浏览器的稳定性。",
+    "fulltext_zh": "Firefox 161.0.1 修复了一个影响 KDE Plasma 用户的严重内存泄漏问题，这些用户在使用 Wayland 并搭配 AMD GPU，此次修复提升了浏览器的稳定性。\n\n文章《Firefox 161.0.1 修复 KDE Plasma/Wayland 环境下 AMD GPU 的严重内存泄漏问题》最初发布于 Linux Today。"
   }
 }
