@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux 7.5 将迎来众多令人兴奋的特性：AMD RDNA5、Intel GPU D 系列默认启用、AI 代理技能 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月17日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>Linux 7.5 将迎来众多令人兴奋的特性：AMD RDNA5、Intel GPU D 系列默认启用、AI 代理技能</h1>
+
+  <div class="article-summary">Linux 7.5 内核预计将带来多项重要更新，包括 AMD RDNA5/GFX13 初步支持、Intel GPU D 系列“Crescent Island”默认启用、内核内 QUIC 实现、Apple M4 Pro/Max 与 M5 硬件初步支持、AI 代理技能文档、libcrypto AES-GCM 性能优化、RAID5/6 改进、FAT32 性能提升以及 BIG TCP 隧道支持等。合并窗口预计在 Linux 7.4 发布后开启，稳定版或于 2 月底推出。</div>
+
+  <div class="article-body"><p>Linux 7.5 将迎来众多令人兴奋的特性：AMD RDNA5、Intel GPU D 系列默认启用、AI 代理技能 - Phoronix</p><p>Linux 7.5 将迎来众多令人兴奋的特性：AMD RDNA5、Intel GPU D 系列默认启用、AI 代理技能</p><p>发布于 2026 年 12 月 16 日 20:58 EST。</p><p>Linux 7.4 拥有许多令人兴奋的特性/变更，如果没有最后一刻的顾虑，应该会在本周末作为稳定版发布。按照典型的内核开发节奏，Linux 7.5 将更加令人兴奋。以下是预计将提交给 Linux 7.5 合并窗口的部分内容预览。</p><p>作为对已排队在不同“-next”分支中、或在少数情况下已在合并窗口开启前提前提交的早期拉取请求的预览，下面是我关注到的 Linux 7.5 部分变更。Linus Torvalds 总能找到反对的理由，或最后一刻提出代码方面的顾虑，但以下是预计将提交给 Linux 7.5 内核的部分内容：</p><p>已在合并窗口前提交，用于更好地指导 AI 代理/LLM 完成各种内核开发任务。</p><p>内核内 QUIC 实现</p><p>对 Apple M4 Pro/Max 和 M5 MacBook Air/Pro 硬件的初步支持，但在主线内核上尚不可供终端用户使用。</p><p>对 Tenstorrent Atlantis 平台的初步支持</p><p>AMD 在 AMDGPU 和 AMDKFD 驱动中启用了 RDNA5/GFX13，初始 RDNA5 代码现已就位，但预计后续内核周期还会有更多内容。</p><p>更多 AMD Ryzen AI NPU AIE4 支持</p><p>Intel GPU D 系列“Crescent Island”现已被认为稳定，默认启用。</p><p>配备 Xe3P 显卡的 Intel Nova Lake P 默认启用，驱动支持现已稳定。</p><p>Intel USB4STREAM 技术的新特性，相当巧妙。</p><p>更多加速 Linux 内核构建过程的补丁</p><p>将内核内 Zlib 代码从 1990 年代末更新</p><p>TPM 代码正在为后量子密码学做准备</p><p>默认禁用驱动覆盖，以帮助减少 AI/LLM 产生的错误报告噪音。</p><p>RAID5 和 RAID6 软件 RAID 性能改进</p><p>其他 RAID6 改进</p><p>更快的 FAT32 性能</p><p>libcrypto 中的 AES-GCM 实现将获得优化的 AES-NI、AVX2 和 AVX-512 版本，从现有 Crypto API 代码复制而来。这反过来为现代 Intel 和 AMD CPU 上的 libcrypto AES-GCM 用户带来显著的性能提升。</p><p>SHA-512 的 AVX2 优化</p><p>在 AVX-512 CPU 上对 ChaCha 的重大改进，加密方面也是如此。</p><p>IP 隧道的 BIG TCP 数据包，有助于提高吞吐量。</p><p>Raspberry Pi 4 网络支持巨型帧，以更大的 MTU 提供更好的性能。</p><p>AMD Pensando NIC 的温度/电压/功耗监控</p><p>恢复分布式复制块设备代码，并使其与 DRBD v9 保持一致。</p><p>Nouveau 驱动中的 NVIDIA GB11B 支持</p><p>在 Nova 和 Nouveau 驱动之间轻松切换，用于开源 NVIDIA 显卡支持。</p><p>Adreno 753 和 Adreno 829 GPU 支持</p><p>Linux 7.5 的新 Glanda GPU 驱动</p><p>Intel 的 CPU 温度驱动有了维护者</p><p>在 Linux 上控制 Razer PWM 风扇控制器</p><p>KVM 虚拟化的线性地址空间分离支持</p><p>KVM 客户机支持 AMD 最新 CPU 的增强 SMT 保护（ESMTP）能力。</p><p>HFS 和 HFS+ 可以处理 2040 年之后的时间戳</p><p>对 Mil-V Titan UltraRISC DP1000 板的支持</p><p>阻止 /proc/kcore 访问以提高安全性</p><p>更多 ASRock 和 ASUS 主板的传感器监控</p><p>hwpoison-panic 工具预计将被添加到内核源码树中。</p><p>如果 Linux 7.4 按时发布，Linux 7.5 的合并窗口有望在周一开启。这个为期两周的过程将贯穿假期。如果一切顺利，Linux 7.5 稳定版可能会在 2 月底左右发布。</p><p>Linux 7.5 的加密库将通过 AES-NI、AVX2、AVX-512 获得更好的 AES-GCM 性能</p><p>Linux 7.4 是 AMD 用户的绝佳圣诞礼物：HDMI 2.1、PerfOpt 等</p><p>为 Linux DRM Dri 提议通用“gpu_type”</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Linux-7.5-Feature-Preview" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

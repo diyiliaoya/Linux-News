@@ -26442,5 +26442,170 @@
     "title_zh": "Firefox 161.0.1 修复 KDE Plasma/Wayland 环境下 AMD GPU 的严重内存泄漏问题",
     "summary_zh": "Firefox 161.0.1 版本发布，修复了在 KDE Plasma 桌面环境、Wayland 显示协议下使用 AMD GPU 时出现的严重内存泄漏问题，提升了浏览器的稳定性。",
     "fulltext_zh": "Firefox 161.0.1 修复了一个影响 KDE Plasma 用户的严重内存泄漏问题，这些用户在使用 Wayland 并搭配 AMD GPU，此次修复提升了浏览器的稳定性。\n\n文章《Firefox 161.0.1 修复 KDE Plasma/Wayland 环境下 AMD GPU 的严重内存泄漏问题》最初发布于 Linux Today。"
+  },
+  "d3b724a921fa7937b0dea1893f0f8825": {
+    "id": "d3b724a921fa7937b0dea1893f0f8825",
+    "source": "OMG! Ubuntu",
+    "url": "https://www.omgubuntu.co.uk/2026/12/polo-mate-wayland-compositor-official-github",
+    "title_en": "Polo, a Wayland compositor for MATE, moves to the official GitHub",
+    "summary_en": "Polo, a community-built Wayland compositor for the MATE desktop, is now being developed under the MATE umbrella. Created by Kerem Söke, Polo wants to keep MATE under Wayland working as &#8216;closely as possible&#8217; to how it does on X11. This avoids duct-taping add-ons and compromises to force things to semi-work through compositors like Wayfire et al. This week, the Polo source code moved from the developer&#8217;s personal GitHub to the official MATE GitHub. It now sits alongside the GPL 2",
+    "pub_date": "Wed, 16 Dec 2026 17:16:41 +0000",
+    "title_zh": "Polo：MATE 的 Wayland 合成器迁移至官方 GitHub",
+    "summary_zh": "社区构建的 MATE 桌面 Wayland 合成器 Polo 已从开发者个人 GitHub 迁移至 MATE 官方 GitHub 仓库。该项目旨在让 MATE 在 Wayland 下的体验尽可能接近 X11，新增了热角、窗口切换器指针交互、每工作区壁纸、分数缩放、虚拟终端切换和截图等功能。迁移不意味着放弃 X11 支持，但将便于发行版打包维护。",
+    "fulltext_zh": "Polo：MATE 的 Wayland 合成器迁移至官方 GitHub - OMG! Ubuntu\n\n社区构建的 MATE 桌面 Wayland 合成器 Polo，现已在 MATE 旗下进行开发。\n\n该项目由 Kerem Söke 创建，希望让 MATE 在 Wayland 下的运行方式“尽可能接近”其在 X11 下的表现。这样可以避免通过拼凑附加组件和妥协方案，强行让其在类似合成器上半正常工作。\n\n源代码已从开发者的个人 GitHub 迁移至 MATE 官方 GitHub。它现在与其他核心 MATE 桌面组件的 GPL 2.0 许可仓库并列。\n\n在追求与现状对等的过程中，Polo 获得了更多功能（当然还有错误修复和优化）。其中包括：\n\n热角和边缘\n窗口切换器指针交互\n每工作区和显示器的壁纸\nMATE 输出和输入设备协议支持\nwp_fractional_scale_v1\n虚拟终端切换\n屏幕、窗口和区域截图\n\n可用于启用效果、调整设置以及配置窗口管理行为。\n\n让 MATE 融入 Wayland\n\n任何担心迁移至官方仓库意味着 X11/Xorg 支持终结或强制切换到 Wayland 的 MATE 用户都无需担心：没有任何迹象表明会如此。\n\n但作为 MATE 官方基础设施的一部分，发行版维护者和打包者可能更容易在其仓库中与 MATE 一起构建和提供 Polo。\n\n随着越来越多的软件依赖 Wayland，MATE 能够满足所有想要使用它的用户（包括那些希望以某种方式登录并在 Wayland 上运行 MATE 桌面的用户）是明智的（可以说是务实的）。"
+  },
+  "c74b56e0069665753178b9eb146aebb6": {
+    "id": "c74b56e0069665753178b9eb146aebb6",
+    "source": "DistroWatch",
+    "url": "https://distrowatch.com/13075",
+    "title_en": "Distribution Release: CAINE 15.0",
+    "summary_en": "The DistroWatch news feed is brought to you by TUXEDO COMPUTERS.  Nanni Bassetti has announced the release of CAINE 15.0, a major update of the project's Ubuntu-based Linux distribution with a collection of tools for forensic analysis and incident response. Version 15.0 is based on the long-term supported Ubuntu 26.04: \"What's new in CAINE 15.0 'Lumen'? Based on Ubuntu....",
+    "pub_date": "",
+    "title_zh": "发行版发布：CAINE 15.0",
+    "summary_zh": "CAINE 15.0 正式发布，这是一个基于 Ubuntu 的数字取证与事件响应 Linux 发行版。新版本基于 Ubuntu 26.04 LTS 和 Linux 内核 7.0，采用 MATE 桌面，支持 UEFI、安全启动和传统 BIOS。所有磁盘默认只读，取证工具菜单重新分类，新增中英双语工具指南，并预装 RepertIA 3.0.7。",
+    "fulltext_zh": "Nanni Bassetti 宣布发布 CAINE 15.0，这是该项目基于 Ubuntu 的 Linux 发行版的一次重大更新，该发行版集成了用于取证分析和事件响应的工具集。15.0 版本基于长期支持的 Ubuntu 26.04：\n\n“CAINE 15.0 'Lumen' 有哪些新特性？基于 Ubuntu 26.04 LTS、Linux 内核 7.0、MATE 桌面、64 位；支持 UEFI、带安全启动的 UEFI 以及传统 BIOS 启动，并更新了已签名的引导加载程序（shim 和 GRUB）；每块磁盘均为只读；桌面启动时所有块设备均设为只读，之后连接的磁盘一经出现即被阻止——仅在需要写入时使用 UnBlock 解锁磁盘；证据上的交换分区在 live 系统中永不激活；全新外观——单一开始菜单、深色主题和新图标；取证工具菜单按子菜单组织——分析、数据库、磁盘、哈希、恶意软件、内存取证、移动取证、网络取证、OSINT、时间线；桌面上的‘信息与指南’——提供英文和意大利文的取证工具菜单中每个工具的指南，附有截图和命令示例，也可在本网站阅读；已安装 RepertIA 3.0.7 并置于桌面；从 USB 闪存盘启动更快，且仍可启动到内存（toram）；SSH 服务器默认关闭。”\n\n包含变更列表的发布公告可在该发行版的网站上获取。\n\n近期相关新闻与发布\n发行版发布：CAINE 15.0\n发行版发布：CAINE 11.0\n发行版发布：CAINE 10.0\n发行版发布：CAINE 9.0\n发行版发布：CAINE 8.0\n发行版发布：CAINE 7.0\n\nCAINE（Computer Aided INvestigative Environment，计算机辅助调查环境）是一个基于 Ubuntu 的 GNU/Linux live 发行版，作为数字取证项目而创建。它提供完整的取证环境，旨在将现有软件工具作为软件模块进行集成，并提供友好的……"
+  },
+  "0ec5dce5f3637cb4c471cb79f03147c3": {
+    "id": "0ec5dce5f3637cb4c471cb79f03147c3",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Linux-7.5-Feature-Preview",
+    "title_en": "Linux 7.5 To See Many Exciting Features: AMD RDNA5, Intel GPU D Series Default, AI Agent Skills",
+    "summary_en": "While Linux 7.4 has many exciting features/changes and should be released as stable this coming weekend if no last minute concerns, Linux 7.5 is set to be even more exciting in typical kernel development fashion. Here is a preview of some material that is expected to be submitted for the Linux 7.5 merge window...",
+    "pub_date": "Wed, 16 Dec 2026 20:58:21 -0500",
+    "title_zh": "Linux 7.5 将迎来众多令人兴奋的特性：AMD RDNA5、Intel GPU D 系列默认启用、AI 代理技能",
+    "summary_zh": "Linux 7.5 内核预计将带来多项重要更新，包括 AMD RDNA5/GFX13 初步支持、Intel GPU D 系列“Crescent Island”默认启用、内核内 QUIC 实现、Apple M4 Pro/Max 与 M5 硬件初步支持、AI 代理技能文档、libcrypto AES-GCM 性能优化、RAID5/6 改进、FAT32 性能提升以及 BIG TCP 隧道支持等。合并窗口预计在 Linux 7.4 发布后开启，稳定版或于 2 月底推出。",
+    "fulltext_zh": "Linux 7.5 将迎来众多令人兴奋的特性：AMD RDNA5、Intel GPU D 系列默认启用、AI 代理技能 - Phoronix\n\nLinux 7.5 将迎来众多令人兴奋的特性：AMD RDNA5、Intel GPU D 系列默认启用、AI 代理技能\n发布于 2026 年 12 月 16 日 20:58 EST。\n\nLinux 7.4 拥有许多令人兴奋的特性/变更，如果没有最后一刻的顾虑，应该会在本周末作为稳定版发布。按照典型的内核开发节奏，Linux 7.5 将更加令人兴奋。以下是预计将提交给 Linux 7.5 合并窗口的部分内容预览。\n\n作为对已排队在不同“-next”分支中、或在少数情况下已在合并窗口开启前提前提交的早期拉取请求的预览，下面是我关注到的 Linux 7.5 部分变更。Linus Torvalds 总能找到反对的理由，或最后一刻提出代码方面的顾虑，但以下是预计将提交给 Linux 7.5 内核的部分内容：\n\n已在合并窗口前提交，用于更好地指导 AI 代理/LLM 完成各种内核开发任务。\n\n内核内 QUIC 实现\n\n对 Apple M4 Pro/Max 和 M5 MacBook Air/Pro 硬件的初步支持，但在主线内核上尚不可供终端用户使用。\n\n对 Tenstorrent Atlantis 平台的初步支持\n\nAMD 在 AMDGPU 和 AMDKFD 驱动中启用了 RDNA5/GFX13，初始 RDNA5 代码现已就位，但预计后续内核周期还会有更多内容。\n\n更多 AMD Ryzen AI NPU AIE4 支持\n\nIntel GPU D 系列“Crescent Island”现已被认为稳定，默认启用。\n\n配备 Xe3P 显卡的 Intel Nova Lake P 默认启用，驱动支持现已稳定。\n\nIntel USB4STREAM 技术的新特性，相当巧妙。\n\n更多加速 Linux 内核构建过程的补丁\n\n将内核内 Zlib 代码从 1990 年代末更新\n\nTPM 代码正在为后量子密码学做准备\n\n默认禁用驱动覆盖，以帮助减少 AI/LLM 产生的错误报告噪音。\n\nRAID5 和 RAID6 软件 RAID 性能改进\n\n其他 RAID6 改进\n\n更快的 FAT32 性能\n\nlibcrypto 中的 AES-GCM 实现将获得优化的 AES-NI、AVX2 和 AVX-512 版本，从现有 Crypto API 代码复制而来。这反过来为现代 Intel 和 AMD CPU 上的 libcrypto AES-GCM 用户带来显著的性能提升。\n\nSHA-512 的 AVX2 优化\n\n在 AVX-512 CPU 上对 ChaCha 的重大改进，加密方面也是如此。\n\nIP 隧道的 BIG TCP 数据包，有助于提高吞吐量。\n\nRaspberry Pi 4 网络支持巨型帧，以更大的 MTU 提供更好的性能。\n\nAMD Pensando NIC 的温度/电压/功耗监控\n\n恢复分布式复制块设备代码，并使其与 DRBD v9 保持一致。\n\nNouveau 驱动中的 NVIDIA GB11B 支持\n\n在 Nova 和 Nouveau 驱动之间轻松切换，用于开源 NVIDIA 显卡支持。\n\nAdreno 753 和 Adreno 829 GPU 支持\n\nLinux 7.5 的新 Glanda GPU 驱动\n\nIntel 的 CPU 温度驱动有了维护者\n\n在 Linux 上控制 Razer PWM 风扇控制器\n\nKVM 虚拟化的线性地址空间分离支持\n\nKVM 客户机支持 AMD 最新 CPU 的增强 SMT 保护（ESMTP）能力。\n\nHFS 和 HFS+ 可以处理 2040 年之后的时间戳\n\n对 Mil-V Titan UltraRISC DP1000 板的支持\n\n阻止 /proc/kcore 访问以提高安全性\n\n更多 ASRock 和 ASUS 主板的传感器监控\n\nhwpoison-panic 工具预计将被添加到内核源码树中。\n\n如果 Linux 7.4 按时发布，Linux 7.5 的合并窗口有望在周一开启。这个为期两周的过程将贯穿假期。如果一切顺利，Linux 7.5 稳定版可能会在 2 月底左右发布。\n\nLinux 7.5 的加密库将通过 AES-NI、AVX2、AVX-512 获得更好的 AES-GCM 性能\n\nLinux 7.4 是 AMD 用户的绝佳圣诞礼物：HDMI 2.1、PerfOpt 等\n\n为 Linux DRM Dri 提议通用“gpu_type”"
+  },
+  "81d9f1d992eb1b445df2f4590c6c9d48": {
+    "id": "81d9f1d992eb1b445df2f4590c6c9d48",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Linux-Faster-Program-Loading",
+    "title_en": "Linux Program Loading 2.7x To 11x Faster With Experimental Research",
+    "summary_en": "Rui Ueyama, the lead developer of the high speed Mold linker and before that known for his work on LLVM's LLD, along with University of Tokyo researcher Takahiro Shinagawa have been exploring faster program loading on Linux. The results of this work are mighty impressive with 2.7x to 11x faster program loading on Linux...",
+    "pub_date": "Wed, 16 Dec 2026 19:33:41 -0500",
+    "title_zh": "实验性研究使Linux程序加载速度提升2.7倍至11倍",
+    "summary_zh": "高速Mold链接器首席开发者Rui Ueyama与东京大学研究员Takahiro Shinagawa合作研究Linux程序加载优化，通过改进链接器、加载器和内核的协作方式，使FFmpeg、Clang、LibreOffice等12个程序的加载速度提升2.7倍至11倍。该方案扩展ELF格式，兼容ASLR，且生成的文件仍可在未修改的Linux系统上加载。",
+    "fulltext_zh": "Linux程序加载速度提升2.7倍至11倍——实验性研究\n2026年12月16日 美国东部时间下午07:33。\n\n高速Mold链接器的首席开发者Rui Ueyama（此前曾参与LLVM的LLD工作）与东京大学研究员Takahiro Shinagawa一直在探索如何加快Linux上的程序加载速度。这项工作的成果令人印象深刻：Linux程序加载速度提升了2.7倍至11倍。\n\n他们的研究带来了显著的改进，缩短了Clang、Rustc、Node.js、GIMP、Okular、Octave、Wireshark、LibreOffice、Inkscape、FFmpeg、MPV和Blender等程序的加载时间。其他大型程序也将受益，这只是他们研究中探索的部分程序：\n\n改进来自链接器、加载器以及内核与被加载程序之间的交互。他们的摘要解释道：\n\n“如果程序依赖许多或大型共享库，那么在Linux上加载程序会很慢。即使所有文件都在页面缓存中，某些程序也需要100毫秒或更长时间才能到达main函数。造成这种缓慢的主要原因是加载器在启动时做了太多工作。它在程序运行之前串行地构建进程的完整内存映像，而进程通常只使用该映像的一小部分。\n\n我们通过改变链接器、加载器和内核分担工作的方式来加速加载。首先，链接器记录每个导入符号由哪个库定义，这样加载器就不必再搜索它。其次，链接器以一种内核可以应用的形式存储重定位信息，内核在页面首次被访问时应用这些重定位。第三，加载器用多个线程完成剩余工作，即映射文件和解析符号。对于前两项，我们以兼容的方式扩展了ELF，因此我们的链接器生成的文件仍可在未修改的Linux系统上加载，只是没有加速效果。与预链接不同，我们的设计与ASLR兼容。\n\n使用我们的原型，包括FFmpeg、Clang和LibreOffice在内的十二个程序加载速度提升了2.7倍至11倍。例如，FFmpeg到达main函数的时间从104毫秒缩短到20毫秒。当这些程序立即从main函数返回时，它们退出时的私有脏内存也减少了26%至76%，因为重定位只应用于程序实际访问的页面。”\n\n对该研究感兴趣的人可以在 阅读论文。希望这能发展成为一种可被链接器、加载器和Linux内核采用的解决方案，以便在2027年加快大型程序的加载速度。\n\nchipStar 1.4为运行AMD HIP程序带来实验性Vulkan后端\nZed编辑器拆分出其GPUI Rust UI框架\nBald：一款声称“世界最快链接器”的新链接器\nx86-simd-sort 8.0确保AVX2回退并修复编译器问题\nRustls 0.23.47发布，带来又一个安全修复\nGit 2.98-rc0发布，接近期待已久的Git 3.0\n\nMichael Larabel是Phoronix.com的主要作者，于2004年创立该网站，专注于丰富Linux硬件体验。Michael已撰写超过20,000篇文章，涵盖Linux硬件支持、Linux性能、图形驱动等主题。Michael还是Phoronix Test Suite、Phoromatic和OpenBenchmarking.org自动化基准测试软件的首席开发者。可通过 关注他。\n\nOracle VirtualBox似乎已走到尽头\nLinus Torvalds呼吁对荒谬、愚蠢和垃圾文件/目录名设置长度限制\nLinux 7.4-rc7发布——Torvalds：“这个季节就忽略那些LLM噪音吧”\nsystemd收紧规则，使机器无法劫持或遮蔽全局DNS命名空间中的名称\nPureDarwin 2026.12发布——8年来首个版本，基于Apple开源代码构建\nZed编辑器拆分出其GPUI Rust UI框架\nBcachefs现已“100% Rust”，从C语言转换完成\nGodot 4.8继续推进这一领先的开源游戏引擎\n在享受无广告浏览的同时，\nSi"
+  },
+  "64e7a2a59e16ddfdc6da0d533808f47c": {
+    "id": "64e7a2a59e16ddfdc6da0d533808f47c",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/AMD-GFX6-RADV-Sparse",
+    "title_en": "RADV Vulkan Driver Sees Fixes For Sparse Support On GCN 1.0 GPUs",
+    "summary_en": "Last Christmas was the exciting change for Linux 6.19 that moved GCN 1.0/1.1 GPUs from the legacy Radeon driver to AMDGPU driver by default and in turn delivering better performance and also allowing RADV Vulkan support to work. This Christmas, Timur Kristóf of Valve's Linux graphics team has another special present for those still relying on the GFX6 / GCN 1.0 era graphics cards on Linux...",
+    "pub_date": "Wed, 16 Dec 2026 14:14:22 -0500",
+    "title_zh": "RADV Vulkan 驱动针对 GCN 1.0 GPU 的稀疏支持获得修复",
+    "summary_zh": "Valve 的 Timur Kristóf 为 GFX6（GCN 1.0）GPU 的 Vulkan 稀疏支持合并了多项修复，并同时修复了较新的 AMD Fiji（GFX8）GPU。修复后，GFX6 独立 GPU 的稀疏支持已足够完善，可默认启用。相关改动已进入 Mesa 27.0，预计于第一季度中期稳定发布。稀疏支持可用于虚拟纹理/流式传输、减少显存碎片，并被 DXVK 和 VKD3D-Proton 使用。",
+    "fulltext_zh": "RADV Vulkan 驱动针对 GCN 1.0 GPU 的稀疏支持获得修复\n2026年12月16日 下午02:14 EST 发布。\n\n去年圣诞节，Linux 6.19 迎来了一项令人兴奋的改动：默认将 GCN 1.0/1.1 GPU 从旧版 Radeon 驱动迁移到 AMDGPU 驱动，从而带来更好的性能，并使 RADV Vulkan 支持得以工作。今年圣诞节，Valve Linux 图形团队的 Timur Kristóf 为那些仍在 Linux 上使用 GFX6 / GCN 1.0 时代显卡的用户带来了另一份特别的礼物。\n\nTimur Kristóf 今天为 GFX6（GCN 1.0）图形处理器的 Vulkan 稀疏支持合并了多项修复。较新的 AMD Fiji（GFX8）GPU 的稀疏支持也获得了修复。\n\n借助这些修复，GFX6 GPU 上的 Vulkan 稀疏支持已运行得足够好，可以为独立 GPU 默认启用该支持。所有感兴趣的细节现已包含在 Mesa 27.0 中，该版本预计于第一季度中期稳定发布。\n\nVulkan 中的稀疏支持可用于虚拟纹理/流式传输、减少显存碎片，也被 DXVK 和 VKD3D-Proton 等使用。很高兴看到 Valve 的 Timur Kristóf 为改善旧版 Radeon 的 Linux 游戏体验而做出的所有这些 GCN 1.0（通常也包括 GCN 1.1）改进。\n\nRADV 通过几行代码为 VirtIO 使用带来不错的性能提升\nRADV 驱动为 Mesa 27.0 带来又一项小幅光线追踪优化\nAMD 开始为 RDNA5 GPU 在 Linux 下引入新的“NVE”神经视频引擎\nRADV 驱动在 GCN 1.0 GPU 的计算队列方面现已状态良好\nAMD 在 Mesa Linux 驱动中启用更多 GFX13 支持，揭示更多 RDNA5 细节\nAMD Linux 图形驱动为“这是 APU 吗？”准备了一个简单答案\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持现状、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他\n\nOracle VirtualBox 显然已走到尽头\nLinus Torvalds 呼吁对疯狂、愚蠢和垃圾的文件/目录名设置大小限制\nLinux 7.4-rc7 发布——Torvalds：“这个季节就忽略那些 LLM 噪音吧”\nSystemd 收紧规则，使机器无法劫持或遮蔽全局 DNS 命名空间中的名称\nPureDarwin 2026.12 发布——8 年来首个版本，基于 Apple 开源代码构建\nZed 编辑器拆分出其 GPUI Rust UI 框架\nBcachefs 现已“100% Rust”，从 C 的转换已完成\nGodot 4.8 继续推进这一领先的开源游戏引擎\n\n同时享有无广告浏览、\n单页文章视图\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "57fe486ac4cbe71417c0470fdf714d3d": {
+    "id": "57fe486ac4cbe71417c0470fdf714d3d",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/X.Org-Server-26.1",
+    "title_en": "X.Org Server 26.1 Released As First Major Version In Five Years",
+    "summary_en": "For devoted X11 fans, following today's XWayland 26.1 release, there is now X.Org Server 26.1 as the first major release of the xorg-server in five years...",
+    "pub_date": "Wed, 16 Dec 2026 12:52:24 -0500",
+    "title_zh": "X.Org Server 26.1 发布：五年来首个主要版本",
+    "summary_zh": "X.Org Server 26.1 正式发布，这是该服务器五年来的首个主要版本。该版本全面转向 Meson 构建系统，弃用 Autoconf/Automake，移除字节交换客户端等旧功能并加强安全加固，同时新增 DPMSInfoNotify 事件支持、BSD 的 DRM 平台、Xvfb 多 CRTC 与最多 13 个鼠标按键支持，并改进测试覆盖。",
+    "fulltext_zh": "X.Org Server 26.1 发布：五年来首个主要版本\n2026年12月16日 下午12:52 EST。\n\n对于忠实的 X11 粉丝来说，在今天的发布之后，X.Org Server 26.1 现已推出，这是 xorg-server 五年来的首个主要版本。\n\nOracle 的 Alan Coopersmith 负责监督 Solaris 上的 X11 栈及其他组件，他一直主导推动 xorg-server 26.1 的发布工作。此次 X.Org Server 26.1 发布之前，许多其他 X.Org 组件也已发布了维护版本。\n\nX.Org Server 26.1 的发布酝酿已久，这一新版本几乎筹划了一整年。此前他们清理了现有的 Git 分支并整合了许多修复。26.1 的候选版本于八月开始，如今恰逢假期前夕，稳定的 xorg-server 26.1 版本正式发布。\n\nX.Org Server 26.1 全面转向 Meson，弃用了旧的 Autoconf/Automake 构建系统支持。X.Org Server 26.1 还移除了一些旧功能，例如字节交换客户端支持。此外还以增强安全性的名义进行了其他加固。\n\n这一期待已久的 X.Org Server 更新还支持 DPMS 1.2 规范中的 DPMSInfoNotify 事件，为 BSD 添加了 DRM 平台，将默认的非 root 用户日志文件移至遵循规范的路径，Xvfb 现在支持多个 CRTC，Xvfb 现在可处理最多 13 个鼠标按键，并且 X.Org Server 的测试覆盖也得到了改善。\n\n简短的 X.Org Server 26.1 发布公告可在相关页面找到。\n\nXWayland 26.1 发布，带来两年的改进\nxf86-input X.Org 驱动迎来多年来的首批新版本\nX.Org Server / XWayland 又有八个安全问题被公开\nX.Org XCB 联合创始人称赞 Wayland 的协议设计\nX.Org 库又有 17 个安全漏洞被公开\nX.Org Server 与 XWayland 中又发现十几个漏洞\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创办该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过相关渠道关注他。\n\nOracle VirtualBox 似乎已走到尽头\nLinus Torvalds 呼吁对荒谬、愚蠢和垃圾的文件/目录名设置长度限制\nLinux 7.4-rc7 发布——Torvalds：“这个季节就忽略那些 LLM 噪音吧”\nsystemd 收紧规则，使机器无法劫持或遮蔽全局 DNS 命名空间中的名称\nPureDarwin 2026.12 发布——八年来首个版本，基于 Apple 开源代码构建\nZed 编辑器拆分出其 GPUI Rust UI 框架\nBcachefs 现已“100% Rust”，从 C 的转换已完成\nGodot 4.8 持续推进这一领先的开源游戏引擎\n\n同时享有无广告浏览、单页文章视图\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "3b1f5a4749b7be03074ed279dc160f6a": {
+    "id": "3b1f5a4749b7be03074ed279dc160f6a",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Linux-7.5-AVX2-AVX512-Crypto",
+    "title_en": "Linux 7.5's Crypto Library To See Better AES-GCM Performance With AES-NI, AVX2, AVX-512",
+    "summary_en": "Google engineer Eric Biggers continues relentlessly optimizing the Linux kernel's cryptographic code for better performance on modern Intel and AMD processors. On top of other optimizations queued for the upcoming Linux 7.5 kernel, he also has some AES-GCM performance improvements on the way for the libcrypto library code for CPUs with AES-NI, AVX2, and/or AVX-512 support...",
+    "pub_date": "Wed, 16 Dec 2026 12:32:33 -0500",
+    "title_zh": "Linux 7.5 加密库将借助 AES-NI、AVX2、AVX-512 提升 AES-GCM 性能",
+    "summary_zh": "Linux 内核开发者 Eric Biggers 持续优化内核加密代码。针对即将到来的 Linux 7.5 内核，他将手写的 AES-GCM x86 汇编代码（支持 AES-NI、AVX2 和 AVX-512）移植到 lib/crypto 加密库中，作为传统 Crypto API 更快更简单的替代方案。基准测试显示，在 AMD Ryzen 9 9950X 上，libcrypto 的 AES-GCM 性能获得显著提升，包括 VAES+AVX2 优化路径和纯 AES-NI 路径。相关补丁已进入 Linux 7.5 开发周期。",
+    "fulltext_zh": "Linux 7.5 加密库将借助 AES-NI、AVX2、AVX-512 提升 AES-GCM 性能\n\n2026 年 12 月 16 日 12:32 PM EST 发布。\n\n[Eric Biggers] 持续不断地优化 Linux 内核的加密代码，以在现代 Intel 和 AMD 处理器上获得更好的性能。除了为即将到来的 Linux 7.5 内核排队的其他优化之外，他还为 libcrypto 库代码带来了一些 AES-GCM 性能改进，适用于支持 AES-NI、AVX2 和/或 AVX-512 的 CPU。\n\nBiggers 将一些现有的手写汇编代码移植到了 lib/crypto 中，作为内核加密库，这是内核传统 Crypto API 更快、更简单的替代方案。优化后的代码仍可通过 Crypto API 使用。针对 AES-NI、AVX2 和 AVX-512 的手工优化 AES-GCM x86 代码均已适配到 libcrypto，从而通过这一现代 Linux 内核加密 API 获得更快的性能。\n\n[基准测试] 展示了 libcrypto AES-GCM 在 AMD Ryzen 9 9950X 上的使用获得了非常好的改进：\n\n[基准测试] 还展示了 libcrypto AES-GCM 的 VAES+AVX2 优化代码路径取得了非常好的提升：\n\n而且即使仅使用 AES-NI，[基准测试] 也显示出不错的改进：\n\n这项工作已为即将到来的 Linux 7.5 周期做好准备，所有补丁目前都已暂存于 [待合并队列]。\n\n相关新闻：\nLinux 7.5 将迎来众多令人兴奋的特性：AMD RDNA5、Intel GPU D 系列默认启用、AI Agent Skills\nLinux 7.4 是 AMD 用户的绝佳圣诞礼物：HDMI 2.1、性能优化等\n为 Linux DRM 驱动提议通用 \"gpu_type\" 以区分 iGPU 与 dGPU\n批量条目释放为 Linux Zswap 性能带来非常好的改进\nNANA 提议进入 Linux：通过 waitid_batch() 将系统调用减少多达 128 倍\nLinux 7.4-rc7 发布——Torvalds：\"这个季节就忽略那些 LLM 噪音吧\"\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创办该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。\n\nOracle VirtualBox 似乎已走到尽头\nLinus Torvalds 呼吁对疯狂、愚蠢和垃圾文件/目录名设置长度限制\nLinux 7.4-rc7 发布——Torvalds：\"这个季节就忽略那些 LLM 噪音吧\"\nSystemd 收紧规则，使机器无法劫持或遮蔽全局 DNS 命名空间中的名称\nPureDarwin 2026.12 发布——8 年来首个版本，基于 Apple 开源代码构建\nZed 编辑器拆分出其 GPUI Rust UI 框架\nBcachefs 现已\"100% Rust\"，从 C 转换完成\nGodot 4.8 持续推进这一领先的开源游戏引擎"
+  },
+  "cbce434c9febe31c2762885d1a9a981c": {
+    "id": "cbce434c9febe31c2762885d1a9a981c",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/what-anthropic-nvidia-and-reflection-look-for-in-a-trustworthy-ai-model/",
+    "title_en": "What Anthropic, Nvidia, and Reflection Look for in a Trustworthy AI Model",
+    "summary_en": "Explore what Anthropic, Nvidia, and Reflection consider essential for trustworthy AI models, including safety, reliability, and responsible development.\nThe post What Anthropic, Nvidia, and Reflection Look for in a Trustworthy AI Model appeared first on Linux Today.",
+    "pub_date": "Wed, 16 Dec 2026 08:17:47 +0000",
+    "title_zh": "Anthropic、Nvidia 和 Reflection 在可信赖 AI 模型中看重什么",
+    "summary_zh": "本文探讨 Anthropic、Nvidia 和 Reflection 对可信赖 AI 模型的核心要求，涵盖安全性、可靠性以及负责任的开发实践，梳理了三家机构在评估 AI 模型可信度时的关键标准与共同关注点。",
+    "fulltext_zh": "探讨 Anthropic、Nvidia 和 Reflection 认为可信赖 AI 模型所必需的关键要素，包括安全性、可靠性以及负责任的开发。\n\n这篇文章《Anthropic、Nvidia 和 Reflection 在可信赖 AI 模型中看重什么》最初发布于 Linux Today。"
+  },
+  "79d602b8b66e51a95e6be165da0e5d47": {
+    "id": "79d602b8b66e51a95e6be165da0e5d47",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/wireguard-v2-in-the-works-with-post-quantum-cryptography/",
+    "title_en": "WireGuard v2 in the Works with Post-Quantum Cryptography",
+    "summary_en": "WireGuard v2 is in development with post-quantum cryptography, aiming to strengthen VPN security against future quantum computing threats.\nThe post WireGuard v2 in the Works with Post-Quantum Cryptography appeared first on Linux Today.",
+    "pub_date": "Wed, 16 Dec 2026 08:13:53 +0000",
+    "title_zh": "WireGuard v2 正在开发中，将引入后量子密码学",
+    "summary_zh": "WireGuard v2 正在开发中，将引入后量子密码学，旨在增强 VPN 安全性，以抵御未来的量子计算威胁。",
+    "fulltext_zh": "WireGuard v2 正在开发中，将引入后量子密码学，旨在增强 VPN 安全性，以抵御未来的量子计算威胁。\n\n文章《WireGuard v2 正在开发中，将引入后量子密码学》最初发布于 Linux Today。"
+  },
+  "f40336a02b535d157b539e0b2525bf14": {
+    "id": "f40336a02b535d157b539e0b2525bf14",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/collabora-and-ericsson-team-up-to-push-for-open-remote-offloading-standards/",
+    "title_en": "Collabora and Ericsson Team Up to Push for Open Remote Offloading Standards",
+    "summary_en": "Collabora and Ericsson collaborate to advance open standards for remote offloading, enabling more interoperable distributed computing solutions.\nThe post Collabora and Ericsson Team Up to Push for Open Remote Offloading Standards appeared first on Linux Today.",
+    "pub_date": "Wed, 16 Dec 2026 08:11:26 +0000",
+    "title_zh": "Collabora 与爱立信联手推动开放远程卸载标准",
+    "summary_zh": "Collabora 与爱立信宣布合作，共同推进远程卸载领域的开放标准，旨在实现更具互操作性的分布式计算解决方案。此举有望打破厂商壁垒，促进跨平台协作，为开源社区和企业用户带来更灵活的远程计算能力。",
+    "fulltext_zh": "Collabora 与爱立信展开合作，共同推进远程卸载的开放标准，从而实现更具互操作性的分布式计算解决方案。\n\n该文章《Collabora 与爱立信联手推动开放远程卸载标准》最初发布于 Linux Today。"
+  },
+  "7d02cc0d1d85a446b184b4776f2e51fc": {
+    "id": "7d02cc0d1d85a446b184b4776f2e51fc",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/which-reading-position-survives-when-an-offline-ipad-reconnects-to-komga/",
+    "title_en": "Which Reading Position Survives When an Offline iPad Reconnects to Komga?",
+    "summary_en": "Discover how Komga handles conflicting reading positions when an offline iPad reconnects, and how reading progress synchronization works across devices.\nThe post Which Reading Position Survives When an Offline iPad Reconnects to Komga? appeared first on Linux Today.",
+    "pub_date": "Wed, 16 Dec 2026 08:07:40 +0000",
+    "title_zh": "当离线iPad重新连接Komga时，哪个阅读位置会被保留？",
+    "summary_zh": "本文探讨Komga在离线iPad重新连接时如何处理相互冲突的阅读位置，以及阅读进度如何在多设备间同步。",
+    "fulltext_zh": "了解当离线iPad重新连接时，Komga如何处理相互冲突的阅读位置，以及阅读进度同步如何在多设备之间运作。\n\n文章《当离线iPad重新连接Komga时，哪个阅读位置会被保留？》最初发布于Linux Today。"
+  },
+  "5a5cb555bf9d1d21765fc257c5f82212": {
+    "id": "5a5cb555bf9d1d21765fc257c5f82212",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/freecad-26-3-open-source-3d-parametric-modeler-released-heres-whats-new/",
+    "title_en": "FreeCAD 26.3 Open-Source 3D Parametric Modeler Released, Here’s What’s New",
+    "summary_en": "FreeCAD 26.3 brings new features and improvements to the open-source 3D parametric modeler, enhancing CAD design and modeling workflows.\nThe post FreeCAD 26.3 Open-Source 3D Parametric Modeler Released, Here’s What’s New appeared first on Linux Today.",
+    "pub_date": "Wed, 16 Dec 2026 08:06:01 +0000",
+    "title_zh": "FreeCAD 26.3 开源 3D 参数化建模器发布，以下是新特性",
+    "summary_zh": "FreeCAD 26.3 已发布，为这款开源 3D 参数化建模器带来新功能和改进，增强了 CAD 设计与建模工作流程。",
+    "fulltext_zh": "FreeCAD 26.3 为这款开源 3D 参数化建模器带来了新功能和改进，增强了 CAD 设计与建模工作流程。\n\n文章《FreeCAD 26.3 开源 3D 参数化建模器发布，以下是新特性》最初发布于 Linux Today。"
+  },
+  "0684791474c2e2eeed0da8b49986df4c": {
+    "id": "0684791474c2e2eeed0da8b49986df4c",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/wireshark-5-0-1-released-with-updated-protocol-support-security-and-bug-fixes",
+    "title_en": "Wireshark 5.0.1 Released with Updated Protocol Support, Security and Bug Fixes",
+    "summary_en": "Wireshark 5.0.1 open-source network protocol analyzer is now available for download with updated protocol and capture file support, as well as various bug and security fixes.\nThe post Wireshark 5.0.1 Released with Updated Protocol Support, Security and Bug Fixes appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Wed, 16 Dec 2026 23:31:02 +0000",
+    "title_zh": "Wireshark 5.0.1 发布，更新协议支持、安全与错误修复",
+    "summary_zh": "开源网络协议分析器 Wireshark 5.0.1 现已可供下载，该版本更新了协议和捕获文件支持，并包含多项错误与安全修复。",
+    "fulltext_zh": "Wireshark 5.0.1 开源网络协议分析器现已可供下载，该版本更新了协议和捕获文件支持，并包含多项错误与安全修复。"
+  },
+  "0bc663435cfb87f22ed99d0ddc788aa2": {
+    "id": "0bc663435cfb87f22ed99d0ddc788aa2",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/linux-mint-27-adrien-is-now-available-for-download-heres-whats-new",
+    "title_en": "Linux Mint 27 “Adrien” Is Now Available for Download, Here’s What’s New",
+    "summary_en": "Linux Mint 27 “Adrien” distribution is now available for download based on Ubuntu 26.04 LTS and featuring the latest Cinnamon 6.8 desktop environment. Here’s what’s new!\nThe post Linux Mint 27 &#8220;Adrien&#8221; Is Now Available for Download, Here&#8217;s What&#8217;s New appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Wed, 16 Dec 2026 19:27:57 +0000",
+    "title_zh": "Linux Mint 27 “Adrien” 现已开放下载，以下是新特性",
+    "summary_zh": "Linux Mint 27 “Adrien” 现已开放下载，基于 Ubuntu 26.04 LTS，搭载最新的 Cinnamon 6.8 桌面环境。本文介绍该版本的新特性。",
+    "fulltext_zh": "Linux Mint 27 “Adrien” 发行版现已开放下载，基于 Ubuntu 26.04 LTS，并搭载最新的 Cinnamon 6.8 桌面环境。以下是新特性！"
+  },
+  "4d33bee1c6aacca9b31fad76739b4c26": {
+    "id": "4d33bee1c6aacca9b31fad76739b4c26",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/xwayland-26-1-x11-compatibility-layer-for-wayland-released-as-a-standalone-project",
+    "title_en": "Xwayland 26.1 X11 Compatibility Layer for Wayland Released as a Standalone Project",
+    "summary_en": "Xwayland 26.1 open-source software that allows X11 applications and games to run on modern Wayland desktops is now available for download. Here's what's new!\nThe post Xwayland 26.1 X11 Compatibility Layer for Wayland Released as a Standalone Project appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Wed, 16 Dec 2026 15:40:56 +0000",
+    "title_zh": "Xwayland 26.1：面向 Wayland 的 X11 兼容层作为独立项目发布",
+    "summary_zh": "Xwayland 26.1 现已开放下载，这款开源软件让 X11 应用和游戏能够在现代 Wayland 桌面上运行。此次发布标志着 Xwayland 作为独立项目推出，并带来多项新特性与改进。",
+    "fulltext_zh": "Xwayland 26.1 现已可供下载，这款开源软件让 X11 应用和游戏能够在现代 Wayland 桌面上运行。以下是新特性介绍！"
   }
 }
