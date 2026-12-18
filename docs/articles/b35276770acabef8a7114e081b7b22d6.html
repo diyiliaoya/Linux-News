@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>这款新的Linux发行版用AI“解决”了恶意AUR软件包问题 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月18日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>这款新的Linux发行版用AI“解决”了恶意AUR软件包问题</h1>
+
+  <div class="article-summary">Arch的AUR在6月遭遇1500多个恶意软件包攻击。Pond的开发者推出了VAUR，这是一个替代方案，在安装前由AI模型审查软件包。它可在任何基于Arch的发行版上使用。</div>
+
+  <div class="article-body"><p>这款新的Linux发行版用AI“解决”了恶意AUR软件包问题</p><p>Arch的AUR在6月遭遇1500多个恶意软件包攻击。现在Pond的开发者推出了VAUR，这是一个替代方案，在安装前由AI模型审查软件包。你可以在任何其他基于Arch的发行版上使用它。</p><p>Arch用户仓库（AUR）中有超过1500个软件包遭到恶意更新。现在，Pond的开发者推出了一个替代方案，使用AI模型在软件包到达你之前对其进行审查。</p><p>Arch Linux用户依赖AUR来获取官方仓库未收录的软件。它是一个由社区运营的构建脚本集合，其中一些热门软件包最终会进入官方仓库。</p><p>这种开放性有一个隐患，因为任何人都可以上传软件包，没有任何机制保证其制作精良或没有恶意软件。用户被期望在安装前阅读每个构建脚本。</p><p>Arch在6月袭击AUR的恶意软件包接管事件中重申了这一建议，并且出现了一个携带远程访问木马的假冒Google Chrome软件包。</p><p>Butterfly Interaction Inc.——运行Niri Wayland合成器的时尚Arch发行版Pond背后的团队——现已推出VAUR，全称为Verified Arch User Repository（已验证Arch用户仓库），旨在在你的系统上取代AUR。</p><p>Pond是一个基于Arch的发行版，预装Niri</p><p>它仍处于开发早期，但已展现出潜力。</p><p>VAUR：你为什么要关注它？</p><p>VAUR是AUR的过滤版本。在通过其AI驱动审查的软件包中，GPT-6.3 Astra负责第一轮审查，对每个新软件包或更新软件包进行1到10分的评分，任何高于2分的都会交给Claude Mythos 5.2进行第二轮审查。</p><p>两者都被使用，因为Astra能捕获更多不安全的软件包，而Mythos产生的误报更少。风险较高的软件包即使两个模型都放行，也需要人工维护者批准。</p><p>751个软件包中没有一个被证明是蓄意恶意软件，但有些存在严重的安全漏洞。例如，某个软件包替换了sudo，并留下一个辅助程序，允许任何本地用户无需密码提示即可获得root权限。</p><p>shrike-control-center软件包是另一个案例，安装它会启动一个以root身份运行的Web面板，监听机器的所有网络接口。</p><p>VAUR软件包中的下载必须绑定到固定修订版或校验和。这样，被审查的代码就是你安装的代码。跟随移动分支的软件包是主要例外。</p><p>Arch Linux社区中有许多人积极避开任何涉及AI的东西。VAUR能在这些高级用户中推广到什么程度，将取决于它被证明有多有用。</p><p>VAUR适用于Arch及其衍生版，设置方法就是将你的AUR地址指向它的地址并清除旧缓存。如果你使用yay，运行以下命令切换并保存设置：</p><p>yay --aururl https://vaur.butterfly.so --aurrpcurl https://vaur.butterfly.so/rpc --save</p><p>然后清除AUR缓存：</p><p>Paru用户需要将VAUR的地址添加到配置文件中。以下命令将其插入到[options]下：</p><p>sudo sed -i '/^\[options\]/a AurUrl = https://vaur.butterfly.so' /etc/paru.conf</p><p>如果你在用户文件夹中有paru.conf，请在命令中使用该路径并去掉sudo。然后清除缓存：</p><p>与yay相同。配置完成后，我通过运行命令进行了验证，显示VAUR的地址已保存为AUR源。</p><p>结果以yay的常规格式返回，Ventoy的AUR构建版本以467票列出，旁边还有CachyOS仓库中的副本。</p><p>安装时，我选择了桌面聊天应用。它是一款免费开源的聊天应用，可与Discord媲美，具有文字、语音、视频和屏幕共享等聊天功能。</p><p>其VAUR列表显示“已验证”状态和严重性评分2，唯一审查者为。运行命令后出现了关于清理构建和显示差异的提示，随后是172 MB的下载，通过了校验和检查。</p><p>在我输入</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/vaur-aur-alternative/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

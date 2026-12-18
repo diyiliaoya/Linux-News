@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>macOS 27 与 Linux 性能对比：Apple M4 上的 Gravity Linux — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #10b9811a; color: #10b981;
+    border: 1px solid #10b98130;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月18日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">软件应用</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>macOS 27 与 Linux 性能对比：Apple M4 上的 Gravity Linux</h1>
+
+  <div class="article-summary">本文测试了 Gravity Linux 在 Apple Mac Mini M4 上的表现，并与 macOS 27 Golden Gate 进行性能对比。Gravity Linux 基于定制 Fedora 44 和 Linux 7.3 内核，提供 KDE Plasma 6.8 桌面、Mesa 26.3.1 图形栈及 Vulkan/OpenGL 支持，安装简便且运行稳定，未出现崩溃。测试在默认配置下进行，评估其与 macOS 27.3 的性能差异。</div>
+
+  <div class="article-body"><p>macOS 27 与 Linux 性能对比：Apple M4 上的 Gravity Linux - Phoronix</p><p>macOS 27 与 Linux 性能对比：Apple M4 上的 Gravity Linux</p><p>2026年12月17日 上午11:04 EST。</p><p>尽管 Asahi Linux 尚未正式支持 Apple M4 Mac，且上游 Linux 内核目前对 Apple M4 仅提供非常基础的支持——仅能启动内核而无更多功能——Gravity Linux 最近宣布了对 Apple M4 硬件的支持。Gravity Linux 于几个月前发布，专注于支持 Apple M4 及更新硬件，同时利用 AI 来交付成果。随着 Gravity Linux 最近宣布其 Apple M4 支持已就绪，我决定在一台 Apple Mac Mini M4 上试用它，看看它的运行情况和与 macOS 27 Golden Gate 相比的性能表现。</p><p>本周是我第一次尝试 Gravity Linux，它公开利用 AI 来帮助实现这一较新的 Apple 硬件支持，领先于 Asahi Linux 等方案。两年前我入手了那台重新设计的 Apple 迷你主机，一直期待能在 Linux 上试用它并进行一些基准测试。</p><p>在 Apple Mac Mini M4 上安装 Gravity Linux 非常容易，它提供了基于图形界面的安装程序来简化流程。Gravity Linux 还允许你选择桌面环境和其他属性。</p><p>Gravity Linux 的安装过程顺利无波折，短时间内 M4 Mac Mini 就启动进入了这个基于定制 Fedora 44 技术栈的 Linux 发行版（截至撰写时）。</p><p>测试时的 Gravity Linux 运行在定制的 Linux 7.3 内核上，包含各种 Apple M4 补丁；KDE Plasma 6.8 是其首选桌面环境，不过 Sway 和 GNOME 也可用；还有定制的 Mesa 26.3.1 图形驱动栈，完整支持 Vulkan API，并通过 Zink 提供 OpenGL 支持。得益于 Rusticl，OpenCL 3.1 也开箱即用。Btrfs 是 Gravity Linux 的默认文件系统。</p><p>作为 Apple Silicon 上 Linux 领域的新来者，Gravity Linux 在 Apple Mac Mini 上的整体表现令我惊讶，尤其是作为 M4 级别硬件且领先于 Asahi Linux。</p><p>Gravity Linux 在 KDE Plasma 6.8 Wayland 桌面上运行良好，图形加速正常，在我的测试期间未遇到任何崩溃或其他严重问题。接下来便进行了一些基准测试，看看最新的 macOS 27.3 与 Gravity Linux 在同一台 Apple Mac Mini M4 设备（Apple Mac Mini MU9D3LL；2024年末款）上的竞争表现。每个操作系统均按默认配置进行测试。</p><p>Ubuntu 26.10 与 Windows 11 在 HP ZBook Ultra G1a 上的对比显示 Linux 在 Strix Halo 上的性能优势</p><p>CachyOS 与 Pop!_OS 与 Ubuntu 在 System76 Thelio Prime 上的对比</p><p>Dell XPS 14 使用 Omarchy 与 Ubuntu Linux 的性能对比</p><p>Pop!_OS 26.04 LTS 与 Pop!_OS 24.04 LTS 基准测试</p><p>Ubuntu 26.10 为 Dell XPS 14 上的 Intel Panther Lake 带来性能提升</p><p>Windows 11 与 Ubuntu 26.10 Linux 在 AMD Ryzen AI Max+ 上的性能对比</p><p>同时享有无广告浏览、</p><p>单页文章视图</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026</p><p>所有使用的商标均为其各自所有者的财产。保留所有权利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/review/macos-gravity-linux-m4" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
