@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux Mint 27 已发布，但你真的需要升级吗？ — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月19日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>Linux Mint 27 已发布，但你真的需要升级吗？</h1>
+
+  <div class="article-summary">Linux Mint 27“Adrien”正式发布，基于Ubuntu 26.04，搭载Linux内核7.0与Cinnamon 6.8，支持Wayland完整桌面会话，并新增默认终端、日历同步、闹钟、EPUB阅读器等应用。该版本为LTS，支持至2031年。Mint 22.3用户可直接升级，旧版本需先升至22.3。由于Mint 22仍支持至2029年，用户无需急于升级。</div>
+
+  <div class="article-body"><p>Linux Mint 27 已发布，但你真的需要升级吗？</p><p>Linux Mint 27 已发布，但你真的需要升级吗？</p><p>我这么说是因为上一个版本的支持期一直到2029年。</p><p>Linux Mint 是Linux新手以及喜欢稳定配置的高级用户的首选。其最新稳定版 Linux Mint 27“Adrien”经过一年的开发现已发布。</p><p>Adrien 是新命名规则下的首个版本，该规则用男孩名字取代了从Ada到Zena的女孩名字，版本号则指向下一年。</p><p>点版本也已取消，每年只发布一个主要版本。📆</p><p>这是一个LTS版本，将支持至2031年，而较早的主要版本Mint 22则支持至2029年。</p><p>新版本基于Ubuntu 26.04构建，搭载Linux内核7.0和Cinnamon 6.8，后者现在可以在Wayland上运行完整的桌面会话，分数缩放和触摸屏手势均可正常工作。</p><p>全新安装仍默认使用X11启动。</p><p>新应用包括：现已成为默认终端的GNOME Terminal，可与Google Calendar及Nextcloud等CalDAV服务同步的GNOME Calendar，名为GNOME Clocks的闹钟应用，名为Foliate的EPUB阅读器，以及名为File Roller的归档管理器。</p><p>同样，休眠现在也更容易设置，得益于新的系统管理工具，它还提供了“挂起后休眠”选项。请注意，这些功能需要足够的交换内存才能正常工作。</p><p>那么，你在考虑是否要开始使用这个版本吗？继续阅读以了解详情。📝👇</p><p>现在就能用吗？</p><p>可以！Linux Mint 27 现已发布，各版本可从项目按地区列出的镜像站下载。</p><p>现有的Mint 22.3用户无需全新安装，因为存在升级路径。</p><p>最低要求为2 GB内存、20 GB磁盘空间和1024x768显示器，发行版的运行情况将取决于你的使用方式。</p><p>从旧版本升级？</p><p>Mint 22.3是升级到27的起点，任何使用旧版本的用户都必须先升级到22.3。</p><p>首先，你需要使用以下命令将系统更新到最新状态。</p><p>然后打开终端，刷新软件包缓存，并用以下命令安装工具：</p><p>sudo apt update</p><p>sudo apt install mintupgrade</p><p>启动该工具并按照屏幕上的说明操作。由于这是一次重大升级，预计需要一些时间：</p><p>成功完成后，移除该工具并重启以开始使用Linux Mint 27：</p><p>sudo apt remove mintupgrade</p><p>sudo reboot</p><p>如果之后系统无法启动，Live ISO是你恢复的途径，可以从那里修复启动问题；如果修复失败，还可以恢复升级前拍摄的快照。</p><p>如果你不想经历这些，也没有人强迫你迁移，因为Linux Mint 22仍受支持。</p><p>我可以继续使用Linux Mint 22吗？</p><p>这是一个LTS版本，支持期至2029年4月。它基于较旧的Ubuntu 24.04基础，22.3“Zena”是该系列的最终版本。</p><p>2029年支持结束后，该系列将不再接收安全更新，对于连接互联网的系统（基本上就是非隔离系统），升级将成为必需。</p><p>喜欢这篇更新？支持独立的Linux新闻报道</p><p>It's FOSS 在过去14年里一直帮助人们使用Linux。帮助我们保持独立于大型科技公司。成为Plus会员，享受无广告阅读并获得5本电子书。</p><p>一次付费，永久享受</p><p>任意金额，无承诺</p><p>跳过Google结果中的AI垃圾和SEO垃圾</p><p>告诉Google你更喜欢It's FOSS，当你搜索时，它会更频繁地显示我们由经验丰富的Linux用户创建的Linux新闻和教程。只需点击一下。</p><p>设为首选来源</p><p>🐧 玩今天的Tuxdle——每日Linux单词谜题 →</p><p>在收件箱中获取FOSS Weekly</p><p>一份健康的Linux新闻简报，包含最新版本、相关新闻、技巧和教程、冷知识、梗图、测验以及面向桌面Linux用户的优惠。每周免费发送。</p><p>一个热衷于开源软件、定制PC装机、赛车运动以及探索这个世界无限可能性的极客。</p><p>这</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/linux-mint-27-release/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

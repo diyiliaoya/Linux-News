@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wine 12.0-rc3 带来 50 项错误修复，包括一个 19 年前的旧问题 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月19日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>Wine 12.0-rc3 带来 50 项错误修复，包括一个 19 年前的旧问题</h1>
+
+  <div class="article-summary">Wine 12.0-rc3 测试候选版发布，修复了 50 个已知错误，其中最古老的 bug 可追溯至 19 年前，涉及 Propellerhead Reason 数字音频工作站的应用菜单问题。其他修复涵盖 MSYS 问题、Adobe Creative Cloud 安装、游戏控制器、Ubisoft Connect、Guild Wars 的 Alt+Tab 切换、Sony Vegas 13 启动失败、Euro Truck Simulator 的 XWayland 问题等。每周候选版将持续发布，直至 Wine 12.0 稳定版就绪，预计在 1 月某个时候。</div>
+
+  <div class="article-body"><p>Wine 12.0-rc3 带来 50 项错误修复，包括一个 19 年前的旧问题</p><p>2026 年 12 月 18 日 06:55 PM EST 发布。</p><p>随着今天 Wine 12.0-rc3 测试候选版的发布，Wine 距离正式版又近了一步。</p><p>Wine 12.0-rc3 带来了对过去一周（自 Wine 12.0-rc2 以来）修复的各种问题的错误修复。每周候选版将持续发布，直至 Wine 12.0 稳定版准备就绪，预计在 1 月的某个时候。</p><p>Wine 12.0-rc3 包含 50 个已知错误修复，其中修复的最古老 bug 可追溯至 19 年前。</p><p>来自 2007 年的 bug 涉及 Propellerhead Reason 数字音频工作站软件的应用菜单无法工作。该 bug 最终在 10 月底于 win32u 代码中修复，但直到本周才意识到这个特定 bug 报告已被解决。</p><p>其余 49 个错误修复涵盖从 MSYS 问题到 Adobe Creative Cloud 安装问题、游戏控制器问题、Ubisoft Connect 问题、Guild Wars 中 Alt + Tab 无法工作、Sony Vegas 13 无法启动、Euro Truck Simulator 的 XWayland 问题，以及各种其他已解决的次要问题。</p><p>在 Wayland 方面，还修复了键盘菜单导航和 e-Racer 的激活问题，以及 Steam 客户端在 XWayland 下的问题。</p><p>Wine 12.0-rc3 的完整修复列表可通过以下链接查看</p><p>Wine 12.0-rc2 发布，本周包含 29 项修复</p><p>Wine-Staging 12.0-RC1 发布，包含 DualSense 控制器修复</p><p>Wine 12.0-rc1 在最后一刻更改后发布</p><p>Wine-Staging 11.23 发布，包含 Steam 修复</p><p>Wine 11.23 发布，支持 ARM64 macOS 及 ARM64 上 32 位模拟中的 AVX</p><p>VKD3D 2.2 发布，为 Vulkan 上的 Direct3D 12 带来更多改进</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他</p><p>Oracle VirtualBox 似乎走到了尽头</p><p>前 VirtualBox 开发者考虑创建分支以免其“消亡”</p><p>Linus Torvalds 呼吁对疯狂、愚蠢和垃圾的文件/目录名设置长度限制</p><p>Linux 7.4-rc7 发布——Torvalds：“这个季节就忽略那些 LLM 噪音吧”</p><p>Systemd 收紧规则，使机器无法劫持或遮蔽全局 DNS 命名空间中的名称</p><p>PureDarwin 2026.12 发布——8 年来首个版本，基于 Apple 开源代码构建</p><p>Bcachefs 现已“100% Rust”，从 C 转换完成</p><p>实验性研究显示 Linux 程序加载速度提升 2.7 倍至 11 倍</p><p>同时享受无广告浏览、</p><p>单页文章视图</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026</p><p>所有使用的商标均为其各自所有者的财产。保留所有权利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Wine-12.0-rc3-Released" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

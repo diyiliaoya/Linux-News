@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux Mint 27 正式发布，带来哪些新变化 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月19日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">OMG! Ubuntu</span>
+  </div>
+
+  <h1>Linux Mint 27 正式发布，带来哪些新变化</h1>
+
+  <div class="article-summary">Linux Mint 27“Adrien”正式发布，基于 Ubuntu 26.04 LTS 和 Linux 内核 7.0，搭载 Cinnamon 6.8 桌面环境并正式支持 Wayland 会话。新版本采用 LMDE 同款安装器，新增默认终端、系统监视器和磁盘空间分析器等 XApps 应用，改进锁屏界面、多显示器壁纸和触控板手势等功能。</div>
+
+  <div class="article-body"><p>Linux Mint 27 正式发布，带来新应用并改进 Wayland 支持</p><p>Linux Mint 27“Adrien”现已可供下载，它基于 Ubuntu 26.04 LTS 和 Linux 内核 7.0，搭载更新后的 Cinnamon 桌面环境（正式支持 Wayland）以及一些管理方面的调整，例如更频繁地清理……更新中的所有功能——这是新版本编号方案下的首个版本。</p><p>想进一步了解有哪些新变化、在哪里下载以及如何从 Linux Mint 22.3 升级到 27，请继续阅读。</p><p>Linux Mint 27：有哪些新变化？</p><p>Linux Mint 27 是一次重大更新，它基于 Ubuntu 最新的长期支持（LTS）版本重新构建。它带来了 Linux 内核 7.0、更新的 Mesa 图形驱动以及大量底层系统升级。</p><p>但除了受益于 Canonical 工程师在底层所做的所有工作之外，大多数人更关心的是 Mint 在其之上所做的自身修改。</p><p>如果你全新安装 Linux Mint 27，你会注意到一个（略显）新的安装体验。Mint 此前一直使用 Ubuntu 的 Ubiquity，但现在已替换为 Linux Mint Debian Edition（LMDE）中所使用的同一款安装器。</p><p>安装过程大体相同，不过新安装器没有简单的方式来创建双启动设置。如果你想将 Linux Mint 27 与 Windows 或其他 Linux 发行版并排安装，需要手动创建分区。</p><p>Cinnamon 6.8 改进 Wayland 支持</p><p>Linux Mint 27 搭载 Cinnamon 6.8（同时提供 Xfce 和 MATE 版本，但 Cinnamon 是旗舰桌面——它是 Mint 自己打造的桌面）。这是一次不错的更新，主要聚焦于生活质量方面的改进。</p><p>在 Linux Mint 27 中，Cinnamon 的 Wayland 会话“获得完全支持”，不过并未设为默认会话——想尝试的话，可在登录界面选择它。项目负责人 Clement Lefebvre 表示，该发行版目前仍将继续使用 X11 作为默认显示服务器。</p><p>作为其中一部分，Cinnamon 6.8 搭载了改进后的锁屏（和屏幕保护程序），可与 Wayland 配合工作。Mint 27 的锁屏界面在视觉上更简洁，也更符合如今桌面其余部分的风格：</p><p>Linux Mint 旧版（左）与新版（右）锁屏界面对比</p><p>较小的改动比比皆是。多显示器设置可以为每个屏幕设置不同的壁纸；触控板手势与其在屏幕上触发的效果一一对应；新的键盘布局查看器让你可以轻松检查和预览按键排列。</p><p>当你通过面板安排多显示器位置时，显示器缩略图在拖动时会居中对齐吸附。</p><p>Mint 27 中的背景设置</p><p>设置面板（用于更改桌面壁纸）将宽高比、缩放模式和幻灯片切换开关放在缩略图网格下方，并在其中增加了控制幻灯片延迟和随机播放模式的选项。</p><p>厌倦了每个版本都用相同的背景？据报道，Linux Mint 28 将对发行版的美术素材进行大幅更新。</p><p>在面板小程序方面，WireGuard 和 VPN 连接现在归组在……小程序中，VPN 概览功能回归；音乐小程序可以处理多个来源播放媒体，IBus 和 Fcitx5 输入法现在获得完全支持并可切换。</p><p>Linux Mint 27 还包含一些全新的应用，全部由 Linux Mint 作为其跨桌面 XApps 项目的一部分打造。</p><p>……是默认终端。它包含大量高级功能，包括流畅的标签页概览、创建自定义标签页（标签颜色、名称、命令和调色板）。它从 Ptyxis 终端中汲取灵感，包括在……时显示红色标签栏。虽然这个新应用的“……”页面是对它所取代的旧页面的致敬，但该工具的其余部分则是更为彻底的升级。</p><p>……视图清晰易读，间距充足。两个窗格都允许你自定义所使用的列，以便你钻研想要重点关注的统计数据。</p><p>……窗格让你可以轻松查看任何驱动器（包括可移动驱动器）上是什么占用了空间，配有彩色使用率条并可进行调节。在系统驱动器上，“清除缓存”按钮可以释放空间，而无需你安装额外工具，例如……</p><p>Mint 的新……</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.omgubuntu.co.uk/2026/12/linux-mint-27-new-features" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
