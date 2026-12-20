@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux 7.5 将移除 BIOS 内存损坏检查器——该功能已损坏超过 5 年 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月20日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>Linux 7.5 将移除 BIOS 内存损坏检查器——该功能已损坏超过 5 年</h1>
+
+  <div class="article-summary">Linux 7.5 内核计划移除内置的 BIOS 内存损坏检查器。该功能通过 X86_CHECK_BIOS_CORRUPTION 构建选项和启动时的 memory_corruption_check 参数启用，每 60 秒检查低 64KB 内存是否存在损坏。但该功能自 2021 年 Linux 5.13 起就已失效，五年多来无人察觉，说明其在现代系统中已无实用价值。Red Hat 的 Luiz Capitulino 已提交移除补丁，将在 Linux 7.5 合并窗口中被删除。</div>
+
+  <div class="article-body"><p>即将发布的 Linux 7.5 内核将移除其内置的 BIOS 内存损坏检查器。该功能自 2021 年中期起就已损坏，直到现在才有人注意到，而它在现代世界中的实用性非常有限，甚至不切实际。</p><p>Linux 的 BIOS 内存损坏检查器通过 X86_CHECK_BIOS_CORRUPTION Kconfig 构建选项以及启动时的 &quot;memory_corruption_check&quot; 可调参数启用，用于监控前 64k 内存是否发生损坏。多年前，人们怀疑 BIOS 在 Linux 系统上执行挂起/恢复等操作时会导致低端内存损坏。启用该检查器后，它会每六十秒检查一次低端 64k 内存，以查找任何内存损坏。但这一诊断工具自 2021 年的 Linux 5.13 起就已损坏，却无人报告，直到 Red Hat 的 Luiz Capitulino 直接着手移除该功能。</p><p>通过在内核启动流程中更早地启动这段 &quot;memory_corruption_check&quot; 内核代码，或许有可能修复这一损坏问题，但它在如今的实用性极低。尤其是五年半来无人察觉其已损坏，这一诊断功能在现代系统上似乎毫无用处。目前该移除补丁已提交，将在即将到来的 Linux 7.5 合并窗口中作为一部分被移除。</p><p>Linux 7.5 将迎来众多令人兴奋的特性：AMD RDNA5、Intel GPU D 系列默认启用、AI Agent Skills</p><p>Linux 7.5 的加密库将通过 AES-NI、AVX2、AVX-512 获得更好的 AES-GCM 性能</p><p>Linux 7.4 是给 AMD 用户的绝佳圣诞礼物，带来 HDMI 2.1、PerfOpt 等</p><p>为 Linux DRM 驱动提出通用 &quot;gpu_type&quot;，用于区分 iGPU 与 dGPU</p><p>批量条目释放显示 Linux Zswap 性能获得非常好的提升</p><p>NANA 被提议用于 Linux，通过 waitid_batch() 将系统调用减少多达 128 倍</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他</p><p>Oracle VirtualBox 似乎走到了尽头</p><p>前 VirtualBox 开发者正考虑创建分支，以免其&quot;消亡&quot;</p><p>Linus Torvalds 呼吁对疯狂、愚蠢和垃圾的文件/目录名设置长度限制</p><p>Linux 7.4-rc7 发布——Torvalds：&quot;这个季节就忽略那些 LLM 噪音吧&quot;</p><p>systemd 收紧规则，使机器无法劫持或遮蔽全局 DNS 命名空间中的名称</p><p>PureDarwin 2026.12 发布——8 年来首个版本，基于 Apple 开源代码构建</p><p>Bcachefs 现已&quot;100% Rust&quot;，从 C 的转换已完成</p><p>实验性研究使 Linux 程序加载速度提升 2.7 倍至 11 倍</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Linux-Dropping-BIOS-Mem-Check" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

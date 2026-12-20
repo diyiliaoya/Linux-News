@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDL 3.6 Beta 发布，带来新 API 与 Wayland 改进 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月20日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>SDL 3.6 Beta 发布，带来新 API 与 Wayland 改进</h1>
+
+  <div class="article-summary">SDL 3.6 Beta（以 SDL 3.5.2 形式发布）为这一跨平台硬件/软件抽象库带来诸多新特性：GPU API 新增 WebGPU 与 OpenXR 支持，加入多种 2D 渲染相关 API 和新系统光标；新增对 GameSir G7 Pro、G7 Pro 8K 和 Tarantula 8K 手柄的 HIDAPI 支持；Wayland 方面改进模式缩放默认行为、支持跨会话保存/恢复窗口状态、提供稳定的顶层窗口标识符及自定义边框内嵌属性；此外还新增对 OpenHarmony 平台的支持。</div>
+
+  <div class="article-body"><p>SDL 3.6 Beta 发布，带来新 API 与 Wayland 改进</p><p>2026 年 12 月 19 日 15:53 EST 发布。</p><p>SDL 3.5.2 今日发布，被视为即将到来的 SDL 3.6 版本的 Beta 预览版。SDL 3.6 为这一对 Steam Runtime 和众多跨平台游戏至关重要的跨平台硬件/软件抽象库准备了许多新功能。</p><p>在 SDL 3.6 中，SDL 的 GPU API 新增了对 WebGPU 的支持，GPU API 也新增了对 OpenXR 的支持，此外还有多种其他 SDL API 新增内容，用于辅助 2D 渲染等用途。SDL 3.6 还新增了若干新的系统光标。</p><p>SDL 3.6 Beta 还为 GameSir G7 Pro、G7 Pro 8K 和 Tarantula 8K 手柄引入了 HIDAPI 支持，并围绕游戏手柄新增了其他 API 以及类型/提示（type/hint）相关内容。</p><p>在 Linux/Wayland 方面，SDL 3.6 beta 现在将 SDL_HINT_VIDEO_WAYLAND_MODE_SCALING 默认设为 letterbox 缩放，而非拉伸以填满显示区域。现在还新增了 SDL_PROP_GLOBAL_VIDEO_WAYLAND_SESSION_ID_STRING，用于在 Wayland 桌面会话之间保存/恢复窗口状态。此外还新增了 SDL_PROP_WINDOW_CREATE_WAYLAND_WINDOW_ID_STRING 和 SDL_PROP_WINDOW_WAYLAND_WINDOW_ID_STRING，为 Wayland 中的顶层窗口提供稳定标识符。Wayland 相关工作的最后一项是新增 SDL_PROP_WINDOW_CREATE_WAYLAND_ENABLE_INSETS_BOOLEAN 属性，用于在 Wayland 上启用自定义边框内嵌（inset）窗口属性。</p><p>引入了对 OpenHarmony 平台的支持。OpenHarmony 是 OpenAtom 基金会面向智能设备的分布式操作系统框架，最初由华为发起。</p><p>今日 SDL 3.6 beta 版本的下载和更多详情请见……</p><p>Godot 4.8 持续推进这一领先的开源游戏引擎</p><p>D7VK 2.5 新增 Glide 兼容模式，为老游戏模拟“3dfx Voodoo 4 4500”</p><p>FEX 2612 为在 ARM64 Linux 上运行 x86_64 游戏/应用带来更多 JIT 改进</p><p>Epic Games 以 Beta 形式将 Fortnite 带到 Linux，并配备 EAC v2</p><p>Linux 补丁为 Razer Edge 掌上游戏机带来支持</p><p>Alien Arena 登陆 Flathub，并推出多项优化</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创办该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持现状、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过……关注他。</p><p>Oracle VirtualBox 似乎已走到尽头</p><p>前 VirtualBox 开发者正考虑创建分支，以免其“消亡”</p><p>Linus Torvalds 呼吁对荒谬、愚蠢和垃圾文件/目录名设置长度限制</p><p>Linux 7.4-rc7 发布——Torvalds：“这个季节就忽略那些 LLM 噪音吧”</p><p>Systemd 收紧规则，使机器无法劫持或遮蔽全局 DNS 命名空间中的名称</p><p>PureDarwin 2026.12 发布——8 年来首个版本，基于 Apple 开源代码构建</p><p>Bcachefs 现已“100% Rust”，从 C 的转换已完成</p><p>实验性研究使 Linux 程序加载速度提升 2.7 倍至 11 倍</p><p>在享受无广告浏览的同时，</p><p>单页文章视图</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026</p><p>所有使用的商标均为其各自所有者的财产。保留所有权利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/SDL-3.6-Beta" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
