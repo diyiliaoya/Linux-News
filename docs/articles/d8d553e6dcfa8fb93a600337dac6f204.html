@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radxa X5——廉价英特尔平台树莓派竞品的新版本 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #10b9811a; color: #10b981;
+    border: 1px solid #10b98130;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月21日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">软件应用</span>
+    <span class="source">OMG! Ubuntu</span>
+  </div>
+
+  <h1>Radxa X5——廉价英特尔平台树莓派竞品的新版本</h1>
+
+  <div class="article-summary">Radxa X5 是树莓派竞品 Radxa X4 的升级版，搭载英特尔 N150 处理器，性能略有提升而功耗不变。它集成 RP2350 微控制器、标准 M.2 2230 插槽和 40 针 GPIO，支持最高 16GB LPDDR5 内存与 Windows 11/Linux。价格与发售时间尚未公布，预计 2027 年初上市。</div>
+
+  <div class="article-body"><p>Radxa X5——廉价英特尔平台树莓派竞品的新版本 - OMG! Ubuntu</p><p>60 美元的价格标签是 Radxa X4 最诱人的地方之一——这是一款英特尔平台、对标树莓派的单板计算机——但新款 Radxa X5 能否延续这一优势？</p><p>在当前的经济环境下，这不太可能——价格尚未公布。</p><p>但单板计算机的用途是多方面的。它们被设计用于普通计算机无法胜任的场所和任务——在这里，以树莓派般的形态搭载英特尔芯片正是其核心卖点。</p><p>至少从纸面参数来看，X5 带来了多项升级，使其成为这款超级受欢迎（且有些发热）的 X4 的精炼继任者。</p><p>Radxa X5 升级至 N150</p><p>Radxa X5 正面、顶部与底部</p><p>Radxa X5 搭载英特尔 N150 处理器。与 X4 使用的 N100 相比，这是一次小幅更新。两者均为四核芯片，功耗 6W，支持最高 16GB 单通道内存。</p><p>但 N150 的峰值时钟频率更高，可加速至 3.6 GHz（此前为 3.4 GHz），集成英特尔显卡的运行频率最高达 1.0GHz（此前为 750MHz）。在不增加功耗的情况下，性能略有提升。</p><p>Radxa X5 支持 Windows 11（它使用英特尔的 PTT 实现 TPM 2.0，不过 X5 还预留了焊盘，可供需要硬件级 TPM 的用户焊接 TPM 扩展模块）。它也能轻松应对大多数现代 Linux 发行版。</p><p>集成 M.2 2230 插槽</p><p>此外，现在还集成了树莓派 RP2350 微控制器（MCU）。</p><p>由于该板保留了用于连接传感器和其他小配件的 40 针 GPIO 排针，这颗 MCU 可以派上大用场。</p><p>与 X4 一样，新款将提供多种内存配置（最高 16GB LPDDR5 内存），如今内存总线宽度为 64 位（X4 为 32 位）。由于内存是板载的，配置多少就是多少。</p><p>X5 可选购无存储或可选 eMMC 存储版本。标配集成 M.2 2230（PCIe 3.0 ×4）插槽，无需购买转接板或 HAT 即可轻松扩展存储。</p><p>与 X4 的其他几处不同：GPIO 区域是齐平的，而非凸出。这使该板拥有完整的 85 mm × 55 mm 外形尺寸（我想这也让它更容易装入各种设备内部）。</p><p>USB PD（或通过专用排针提供 12V）</p><p>3 个 USB 3.2 Gen 2 端口</p><p>Wi-Fi 6 与蓝牙 5.2</p><p>（除绿色外还有其他颜色）</p><p>（支持调速）</p><p>最大的问题是价格。目前尚不清楚——发售时间同样未知。鉴于产品页面已上线、规格表已发布，尽管正值中国新年，2027 年初上市的可能性较大。</p><p>如果 Radxa X5 的热度有 X4 的一半，就别指望能轻易买到。</p><p>一如既往，请记住单板计算机并非为充当台式机而设计，因此与台式机的比较仅适用于某些使用场景。没有机器人爱好者或智能家居创客会把二手 NUC 绑在电机或 4 英寸触摸屏上。</p><p>至于那些确实把 SBC 当 PC 用的人，嗯，一如既往：买一台二手英特尔/AMD 迷你主机或类似产品会划算（得多），其中许多在 eBay 和 Vinted 等网站上可以极低价格淘到。</p><p>鉴于内存芯片的价格，没人会去反复焊接拆装它们。</p><p>单板计算机</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.omgubuntu.co.uk/2026/12/radxa-x5-intel-n150-announced" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
