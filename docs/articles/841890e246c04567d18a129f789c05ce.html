@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux 内核 7.4 度过庞大合并窗口，默认启用 HDMI 2.1 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月22日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>Linux 内核 7.4 度过庞大合并窗口，默认启用 HDMI 2.1</h1>
+
+  <div class="article-summary">Linux 7.4 内核完成了一个规模空前的合并窗口，合并提交近 2 万次。该版本默认启用 AMD GPU 的 HDMI 2.1 固定速率链路支持，并带来 FreeSync/VRR、自动低延迟模式、AMDGPU PerfOpt 默认开启、Intel Xe 超低延迟调度、TDX 动态 PAMT 节省内存、ext4 可选 IOmap 缓冲 I/O 等改进。此外还新增对 Valve Steam Frame、Apple M4/A18 Pro、Google Tensor G5/Pixel 10 及多款骁龙 X2 Elite 笔记本的初步支持。</div>
+
+  <div class="article-body"><p>Linux 内核 7.4 度过庞大合并窗口</p><p>Linux 内核 7.4 度过庞大合并窗口，默认启用 HDMI 2.1</p><p>Valve 的 Steam Frame 现已获得支持，Intel TDX 服务器通过动态 PAMT 节省内存。</p><p>Linux 7.4 开发周期非常繁忙，甚至在合并窗口开启之前就已开始。Arnd Bergmann 提交了移除 Linux 7.3 中已弃用的旧 32 位 Arm 平台代码的请求。</p><p>合并窗口本身引入了近 20,000 次提交，而典型窗口约为 15,000 次。Linus Torvalds 在开始年度家庭休假前开启了该窗口。他将大部分提交量归因于 AI 驱动的工作，并指出 7.4 有望成为下一个长期支持版本是另一个原因。</p><p>此外，ext4 维护者 Theodore Ts'o 提交的 7.4-rc5 拉取请求向内核添加了超过 41,000 行代码。Linus 对规模表示担忧，并称其本应属于合并窗口。不过，这些工作最终还是被合并了。</p><p>现在，宣布 Linux 7.4 发布：</p><p>“好吧，最后一周相当庞大，为一个大型版本画上句号（毫不意外，linux-next 暗示下一个版本也会很大）。但没有什么特别可怕的东西，只是‘更多同类内容’，因此没有理由推迟 7.4 的发布。</p><p>最后一周主要由驱动程序（一如既往的网络和 GPU）以及一些较晚的 KVM 修复（及相关自测试）主导。但其他地方也有各种零散的改动。”</p><p>Linux 7.4：有哪些新特性？</p><p>AMD GPU 现在默认获得 HDMI 2.1 固定速率链路支持。该功能此前已合入，但一直等到可变刷新率相关部分就绪后才启用。FreeSync 和 VRR 可通过 HDMI 2.1 工作。兼容的显示器和电视还可以使用自动低延迟模式，在游戏中切换到更低延迟的设置。</p><p>集成显卡也获得了加速。AMDGPU 驱动现在默认开启 PerfOpt。因此，iGPU 在访问系统内存时跳过相关步骤，AI 工作负载应受益最大。</p><p>Ryzen AI 9 HX 370 笔记本获得了调度器修复，调度器现在更倾向于选择更快的空闲核心，而不是让任务留在其缓存组附近。其他 Zen 5 和 Zen 5c Ryzen 芯片也可能获得同样的好处。</p><p>同样，Intel 的 Xe 驱动为 Battlemage 等独立 GPU 获得了相关支持。它现在在迁移队列上使用超低延迟调度。</p><p>明年即将推出的 Nova Lake 笔记本获得了对其摄像头背后 IPU8 图像处理单元的内核支持。IPU6 驱动还为 Panther Lake 添加了 IPU7 和 IPU7.5 支持。</p><p>TDX 机密计算功能通过动态 PAMT 节省内存。</p><p>TDX 认证引用也获得了灵活的缓冲区大小。旧的固定 128k 缓冲区对于后量子密码学来说太小。内核现在会向 TDX 模块询问缓冲区应该多大。</p><p>Ext4 获得可选的缓冲 IOmap 支持，大写入量显著加速。它用 IOmap 框架替换了文件系统的 buffer head 使用。读取收益较为有限。</p><p>该功能默认关闭，需要挂载选项启用。在线碎片整理、内联数据、fscrypt 和 data=journal 模式等功能与之不兼容。Ext4 会在需要时自动回退到原始 I/O 路径。</p><p>VFS 层现在对某些操作同步关闭文件。这降低了同时关闭大量文件描述符的进程的延迟。</p><p>keyrings 现在可以通过固定的特殊密钥 ID 访问。此前，用户空间必须从 /proc/keys 中找出它们的序列号。</p><p>本版本的其他值得注意的变化包括：</p><p>Valve 的 Steam Frame VR 头显现已获得主线内核支持。</p><p>Apple M4 和 A18 Pro 的初步支持已加入，但目前仅能启动内核并显示控制台。</p><p>Google 的 Tensor G5 芯片及使用它的 Pixel 10 手机现已获得主线内核支持。</p><p>来自 ASUS、HP 和 Lenovo 的三款骁龙 X2 Elite 笔记本现在可以启动 Linux，但摄像头和 HDMI 输出等功能尚未全部正常工作。</p><p>Raspberry Pi Touch Display 2 现在可与主线内核配合工作。</p><p>如果你使用的是滚动发行版，或像这样的混合滚动发行版，那么你只需运行一条系统命令……</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/linux-kernel-7-4-release/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

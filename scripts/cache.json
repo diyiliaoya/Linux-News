@@ -27245,5 +27245,203 @@
     "title_zh": "9to5Linux 每周综述：2026年12月20日",
     "summary_zh": "本期综述汇总了 Linux Mint 27、BunsenLabs Carbon 2、Ubuntu Touch OTA 2.3、Alpine Linux 3.25.1、Kdenlive 26.12、Slimbook EVO Gen3、Tails 7.19.1、Agama 26、Raspberry Pi Imager 2.1、Xwayland 26.1、Wireshark 5.0.1、Calibre 9.21、QEMU 11.2 和 Mixxx 2.5.7 等开源软件与硬件的最新动态。",
     "fulltext_zh": "9to5Linux 2026年12月20日每周综述，带来关于 Linux Mint 27、BunsenLabs Carbon 2、Ubuntu Touch OTA 2.3、Alpine Linux 3.25.1、Kdenlive 26.12、Slimbook EVO Gen3、Tails 7.19.1、Agama 26、Raspberry Pi Imager 2.1、Xwayland 26.1、Wireshark 5.0.1、Calibre 9.21、QEMU 11.2、Mixxx 2.5.7 等更多内容的新闻。"
+  },
+  "d719432a579cb97fdc4b66392eb59887": {
+    "id": "d719432a579cb97fdc4b66392eb59887",
+    "source": "OMG! Ubuntu",
+    "url": "https://www.omgubuntu.co.uk/2026/12/linux-7-4-kernel-features",
+    "title_en": "Linux 7.4 is out with HDMI 2.1 for AMD, Apple M4 support + more",
+    "summary_en": "The Linux 7.4 kernel has been released following a record-breaking development cycle, including in the number of first-time contributors (many likely buddied up with an AI tool). Linux 7.4 is a sizeable update. It expands the capabilities of alternative CPU schedulers, improves VM performance through host CPU management and makes verification of complex BPF programs more efficient. Plus, a lot more that&#8217;s tangible to users. Normally, I do a deep-dive on what&#8217;s new in each kernel, pul",
+    "pub_date": "Mon, 21 Dec 2026 23:29:28 +0000",
+    "title_zh": "Linux 7.4 发布：为 AMD 带来 HDMI 2.1 支持、Apple M4 支持等",
+    "summary_zh": "Linux 7.4 内核发布，为 AMD 显卡带来完整的 HDMI 2.1 支持，新增 Apple M4/M4 Pro 及 A18 Pro 芯片的初步支持，扩展了 BPF 自定义 CPU 调度器功能，AMD Radeon 本地 AI 性能最高提升 23%，并改进了 EXT4、NTFS 和 FAT 文件系统。",
+    "fulltext_zh": "Linux 7.4 发布：为 AMD 带来 HDMI 2.1 支持、Apple M4 支持等 - OMG! Ubuntu\n\n在经历了一个创纪录的开发周期后（包括首次贡献者数量创下新高，其中许多人可能是借助 AI 工具完成的），Linux 7.4 正式发布。\n\nLinux 7.4 是一次规模可观的更新。它扩展了替代 CPU 调度器的能力，通过主机 CPU 管理提升了虚拟机性能，并使复杂 BPF 程序的验证更加高效。此外还有许多对用户而言实实在在的改进。\n\n通常，我会对每个内核的新特性进行深入剖析，挑出桌面用户最感兴趣的内容。但现在是圣诞周，而且我十二月份大部分时间都在生病——现在感觉好些了，正在补上现实生活中的事务——所以我采取了不同的方式。\n\nLinux 7.4 应该可以在未来的 Ubuntu 27.04 每日构建中测试，不过最终的稳定版本将在四月份随 Linux 7.5 或更新版本一起发布。\n\nLinux 7.4 内核：有哪些新特性？\n\nLinux 7.4 通过 AMD 显卡提供了对 HDMI 2.1 的完整支持，此前与（听起来颇为神秘的）HDMI Forum 之间的问题已经解决——该组织曾拒绝允许开源驱动实现该规范。\n\n固定速率链路（FRL）、FreeSync、可变刷新率（VRR）以及 HDMI 上的自动低延迟模式现在在开源 AMDGPU 驱动中默认可用，但用户需要显卡、显示器/电视以及（同样重要的）线缆都支持 HDMI 2.1 才能受益。\n\nApple M4、M4 Pro 和 A18 Pro 支持\n\n关于 Linux 7.4 增加对 Apple M4 和 M4 Pro 芯片以及 MacBook Neo 所用 A18 Pro 的支持，已有大量报道。\n\n虽然支持已经加入，但现阶段还处于初步启动工作阶段，因此你无法启动到完整的桌面环境，只能进入控制台。\n\n但预计相关工作会在未来的内核中逐渐成熟。对 M3、M2 和 M1 芯片的支持已经处于相当可用的状态。\n\nLinux 7.4 扩展了对以 BPF 程序编写的自定义 CPU 调度器的支持（BPF 程序是内核动态加载的小型沙箱脚本，常被 CachyOS 等注重性能的 Linux 发行版使用）。\n\n自定义 BPF 调度器可以使用代理执行（proxy execution），让等待中的任务将其优先级借给阻碍它完成的任务，帮助后者更快完成；还可以使用惰性抢占（lazy preemption），将任务切换推迟到合适的时机。\n\n如果你坚持使用默认调度器，则不会注意到任何变化。\n\nAMD Radeon 上的本地 AI 加速\n\n在 AMD Radeon 显卡上运行的本地 AI 工作负载性能最高可提升 23%，这得益于 Linux 7.4 中默认启用的新特性 PerfOpt。它调整了 GPU 访问系统内存的方式，而内存对于响应迅速的 LLM 至关重要。\n\n这并非没有代价，因为它绕过了阻止 GPU 访问其不应访问内存的一层保护。AMD 在其提交信息中承认了这一点，称 PerfOpt“以 IOMMU DMA 隔离换取更低的 DMA 延迟”。\n\nEXT4 在不使用日志的文件系统上可以更快地删除文件，这得益于日志争用处理方式的改变。它现在在一次性创建大量文件时也更加高效。\n\n该文件系统还获得了一个可选的模式，可以加速大文件写入。该模式默认禁用，因为启用时若干 EXT4 特性尚不受支持。\n\nLinux 7.4 更新了内核内 NTFS 驱动，增加了备用数据流（ADS）支持。这些数据流在文件内部藏匿额外的命名数据块，可用于元数据，正如 Phoronix 所指出的，有时也被用于在 Windows 上隐藏恶意软件！\n\n不过不必担心，因为新的路径名接口默认关闭，主要供在 Linux 用户空间中运行的 Windows 相关软件（即 Wine）使用。\n\n此外，Paragon 的 NTFS3 驱动针对损坏或恶意制作的卷进行了安全加固。如果你经常插入非自己格式化的 USB 驱动器，这能提供一些额外保护，抵御源自 Windows 的恶意问题。\n\nFAT 仍然广泛用于 USB 存储器和 SD 卡，在 Linux 7.4 中获得了性能改进。该驱动可以批量而非逐个簇地为文件预留磁盘空间。"
+  },
+  "d180badbf295f1d24701b550db873b8c": {
+    "id": "d180badbf295f1d24701b550db873b8c",
+    "source": "It's FOSS News",
+    "url": "https://itsfoss.com/news/kde-oxygen-labs-experiments/",
+    "title_en": "Could This be the Future of KDE Plasma Desktop?",
+    "summary_en": "There is this new project that is reimagning KDE Plasma and giving it a glassy look.",
+    "pub_date": "Mon, 21 Dec 2026 12:57:57 GMT",
+    "title_zh": "这会是KDE Plasma桌面的未来吗？",
+    "summary_zh": "KDE Plasma贡献者Filip Fila分享了名为Oxygen Labs的实验性项目原型，探索玻璃质感界面：米色沙粒纹理背景、阴影营造层次、透明侧边栏、垂直标签页以及突破菜单边界的启动器头像。所有组件均标记为实验性，并非官方KDE计划，但引发了关于Plasma未来设计方向的讨论。",
+    "fulltext_zh": "这会是KDE Plasma桌面的未来吗？\n\n有一个新项目正在重新构想KDE Plasma，赋予它一种玻璃般的质感。\n\nFilip Fila是Plasma桌面中Oxygen和Air主题回归的贡献者之一，他分享了一个名为Oxygen Labs的独立项目的新原型图。\n\n这些原型尝试了带有沙粒质感的米色背景、用于营造深度的阴影、透明侧边栏、延伸进页面的标签页，以及一个突破边框的启动菜单头像。\n\nOxygen Labs是KDE的[仓库]中一个于十月上线的项目。[原文此处缺失人名]，最初的Oxygen设计师，在一次演讲中将其介绍为一个视觉创意的试验场，这些创意不必成为最终功能。\n\n复兴工作已经交付给用户，但Oxygen Labs仓库中列出的所有内容仍标记为实验性。Filip本人也这么说，并称这些原型是需要更多打磨的粗略原型。\n\n沙粒、阴影与垂直标签页\n\n米色面板首先引人注目。Filip说他一直不喜欢界面中的米色，但他想看看米色能否承载浅色主题。他的结论是，只有在其上叠加纹理时才可行。\n\n这就是你在上图中所看到的沙粒状纹理。\n\n深度来自阴影和光晕。仅用于分组元素的方框融入窗口之中，而任何可点击的元素看起来都是凸起的。侧边栏是透明的，但这种效果仅限于窗口中最重要的部分，因为它可能损害可用性/可读性。\n\n侧边栏中的选中项是一个凸起的胶囊形状，弯曲延伸进主页面；这是Filip对垂直标签页的诠释。\n\n色彩也受到了一些关注。菜单有一个从青绿色渐变到蓝色的滑块，而非单一纯色，Filip还提出了在深色背景上添加高亮色微弱光晕的另一个可能性。\n\n对于应用启动器，金鱼头像被展示为探出菜单边缘，使其看起来更大。\n\n[原文此处缺失内容]Nuno早前的原型，具有真正的透明效果和按下时会改变形状的按钮。\n\nOxygen Labs仓库最初只有两个项目，现在列出了六个组件，包括一个天气小部件和一个Plasma图标设置的补丁。\n\n全部六个都标记为实验性。该项目将其定义为可能破坏某些功能、仅适合一次性测试环境，并表示该标签并不意味着KDE的认可。\n\n该仓库还列出了一个在Plasma 6上运行的重新设计的系统设置应用，尽管其中部分尚未完成，一些代码是AI生成的，而且它可以用来更改桌面的设置。\n\n我希望这能成为新的Plasma\n\n这些都不是KDE的官方工作，README或Filip的帖子中都没有提到Plasma的计划。但这确实引发了一个问题：如果KDE真的朝这个方向发展，Plasma会是什么样子和感觉。\n\nFilip的构想是一个感觉更温暖、更友好的界面，这些原型将这一理念延伸到了设置窗口、快速设置页面和启动菜单中。\n\n以这种方式构建的桌面，将把他所提出的关于透明度的可用性担忧带入桌面的更多部分。\n\n目前，Filip说这些实验没有明确方向，并询问人们是否喜欢他们所看到的。\n\n[原文此处缺失内容]是关注后续发展的渠道。\n\n就个人而言，我喜欢这个新外观。它看起来现代且与众不同。我很想看到它成为KDE Plasma的一部分。\n\n喜欢这篇更新？支持独立的Linux新闻报道\n\nIt's FOSS在过去14年中一直在帮助人们使用Linux。帮助我们保持独立于大型科技公司。成为Plus会员，享受无广告阅读并获得5本电子书。\n\n一次付费，永久享受\n\n任意金额，无承诺\n\n跳过Google搜索结果中的AI垃圾和SEO垃圾\n\n告诉Google你偏好It's FOSS，它就会在搜索时更频繁地展示我们由经验丰富的Linux用户创建的Linux新闻和教程。只需点击一下。\n\n设为偏好来源\n\n🐧 今天就来玩Tuxdle——每日Linux填字游戏 →\n\n在收件箱中获取FOSS Weekly\n\n一份健康的Linux新闻通讯，包含最新发布、相关新闻"
+  },
+  "841890e246c04567d18a129f789c05ce": {
+    "id": "841890e246c04567d18a129f789c05ce",
+    "source": "It's FOSS News",
+    "url": "https://itsfoss.com/news/linux-kernel-7-4-release/",
+    "title_en": "Linux Kernel 7.4 Makes It Through a Huge Merge Window and Ships With HDMI 2.1 on by Default",
+    "summary_en": "Valve's Steam Frame is now supported too, and Intel TDX servers save memory with Dynamic PAMT.",
+    "pub_date": "Mon, 21 Dec 2026 03:51:24 GMT",
+    "title_zh": "Linux 内核 7.4 度过庞大合并窗口，默认启用 HDMI 2.1",
+    "summary_zh": "Linux 7.4 内核完成了一个规模空前的合并窗口，合并提交近 2 万次。该版本默认启用 AMD GPU 的 HDMI 2.1 固定速率链路支持，并带来 FreeSync/VRR、自动低延迟模式、AMDGPU PerfOpt 默认开启、Intel Xe 超低延迟调度、TDX 动态 PAMT 节省内存、ext4 可选 IOmap 缓冲 I/O 等改进。此外还新增对 Valve Steam Frame、Apple M4/A18 Pro、Google Tensor G5/Pixel 10 及多款骁龙 X2 Elite 笔记本的初步支持。",
+    "fulltext_zh": "Linux 内核 7.4 度过庞大合并窗口\nLinux 内核 7.4 度过庞大合并窗口，默认启用 HDMI 2.1\nValve 的 Steam Frame 现已获得支持，Intel TDX 服务器通过动态 PAMT 节省内存。\n\nLinux 7.4 开发周期非常繁忙，甚至在合并窗口开启之前就已开始。Arnd Bergmann 提交了移除 Linux 7.3 中已弃用的旧 32 位 Arm 平台代码的请求。\n\n合并窗口本身引入了近 20,000 次提交，而典型窗口约为 15,000 次。Linus Torvalds 在开始年度家庭休假前开启了该窗口。他将大部分提交量归因于 AI 驱动的工作，并指出 7.4 有望成为下一个长期支持版本是另一个原因。\n\n此外，ext4 维护者 Theodore Ts'o 提交的 7.4-rc5 拉取请求向内核添加了超过 41,000 行代码。Linus 对规模表示担忧，并称其本应属于合并窗口。不过，这些工作最终还是被合并了。\n\n现在，宣布 Linux 7.4 发布：\n\n“好吧，最后一周相当庞大，为一个大型版本画上句号（毫不意外，linux-next 暗示下一个版本也会很大）。但没有什么特别可怕的东西，只是‘更多同类内容’，因此没有理由推迟 7.4 的发布。\n\n最后一周主要由驱动程序（一如既往的网络和 GPU）以及一些较晚的 KVM 修复（及相关自测试）主导。但其他地方也有各种零散的改动。”\n\nLinux 7.4：有哪些新特性？\n\nAMD GPU 现在默认获得 HDMI 2.1 固定速率链路支持。该功能此前已合入，但一直等到可变刷新率相关部分就绪后才启用。FreeSync 和 VRR 可通过 HDMI 2.1 工作。兼容的显示器和电视还可以使用自动低延迟模式，在游戏中切换到更低延迟的设置。\n\n集成显卡也获得了加速。AMDGPU 驱动现在默认开启 PerfOpt。因此，iGPU 在访问系统内存时跳过相关步骤，AI 工作负载应受益最大。\n\nRyzen AI 9 HX 370 笔记本获得了调度器修复，调度器现在更倾向于选择更快的空闲核心，而不是让任务留在其缓存组附近。其他 Zen 5 和 Zen 5c Ryzen 芯片也可能获得同样的好处。\n\n同样，Intel 的 Xe 驱动为 Battlemage 等独立 GPU 获得了相关支持。它现在在迁移队列上使用超低延迟调度。\n\n明年即将推出的 Nova Lake 笔记本获得了对其摄像头背后 IPU8 图像处理单元的内核支持。IPU6 驱动还为 Panther Lake 添加了 IPU7 和 IPU7.5 支持。\n\nTDX 机密计算功能通过动态 PAMT 节省内存。\n\nTDX 认证引用也获得了灵活的缓冲区大小。旧的固定 128k 缓冲区对于后量子密码学来说太小。内核现在会向 TDX 模块询问缓冲区应该多大。\n\nExt4 获得可选的缓冲 IOmap 支持，大写入量显著加速。它用 IOmap 框架替换了文件系统的 buffer head 使用。读取收益较为有限。\n\n该功能默认关闭，需要挂载选项启用。在线碎片整理、内联数据、fscrypt 和 data=journal 模式等功能与之不兼容。Ext4 会在需要时自动回退到原始 I/O 路径。\n\nVFS 层现在对某些操作同步关闭文件。这降低了同时关闭大量文件描述符的进程的延迟。\n\nkeyrings 现在可以通过固定的特殊密钥 ID 访问。此前，用户空间必须从 /proc/keys 中找出它们的序列号。\n\n本版本的其他值得注意的变化包括：\n\nValve 的 Steam Frame VR 头显现已获得主线内核支持。\n\nApple M4 和 A18 Pro 的初步支持已加入，但目前仅能启动内核并显示控制台。\n\nGoogle 的 Tensor G5 芯片及使用它的 Pixel 10 手机现已获得主线内核支持。\n\n来自 ASUS、HP 和 Lenovo 的三款骁龙 X2 Elite 笔记本现在可以启动 Linux，但摄像头和 HDMI 输出等功能尚未全部正常工作。\n\nRaspberry Pi Touch Display 2 现在可与主线内核配合工作。\n\n如果你使用的是滚动发行版，或像这样的混合滚动发行版，那么你只需运行一条系统命令……"
+  },
+  "c28f7e3451ac5f569e2f311c669bc1fd": {
+    "id": "c28f7e3451ac5f569e2f311c669bc1fd",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Linux-7.5-Attestation-Subsystem",
+    "title_en": "Linux 7.5 Prepares Attestation Subsystem",
+    "summary_en": "The Linux Trusted Security Module (TSM) changes merged today for the Linux 7.5 kernel have laid out the initial Attestation Subsystem...",
+    "pub_date": "Mon, 21 Dec 2026 21:00:44 -0500",
+    "title_zh": "Linux 7.5 准备引入证明子系统",
+    "summary_zh": "Linux 7.5 内核合并了可信安全模块（TSM）的更新，初步建立了证明子系统（Attestation Subsystem）。该子系统旨在为 TPM、机密计算组件及其他设备端安全硬件提供一个统一的归属，以支持平台、TEE 和设备信任根，减少碎片化。新子系统将容纳各类证明与信任根驱动，使程序无需了解底层硬件即可扩展寄存器或请求证据。",
+    "fulltext_zh": "Linux 7.5 准备引入证明子系统\n2026年12月21日 美国东部时间晚上9:00\n\n今天为 Linux 7.5 内核合并的 Linux 可信安全模块（TSM）变更，初步构建了证明子系统。\n\nLinux 内核正在内核树中建立一个证明子系统，用于汇集所有“ROT”硬件驱动。对于 TPM、机密计算组件以及其他设备端安全硬件，证明子系统今后将更好地作为它们的归属，以减少碎片化。\n\n近几个月内核邮件列表上讨论的需求是建立一个集中的证明子系统：\n\n“Linux 有多个证明接口，每个都绑定到一种技术。扩展测量值需要针对 TPM、CCA、TDX 和 SEV 的设备特定流程，这些流程都不可发现；请求签名引用则需要另一套流程，还包括 SPDM。新的信任根除了硬塞进 tsm_report 和 tsm_mr 之外没有合乎逻辑的归属：tsm_report 只覆盖报告，MR 归入 tsm_mr，而 SPDM 两者都不适合。\n\n本系列补丁添加了一个通用的证明子系统。其目标是通过一个模型支持平台、TEE 和设备信任根，包括 TPM2、TDX、SEV-SNP、Arm CCA、FIRME、Caliptra 以及 PCI/TSM 支持的设备，使程序无需了解背后的硬件即可扩展寄存器或请求证据。”\n\n目前正在建立目录，以便今后容纳不同的证明/ROT 驱动。\n\n新的证明子系统文档将其描述为：\n\n“证明子系统旨在支持所有信任根（ROT）的驱动，包括 CPU 本地的 ROT 以及通过 SPDM 访问的设备端 ROT。信任根的一个众所周知的例子是可信平台模块（TPM），不过如今存在许多针对更简单 ROT 的不同规范。\n\n一般来说，ROT 是一种安全持有私钥的硬件设备，能够生成反映其当前状态的签名证据，并且通常包含测量寄存器系统，以创建由其私钥签名的防篡改日志。复杂的 ROT 还可能提供密封等功能。\n\nROT 已成为服务器领域的一项重要安全技术。它们用于确保供应链未被篡改，并直接确认设备正在运行预期的、未被篡改的固件和软件。”\n\nLinux 7.5 使列出大目录的速度提升 8~21%\nLinux 7.5 合并优化，使 Landlock 操作时间减少 18 倍\nGNU Linux-Libre 7.4 发布，“解放固件”呼吁逆向工程更多固件\nLinux 7.4 发布，性能更强，默认启用 AMD HDMI 2.1 并支持新硬件\nLinux 7.5 将移除其 BIOS 内存损坏检查器——它已损坏 5 年以上\nLinux 7.5 将迎来许多令人兴奋的特性：AMD RDNA5、Intel GPU D 系列默认、AI Agent Skills\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他\n\nOracle VirtualBox 显然已走到尽头\n前 VirtualBox 开发者正考虑创建分支，以免它“消亡”\nLinux 7.4-rc7 发布——Torvalds：“这个季节就忽略那些 LLM 噪音吧”\nPureDarwin 2026.12 发布——8 年来首个版本，基于 Apple 开源代码构建\nOxygen Labs 项目试验新的 KDE 样式概念\nLinux 程序加载速度提升 2.7 倍至 11 倍，实验性研究\nLinux 7.4 是给 AMD 用户的绝佳圣诞礼物，带来 HDMI 2.1、PerfOpt 等\nX.Org Server 26.1 发布，为五年来首个主要版本\n\n在享受无广告浏览的同时，\n单页文章查看\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026 by\nAl"
+  },
+  "ecf0b2c4cfead70a2e907204472ae7ae": {
+    "id": "ecf0b2c4cfead70a2e907204472ae7ae",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Linux-7.5-KCSAN-Rust",
+    "title_en": "Linux 7.5 KCSAN To Help Detect Data Races In The Rust Kernel Code",
+    "summary_en": "While safe Rust code is designed to completely prevent the possibility of data races at compile-time thanks to its design with borrowing rules, traits, and enforced sync primitives, in practice for Rust code within the Linux kernel it's not completely protected. But with Linux 7.5 it will be more safe than the status quo thanks to Kernel Concurrency Sanitizer \"KCSAN\" support for Rust...",
+    "pub_date": "Mon, 21 Dec 2026 20:35:15 -0500",
+    "title_zh": "Linux 7.5 KCSAN 将帮助检测 Rust 内核代码中的数据竞争",
+    "summary_zh": "Linux 7.5 的内核并发检测器（KCSAN）将支持 x86_64 架构上的 Rust 代码插桩，用于检测内核 Rust 代码内部以及 C 与 Rust 代码之间的数据竞争。由于内核 Rust 代码目前仍依赖大量与 C 交互的底层抽象，编译期无法完全保证无数据竞争，因此需要工具支持。该集成已随 KCSAN 拉取请求提交，未来可能扩展到其他架构。",
+    "fulltext_zh": "Linux 7.5 KCSAN 将帮助检测 Rust 内核代码中的数据竞争 - Phoronix\n\nLinux 7.5 KCSAN 将帮助检测 Rust 内核代码中的数据竞争\n2026年12月21日 美国东部时间晚上8:35发布。\n\n尽管安全的 Rust 代码凭借其借用规则、trait 和强制同步原语的设计，旨在在编译期完全杜绝数据竞争的可能性，但在 Linux 内核中的 Rust 代码实践中，它并未得到完全保护。不过，借助内核并发检测器（Kernel Concurrency Sanitizer），Linux 7.5 将比现状更加安全。\n\n由于 Linux 内核的 Rust 代码至少在可预见的未来仍依赖许多与 C 代码交互的底层抽象，数据竞争保护无法在编译期得到保证。在 Linux 7.5 中，内核并发检测器的插桩正在为 x86_64 上的 Rust 代码推出支持，以提供帮助检测数据竞争的工具。\n\n“为 x86_64 上的 Rust 代码启用 KCSAN 插桩。这允许检测内核 Rust 代码内部以及 C 与 Rust 代码之间的数据竞争。Rust 的目标之一是避免数据竞争，但在许多底层抽象与 C 侧交互的地方验证这一点需要工具支持。”\n\n这一初步覆盖范围使 KCSAN 能够检测内核 Rust 代码自身以及所有常见 C 与 Rust 代码之间的数据竞争。该 KCSAN 集成已于今日作为 Linux 7.5 的 KCSAN 拉取请求的一部分发出。目前仅适用于 x86_64 构建，但随着时间推移，可能会覆盖其他架构。\n\nGit 2.98 发布，正接近 Git 3.0\nRust SR-IOV 与 VFIO 基础设施将登陆 Linux 7.5\nPHP 8.6.1 发布，包含最新关键安全修复\n实验性研究使 Linux 程序加载速度提升 2.7 倍至 11 倍\nchipStar 1.4 为运行 AMD HIP 程序带来实验性 Vulkan 后端\nZed 编辑器拆分出其 GPUI Rust UI 框架\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持现状、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他\n\nOracle VirtualBox 似乎已走到尽头\n前 VirtualBox 开发者正考虑创建分支，以免其“消亡”\nLinux 7.4-rc7 发布 - Torvalds：“这个季节就忽略那些 LLM 噪音吧”\nPureDarwin 2026.12 发布 - 8 年来首个版本，基于 Apple 开源代码构建\nOxygen Labs 项目正在试验新的 KDE 样式概念\n实验性研究使 Linux 程序加载速度提升 2.7 倍至 11 倍\nLinux 7.4 是给 AMD 用户的绝佳圣诞礼物，带来 HDMI 2.1、PerfOpt 等\nX.Org Server 26.1 发布，为五年来首个主要版本\n\n在享受无广告浏览的同时，\n单页文章视图\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "d6a001d08797ca6de3d44b72aa5a3750": {
+    "id": "d6a001d08797ca6de3d44b72aa5a3750",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Intel-Mesa-Xe35-FP8",
+    "title_en": "Intel's Open-Source Mesa Graphics Driver Code Enables FP8 For Nova Lake P / Xe35",
+    "summary_en": "The latest open-source Intel Mesa graphics driver improvements to land in the mainline codebase prior to closing out 2026 is getting ready the FP8 support debuting with the Intel Xe35 graphics IP version, which is found initially for Nova Lake P and Crescent Island (Intel GPU D Series) hardware...",
+    "pub_date": "Mon, 21 Dec 2026 20:20:02 -0500",
+    "title_zh": "Intel开源Mesa图形驱动代码为Nova Lake P / Xe35启用FP8支持",
+    "summary_zh": "Intel在Mesa 27.0中为Xe35图形IP（首发于Nova Lake P和Crescent Island/Intel GPU D系列）启用了原生FP8支持，并同步在着色器编译器中接入HF8与BF8浮点类型。此前Intel GPU计算栈的IGC与计算运行时已为Xe3P做好准备，Linux 7.5内核驱动也将默认启用GPU D系列与Nova Lake P图形，两者预计2027年第一季度稳定发布。",
+    "fulltext_zh": "Intel开源Mesa图形驱动代码为Nova Lake P / Xe35启用FP8支持 - Phoronix\n\nIntel开源Mesa图形驱动代码为Nova Lake P / Xe35启用FP8支持\n发布于2026年12月21日 08:20 PM EST。\n\n在2026年收官之前合入主线代码库的最新Intel开源Mesa图形驱动改进，正在为随Intel Xe35图形IP版本首次亮相的FP8支持做准备，该IP最初见于Nova Lake P和Crescent Island（Intel GPU D系列）硬件。\n\n如今，Mesa Iris/ANV驱动代码已为Intel Xe3P / Xe35图形硬件开放FP8支持，这也是其图形驱动路径中首次启用原生FP8。\n\n今天合入Mesa 27.0的补丁还为Intel着色器编译器代码接入了HF8和BF8浮点类型。\n\n对Intel用户空间图形驱动代码中这项FP8支持感兴趣的读者，可以查看今天合入Mesa Git的全部补丁。在Intel GPU计算栈方面，他们已为Xe3P做好准备，向Intel Graphics Compiler和Intel Compute Runtime提交了相应改动。\n\n即将到来的Linux 7.5内核中，Xe内核驱动将默认启用Intel GPU D系列，并默认启用Nova Lake P图形。因此，随着Linux 7.5和Mesa 27.0都在第一季度作为稳定版发布，希望这能为2027年亮相的这些新Intel产品提供一个良好的稳定基线。\n\nIntel oneDNN 3.15将RISC-V从实验性提升为生产级\nIntel Slim Bootloader 26.12发布，支持Panther Lake与Wildcat Lake\nIntel Xe3图形在Linux上通过一行代码最高提升12.6%性能\nIntel发布Slim Bootloader 26.06，带来新平台支持与功能\nGCC 17编译器合入ACEv2 + AVX10.3、Intel Razor Lake与Coral Rapids支持\nLinux重新为Intel coretemp CPU温度驱动配备了维护者\n\nMichael Larabel是Phoronix.com的主要作者，于2004年创办该网站，专注于丰富Linux硬件体验。Michael已撰写超过20,000篇文章，涵盖Linux硬件支持现状、Linux性能、图形驱动及其他主题。Michael还是Phoronix Test Suite、Phoromatic和OpenBenchmarking.org自动化基准测试软件的首席开发者。可通过以下方式关注他。\n\nOracle VirtualBox似乎已走到尽头\n前VirtualBox开发者正考虑创建分支，以免其“消亡”\nLinux 7.4-rc7发布 - Torvalds：“这个季节就忽略那些LLM噪音吧”\nPureDarwin 2026.12发布 - 8年来首个版本，基于Apple开源代码构建\nOxygen Labs项目正在试验新的KDE样式概念\n实验性研究使Linux程序加载速度提升2.7倍至11倍\nLinux 7.4是给AMD用户的绝佳圣诞礼物，带来HDMI 2.1、PerfOpt等\nX.Org Server 26.1发布，为五年来首个主要版本\n\n同时享受无广告浏览、单页文章视图\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "3ef8f22172076056d5966efe4ddad290": {
+    "id": "3ef8f22172076056d5966efe4ddad290",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Linux-7.5-No-Zen-6-VMScape",
+    "title_en": "Linux 7.5 Merges Change To Confirm AMD Zen 6 CPUs Not Affected By VMScape",
+    "summary_en": "Linux 7.5 landed a patch today so VMScape security mitigations are no longer unnecessarily applied to new AMD Zen 6 Ryzen and EPYC processors...",
+    "pub_date": "Mon, 21 Dec 2026 17:42:29 -0500",
+    "title_zh": "Linux 7.5 合并变更以确认 AMD Zen 6 CPU 不受 VMScape 影响",
+    "summary_zh": "Linux 7.5 合并了一项补丁，不再对 AMD Zen 6 Ryzen 和 EPYC 处理器不必要地应用 VMScape 安全缓解措施。VMScape 是一种 Spectre 分支目标注入漏洞，影响 Zen 1 至 Zen 5 及部分 Intel 处理器。Zen 6 因具备新的 BTB 上下文隔离功能而不受影响，该功能已在 Linux 7.4 中启用。",
+    "fulltext_zh": "Linux 7.5 合并变更以确认 AMD Zen 6 CPU 不受 VMScape 影响\n\n2026 年 12 月 21 日 下午 05:42 EST。\n\nLinux 7.5 今日合入了一项补丁，使 VMScape 安全缓解措施不再被不必要地应用于新的 AMD Zen 6 Ryzen 和 EPYC 处理器。\n\nVMScape 是 Spectre 分支目标注入（BTI）漏洞，恶意客户机虚拟机可能污染主机用户空间中的 CPU 分支预测。VMScape 当时影响 AMD Zen 1 至 Zen 5 处理器以及部分 Intel CPU 世代。对于 Zen 6，由于该微架构不存在此漏洞，因此不需要 VMScape 缓解措施，为 Linux 7.5 合并的这项变更即表明其不受影响。\n\nZen 6 不受影响得益于其新的 BTB CTX 隔离功能，该功能本身已在 Linux 7.4 中启用。Zen 6 的分支目标缓冲区（BTB）上下文隔离功能确保不同的用户/内核和客户机/主机上下文彼此隔离。因此，正如最初将该补丁发布到 Linux 内核邮件列表时所指出的，Zen 6 不受 VMScape 影响。\n\nx86/bugs 拉取请求合入了该补丁，将 Zen 6 CPU 标记为不受 VMScape 影响。到目前为止，该系列已随 Zen 6 推出，而消费级 Ryzen Zen 6 CPU 预计将于新一年面世。\n\nAMD 的开源 FastFlowLM 1.0.17 现已全面采用 MIT 许可\nLinux 7.5 的 AMD EDAC 驱动已为配备 ECC 内存的 Zen 6 客户端做好准备\nAMD GFX1260 出现在 LLVM Git 中，面向未来具备类似 Instinct 400 能力的 AMD APU\nAMD 将其内部开源操作系统迁移至 Linux 7.3 运行，并带来其他改进\nAMD 的 FastFlowLM 1.0.16 为 Linux 带来 OGA-HIPEP 以实现 GPU 加速\nAMD 的 MOAT 正在使用 AI 代理将 NVIDIA CUDA 程序移植到 ROCm/HIP\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他\n\nOracle VirtualBox 似乎已走到尽头\n前 VirtualBox 开发者正考虑创建分支，以免其“消亡”\nLinux 7.4-rc7 发布——Torvalds：“这个季节就忽略那些 LLM 噪音吧”\nPureDarwin 2026.12 发布——8 年来首个版本，基于 Apple 开源代码构建\nOxygen Labs 项目正在试验新的 KDE 样式概念\n实验性研究使 Linux 程序加载速度提升 2.7 倍至 11 倍\nLinux 7.4 是送给 AMD 用户的绝佳圣诞礼物，带来 HDMI 2.1、PerfOpt 等\nX.Org Server 26.1 发布，为五年来首个主要版本\n\n在享受无广告浏览的同时，\n单页文章视图\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "594561f4ccde140b909de24751034b75": {
+    "id": "594561f4ccde140b909de24751034b75",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Linux-Faster-Writes-Cheap-Flash",
+    "title_en": "Linux Now 2~3x Faster For Writing To Cheap USB Flash Drives With FAT32",
+    "summary_en": "For those using cheap USB 3.0 flash drives with the common FAT32 file-system default, writing to them can be much faster when moving to the Linux 7.5 kernel thanks to a now-merged optimization...",
+    "pub_date": "Mon, 21 Dec 2026 15:06:31 -0500",
+    "title_zh": "Linux 7.5 内核让廉价 USB 闪存盘 FAT32 写入速度提升 2~3 倍",
+    "summary_zh": "Linux 7.5 内核合并了一项 FAT 文件系统驱动优化，解决了廉价 USB 3.0 闪存盘在 FAT32 文件系统下使用 flush 挂载选项时写入缓慢的问题。该补丁通过设置 I_SYNC 标志，防止关闭操作与后台刷新器同时写入同一 inode。测试显示，向廉价 USB 3 闪存盘复制 3 GiB 文件时，写入速度从 6.8-9.1 MB/s 提升至 17.2-18.0 MB/s，平均写入请求大小从 293 KB 增至 984 KB。高端 USB 闪存盘未观察到变化。",
+    "fulltext_zh": "Linux 7.5 内核让廉价 USB 闪存盘 FAT32 写入速度提升 2~3 倍 - Phoronix\n\nLinux 7.5 内核让廉价 USB 闪存盘 FAT32 写入速度提升 2~3 倍\n发布于 2026 年 12 月 21 日 下午 03:06 EST。\n\n对于使用常见 FAT32 文件系统默认设置的廉价 USB 3.0 闪存盘用户来说，升级到 Linux 7.5 内核后，写入速度将大幅提升，这得益于一项现已合并的优化。\n\n当使用廉价 USB 3.0 闪存盘、运行 FAT32 并以 \"flush\" 挂载选项挂载（UDisks 的默认设置）时，写入速度可能非常慢，因为 FAT 驱动在此模式下未设置用于指示 inode 当前正在进行回写的标志。因此，后台刷新器最终可能与关闭时的 flush 操作同时写入同一个 inode。\n\n已合并的补丁添加了一个新的辅助函数，确保设置 I_SYNC，以阻止关闭操作和刷新器并发写入同一文件。\n\nBryanna Marihugh 和 OGAWA Hirofumi 在 LLM 的帮助下编写了一个补丁来修复这一影响廉价低端闪存盘的行为，结果非常明显：\n\n\"在 v7.4-rc6 上向一个 USB 3 闪存盘（PNY，154b:00ed）复制 3 GiB 文件，之前为 6.8-9.1 MB/s，之后为 17.2-18.0 MB/s。平均写入请求大小之前为 293 KB，之后为 984 KB。\"\n\n对于高端 USB 闪存盘未观察到变化。\n\n这项 FAT 驱动改进于今日通过以下方式合并：\nLinux 7.5 移除长期过时的 OMFS 文件系统\nLinux 7.5 实现更快的 4K 直接 I/O 读取\nLinux 7.5 引入一次性创建并打开目录的能力\nKSMBD 为 Linux 7.5 带来非常出色的性能改进\nFUSE 为 Linux 7.5 带来原子打开功能\nBtrfs 在 Linux 7.5 中准备就绪，带来更多性能增强\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他：\n\nOracle VirtualBox 似乎已走到尽头\n前 VirtualBox 开发者正考虑创建分支以免其\"消亡\"\nLinux 7.4-rc7 发布 - Torvalds：\"这个季节就忽略那些 LLM 噪音吧\"\nPureDarwin 2026.12 发布 - 8 年来首个版本，基于 Apple 开源代码构建\nOxygen Labs 项目正在试验新的 KDE 样式概念\n实验性研究使 Linux 程序加载速度提升 2.7 至 11 倍\nLinux 7.4 是 AMD 用户的绝佳圣诞礼物，带来 HDMI 2.1、PerfOpt 等\nX.Org Server 26.1 发布，为五年来首个主要版本\n\n享受无广告浏览、\n单页文章视图\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "2abcf4ba4e301e544852ca2b41ad484c": {
+    "id": "2abcf4ba4e301e544852ca2b41ad484c",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/raspberry-pi-5-cm5-and-500-series-now-support-suspend-to-ram/",
+    "title_en": "Raspberry Pi 5, CM5, and 500 Series Now Support Suspend to RAM",
+    "summary_en": "Raspberry Pi 5, CM5, and 500 series gain suspend-to-RAM support, enabling low-power sleep and faster system resumption.\nThe post Raspberry Pi 5, CM5, and 500 Series Now Support Suspend to RAM appeared first on Linux Today.",
+    "pub_date": "Mon, 21 Dec 2026 08:14:16 +0000",
+    "title_zh": "Raspberry Pi 5、CM5 和 500 系列现已支持挂起到 RAM",
+    "summary_zh": "Raspberry Pi 5、CM5 和 500 系列现已获得挂起到 RAM（suspend-to-RAM）支持，可实现低功耗睡眠和更快的系统恢复。",
+    "fulltext_zh": "Raspberry Pi 5、CM5 和 500 系列现已获得挂起到 RAM 支持，可实现低功耗睡眠和更快的系统恢复。\n\n该文章《Raspberry Pi 5、CM5 和 500 系列现已支持挂起到 RAM》最初发布于 Linux Today。"
+  },
+  "2bb2c311912c25a9b9d0a2fb3aa6b839": {
+    "id": "2bb2c311912c25a9b9d0a2fb3aa6b839",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/sqlite-creator-confirms-shift-to-ai-assisted-development/",
+    "title_en": "SQLite Creator Confirms Shift to AI-Assisted Development",
+    "summary_en": "SQLite creator Richard Hipp discusses AI-assisted development and how artificial intelligence is influencing the database project's development workflow.\nThe post SQLite Creator Confirms Shift to AI-Assisted Development appeared first on Linux Today.",
+    "pub_date": "Mon, 21 Dec 2026 08:10:27 +0000",
+    "title_zh": "SQLite 创始人确认转向 AI 辅助开发",
+    "summary_zh": "SQLite 创始人 Richard Hipp 讨论了 AI 辅助开发，以及人工智能如何影响该数据库项目的开发工作流程。",
+    "fulltext_zh": "SQLite 创始人 Richard Hipp 讨论了 AI 辅助开发，以及人工智能如何影响该数据库项目的开发工作流程。\n\n这篇文章《SQLite 创始人确认转向 AI 辅助开发》最初发布于 Linux Today。"
+  },
+  "4b6faf74be0ecd5422dcb47f1feb293d": {
+    "id": "4b6faf74be0ecd5422dcb47f1feb293d",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/zizmor-open-source-static-analysis-tool-for-ci-cd-systems/",
+    "title_en": "Zizmor: Open-source static analysis tool for CI/CD systems",
+    "summary_en": "Zizmor is an open-source static analysis tool that detects security vulnerabilities and misconfigurations in GitHub Actions workflows.\nThe post Zizmor: Open-source static analysis tool for CI/CD systems appeared first on Linux Today.",
+    "pub_date": "Mon, 21 Dec 2026 07:59:51 +0000",
+    "title_zh": "Zizmor：面向CI/CD系统的开源静态分析工具",
+    "summary_zh": "Zizmor是一款开源静态分析工具，用于检测GitHub Actions工作流中的安全漏洞和错误配置。该工具可帮助开发者在CI/CD流程中发现潜在风险，提升自动化管道的安全性。",
+    "fulltext_zh": "Zizmor是一款开源静态分析工具，可检测GitHub Actions工作流中的安全漏洞和错误配置。\n\n文章《Zizmor：面向CI/CD系统的开源静态分析工具》最初发布于Linux Today。"
+  },
+  "aea3b235d0b2186f4c982a30dda34825": {
+    "id": "aea3b235d0b2186f4c982a30dda34825",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/shelly-3-4-3-arch-linux-package-manager-expands-terminal-interface/",
+    "title_en": "Shelly 3.4.3 Arch Linux Package Manager Expands Terminal Interface",
+    "summary_en": "Shelly 3.4.3 expands its terminal interface, enhancing package management and command-line functionality for Arch Linux users.\nThe post Shelly 3.4.3 Arch Linux Package Manager Expands Terminal Interface appeared first on Linux Today.",
+    "pub_date": "Mon, 21 Dec 2026 07:54:17 +0000",
+    "title_zh": "Shelly 3.4.3 Arch Linux 包管理器扩展终端界面",
+    "summary_zh": "Shelly 3.4.3 扩展了终端界面，增强了 Arch Linux 用户的包管理和命令行功能。",
+    "fulltext_zh": "Shelly 3.4.3 扩展了其终端界面，增强了 Arch Linux 用户的包管理和命令行功能。\n\n文章《Shelly 3.4.3 Arch Linux 包管理器扩展终端界面》首次发布于 Linux Today。"
+  },
+  "50dab4991bed2f558f7c60950a2d86a3": {
+    "id": "50dab4991bed2f558f7c60950a2d86a3",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/cairo-dock-3-7-improves-cosmic-and-wayfire-support-drops-gnome-50-support/",
+    "title_en": "Cairo-Dock 3.7 Improves COSMIC and Wayfire Support, Drops GNOME 50 Support",
+    "summary_en": "Cairo-Dock 3.7 improves compatibility with COSMIC and Wayfire while dropping GNOME 50 support, bringing changes to desktop integration.\nThe post Cairo-Dock 3.7 Improves COSMIC and Wayfire Support, Drops GNOME 50 Support appeared first on Linux Today.",
+    "pub_date": "Mon, 21 Dec 2026 07:51:10 +0000",
+    "title_zh": "Cairo-Dock 3.7 改进对 COSMIC 和 Wayfire 的支持，放弃对 GNOME 50 的支持",
+    "summary_zh": "Cairo-Dock 3.7 发布，改进了与 COSMIC 和 Wayfire 桌面环境的兼容性，同时放弃对 GNOME 50 的支持，并对桌面集成进行了多项调整。",
+    "fulltext_zh": "Cairo-Dock 3.7 改进了与 COSMIC 和 Wayfire 的兼容性，同时放弃对 GNOME 50 的支持，并带来桌面集成方面的变化。\n\n文章《Cairo-Dock 3.7 改进对 COSMIC 和 Wayfire 的支持，放弃对 GNOME 50 的支持》最先出现在 Linux Today 上。"
+  },
+  "dca177e8c55d5cd347be38b57435ff2d": {
+    "id": "dca177e8c55d5cd347be38b57435ff2d",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/juno-tab-4-wi-fi-linux-tablet-is-now-officially-available-for-purchase",
+    "title_en": "Juno Tab 4 Wi-Fi Linux Tablet Is Now Officially Available for Purchase",
+    "summary_en": "Juno Computers announced that the Juno Tab 4 Wi-Fi Linux-powered tablet is now officially available for purchase with the keyboard and stylus pen included in the box.\nThe post Juno Tab 4 Wi-Fi Linux Tablet Is Now Officially Available for Purchase appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Mon, 21 Dec 2026 15:50:39 +0000",
+    "title_zh": "Juno Tab 4 Wi-Fi Linux 平板电脑现已正式开售",
+    "summary_zh": "Juno Computers 宣布，搭载 Linux 系统的 Juno Tab 4 Wi-Fi 平板电脑现已正式开售，包装内附赠键盘和触控笔。",
+    "fulltext_zh": "Juno Computers 宣布，搭载 Linux 系统的 Juno Tab 4 Wi-Fi 平板电脑现已正式开售，包装内附赠键盘和触控笔。"
+  },
+  "952416c145d86c6d3792e3892547e1d9": {
+    "id": "952416c145d86c6d3792e3892547e1d9",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/firefox-162-0-2-is-out-with-fixes-for-tab-crashes-rtl-text-and-webrtc-calls",
+    "title_en": "Firefox 162.0.2 Is Out with Fixes for Tab Crashes, RTL Text, and WebRTC Calls",
+    "summary_en": "Mozilla Firefox 162.0.2 open-source web browser is now available for download with various fixes for X and YouTube sites, WebRTC calls, and sites that use SVG text effects.\nThe post Firefox 162.0.2 Is Out with Fixes for Tab Crashes, RTL Text, and WebRTC Calls appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Mon, 21 Dec 2026 14:42:39 +0000",
+    "title_zh": "Firefox 162.0.2 发布，修复标签页崩溃、RTL 文本和 WebRTC 通话问题",
+    "summary_zh": "Mozilla 发布 Firefox 162.0.2，修复了 X 和 YouTube 网站、WebRTC 通话以及使用 SVG 文本效果的网站中的多项问题，并解决了标签页崩溃和 RTL 文本显示问题。",
+    "fulltext_zh": "Mozilla Firefox 162.0.2 开源网页浏览器现已可供下载，修复了 X 和 YouTube 网站、WebRTC 通话以及使用 SVG 文本效果的网站中的多项问题。"
+  },
+  "f3e17fd9a2035ab3a65dbc6fdec2cb51": {
+    "id": "f3e17fd9a2035ab3a65dbc6fdec2cb51",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/sparkylinux-8-5-released-with-linux-kernel-7-4-support-and-debian-13-8-base",
+    "title_en": "SparkyLinux 8.5 Released with Linux Kernel 7.4 Support and Debian 13.8 Base",
+    "summary_en": "SparkyLinux 8.5 distribution is now available for download with support for Linux kernel 7.4, the latest updates from Debian 13.8 “Trixie”, and more.\nThe post SparkyLinux 8.5 Released with Linux Kernel 7.4 Support and Debian 13.8 Base appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Mon, 21 Dec 2026 13:35:31 +0000",
+    "title_zh": "SparkyLinux 8.5 发布，支持 Linux 内核 7.4 并基于 Debian 13.8",
+    "summary_zh": "SparkyLinux 8.5 现已开放下载，新增对 Linux 内核 7.4 的支持，并整合了 Debian 13.8“Trixie”的最新更新。",
+    "fulltext_zh": "SparkyLinux 8.5 发行版现已可供下载，支持 Linux 内核 7.4，并包含来自 Debian 13.8“Trixie”的最新更新等更多内容。"
+  },
+  "db7e53d4137866f7341cbc5bd65ba356": {
+    "id": "db7e53d4137866f7341cbc5bd65ba356",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/mixxx-2-6-open-source-dj-app-released-with-stem-file-and-appimage-support",
+    "title_en": "Mixxx 2.6 Open-Source DJ App Released with STEM File and AppImage Support",
+    "summary_en": "Mixxx 2.6 open-source virtual DJ software for performing live mixes is now available for download as a major update that brings many new features and improvements.\nThe post Mixxx 2.6 Open-Source DJ App Released with STEM File and AppImage Support appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Mon, 21 Dec 2026 12:32:23 +0000",
+    "title_zh": "Mixxx 2.6 开源 DJ 应用发布，支持 STEM 文件和 AppImage",
+    "summary_zh": "开源虚拟 DJ 软件 Mixxx 2.6 正式发布，这是一次重大更新，带来众多新功能与改进，新增对 STEM 文件和 AppImage 格式的支持，可用于现场混音表演。",
+    "fulltext_zh": "Mixxx 2.6 开源虚拟 DJ 软件现已可供下载，该软件用于现场混音表演。此次重大更新带来了许多新功能和改进。"
+  },
+  "5ad605de2047bdfa7f908c294ff9a59e": {
+    "id": "5ad605de2047bdfa7f908c294ff9a59e",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/darktable-5-8-open-source-raw-image-editor-released-as-a-major-update",
+    "title_en": "Darktable 5.8 Open-Source RAW Image Editor Released as a Major Update",
+    "summary_en": "Darktable 5.8 open-source RAW image editor is now available for download with a new tone mapper for analog film simulation, support for new cameras, and much more.\nThe post Darktable 5.8 Open-Source RAW Image Editor Released as a Major Update appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Mon, 21 Dec 2026 12:02:47 +0000",
+    "title_zh": "Darktable 5.8 开源 RAW 图像编辑器发布，带来重大更新",
+    "summary_zh": "开源 RAW 图像编辑器 Darktable 5.8 现已开放下载。此次重大更新新增用于模拟胶片效果的色调映射器，支持更多新相机型号，并带来大量其他改进。",
+    "fulltext_zh": "Darktable 5.8 开源 RAW 图像编辑器现已可供下载，新增用于模拟胶片效果的色调映射器，支持更多新相机型号，并带来大量其他改进。"
   }
 }
