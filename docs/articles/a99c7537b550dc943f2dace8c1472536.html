@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux 7.5 新媒体驱动为 USB 高清视频采集提供两个新选择 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月23日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>Linux 7.5 新媒体驱动为 USB 高清视频采集提供两个新选择</h1>
+
+  <div class="article-summary">Linux 7.5 内核媒体子系统合并了多项更新，包括 V4L2 核心新增标准 HDMI/DisplayPort 音频控制、新传感器驱动和 HDMI 接收器驱动。最引人注目的是新增的 StarTech USB3HDCAP 驱动（usb3hdcap），支持通过 USB 3.0 采集 1080p/60fps 的 HDMI、DVI、VGA 或分量视频，同时也支持类似的 Micomsoft XCAPTURE-1 设备，为 Linux 用户提供了新的高清视频采集方案。</div>
+
+  <div class="article-body"><p>Linux 7.5 新媒体驱动为 USB 高清视频采集提供两个新选择</p><p>2026年12月22日 下午03:35 EST</p><p>Linux 7.5 内核的媒体子系统变更已于今日合并。V4L2 核心代码终于加入了标准的 HDMI/DisplayPort 音频控制。此外还有新的传感器驱动、新的 HDMI 接收器驱动，而本次媒体代码合并中最引起我注意的是一个新的 USB 采集驱动。</p><p>新的 USB 媒体采集驱动是 StarTech USB3HDCAP 驱动。这个通过新的 Kconfig 选项启用的 &quot;usb3hdcap&quot; 驱动支持 StarTech USB3HDCAP。StarTech USB3HDCAP 通过 USB 3.0 支持经由 HDMI、DVI、VGA 或分量视频接口进行 1080p / 60 FPS 采集。这款 StarTech 视频采集设备已经面世数年，目前全新产品仍可以约 220 美元的价格买到。对于需要从不同来源采集高清视频内容的用户来说，StarTech USB3HDCAP 现在成为了另一个对 Linux 友好的选择——在此之前它只有官方的 Microsoft Windows 驱动可用。</p><p>这个 usb3hdcap 驱动还支持 Micomsoft XCAPTURE-1，这是另一款类似的 USB 3.0 高清视频采集设备。Micomsoft XCAPTURE-1 / XCAPTURE-1 N 是一款日本制造的设备，外观与 StarTech 产品非常相似。这两款 USB 3.0 视频采集设备都使用了 MST3367 HDMI 接收器、TW9900 复合解码器和 CS53L21 音频编解码器。</p><p>该驱动由开源开发者 Matthew Laux 开发，经过八轮代码审查后现已进入主线内核。关于 Linux 7.5 合并的所有媒体功能变更的更多细节，请参阅相关报道。</p><p>SVT-AV2 作为首个开源 AV2 编码器可供测试</p><p>OpenShot 4.3 视频编辑器带来完整的 Vulkan 视频管线</p><p>FFmpeg 9.1 发布，包含 NVIDIA Optical Flow FRUC、APV Vulkan 编码器</p><p>REAPER 数字音频工作站实现原生 Wayland 移植</p><p>声音子系统在 Linux 7.4-rc2 中获得大量修复及笔记本/设备怪癖处理</p><p>MPV 0.42 媒体播放器带来 Wayland 改进和 HDR 增强</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创办该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过相关渠道关注他。</p><p>Oracle VirtualBox 似乎已走到尽头</p><p>前 VirtualBox 开发者考虑创建分支以免其&quot;消亡&quot;</p><p>Oxygen Labs 项目正在试验新的 KDE 风格概念</p><p>Linux 7.4 发布，带来更高性能、默认启用 AMD HDMI 2.1 及新硬件支持</p><p>实验性研究使 Linux 程序加载速度提升 2.7 倍至 11 倍</p><p>Linux 7.4 是送给 AMD 用户的绝佳圣诞礼物，带来 HDMI 2.1、PerfOpt 等</p><p>X.Org Server 26.1 发布，为五年来首个主要版本</p><p>GNU Linux-Libre 7.4 发布，呼吁&quot;解放固件&quot;并逆向工程更多固件</p><p>享受无广告浏览、单页文章视图</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026</p><p>所有使用的商标均为其各自所有者的财产。保留所有权利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Linux-7.5-Media" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

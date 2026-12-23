@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eolie 网页浏览器借 AI 之力起死回生 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月23日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">OMG! Ubuntu</span>
+  </div>
+
+  <h1>Eolie 网页浏览器借 AI 之力起死回生</h1>
+
+  <div class="article-summary">Eolie 是 Cédric Bellegarde 于 2017 年开发的 WebKitGTK 浏览器，曾以垂直标签页、批量媒体下载和 Firefox 同步等功能著称，但自 2021 年后停止更新。如今，Tomasz Joniak 基于其原始 Python 代码库创建了分支，利用 AI 将其移植到 GTK4/libadwaita 和 WebKitGTK 6，并新增了空间（类似 Firefox 容器）、标签页静音和崩溃恢复等功能。Firefox 同步因 Mozilla 关闭相关机制而缺失。新版本以 GPL 3.0 许可开源，提供 Deb 和 Flatpak 安装包，但 README 警告尚不适合作为默认浏览器。</div>
+
+  <div class="article-body"><p>Eolie 网页浏览器借 AI 之力起死回生 - OMG! Ubuntu</p><p>还记得 Cédric Bellegarde（Lollypop 音乐播放器的开发者）在 2017 年打造的 WebKitGTK 浏览器 Eolie 吗？</p><p>它曾是 GNOME Web/Epiphany 的一个有趣替代品，提供了当时独特的垂直标签页、批量媒体下载和 Firefox 同步等功能，但并未被打包进 Ubuntu（尽管有 PPA）。此外，它的最后一次官方更新是在 2021 年。</p><p>五年过去，Eolie 回来了，尽管是非官方的，这要归功于 AI/LLM 的魔力（此处请脑补不祥的闪光音效）。</p><p>Eolie Revival（图片来源：Tomasz Joniak）基于该浏览器的原始代码库，原创建者并未参与。由 AI 撰写的公告简短地说明了这一点：“Cédric 仍是原始作者，版权行上写的是他的名字”。</p><p>该项目由 Tomasz Joniak 领导。他分叉了旧的 Python 代码库，并利用 AI 将其更新至 GTK4/libadwaita 和 WebKitGTK 6。请注意，这只是对基础进行了现代化改造。新版本的外观和感觉与 Eolie 完全一致。</p><p>新功能也已加入，包括空间（类似于 Firefox 的容器），支持同一网站的不同登录，且 Cookie 相互隔离。标签页静音功能现已可用，还有崩溃后恢复页面的选项（需先启用该选项）。</p><p>Firefox 同步功能已消失，但这可能得怪 Mozilla，因为它在 2021 年关闭了旧版 Eolie 用于账户登录的机制。</p><p>尽管如此，对于想要非 Chromium 浏览器的人来说，多一个选择总是有趣的。</p><p>新开发者上周发布了 Eolie（剧透一下下一期 Linux 发布汇总）。</p><p>如果你有兴趣尝试，GitHub 上提供了适用于 Ubuntu、Linux Mint 和基于 Debian 发行版的 Deb 安装包。更喜欢 Flatpak？新版本尚未上架 Flathub（旧版本有），但你可以从 GitHub 下载 .flatpak 文件。</p><p>Eolie 是开源软件，用 Python 编写，采用 GPL 3.0 许可。根据 GitHub 上的说明，“欢迎人类和 AI 助手贡献”。</p><p>我（短暂地）试用了它，功能可用，只是有点不习惯（我太习惯 Firefox 了）。你是否愿意将日常活动托付给一个由 AI 孕育的小众浏览器分支，取决于你自己——不过项目 README 警告说，它尚未准备好成为任何人的默认浏览器。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.omgubuntu.co.uk/2026/12/eolie-web-browser-is-back-from-the-dead-thanks-to-ai" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux 7.5 对平台配置文件处理进行全面改造 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #8b5cf61a; color: #8b5cf6;
+    border: 1px solid #8b5cf630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月23日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">桌面环境</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>Linux 7.5 对平台配置文件处理进行全面改造</h1>
+
+  <div class="article-summary">Linux 7.5 对平台配置文件（Platform Profile）基础设施进行了重构，使其不再与 ACPI 绑定，并支持暴露多个平台配置文件接口。原有的 sys/firmware/acpi/platform_profile* sysfs 接口被视为遗留接口，新增了 /sys/class/platform-profile/platform-profile-X/ 下的 name、choices 和 profile 接口。该改动由高通工程师 Daniel Lezcano 主导，旨在提升代码健壮性并适应嵌入式控制器等多种平台管理机制。</div>
+
+  <div class="article-body"><p>Linux 7.5 对平台配置文件处理进行全面改造</p><p>2026年12月22日 下午02:50 EST</p><p>多年来，Linux 内核一直在支持的笔记本电脑/台式机上暴露 ACPI 平台配置文件（Platform Profile）接口，允许操作系统/用户空间根据硬件情况以及用户是希望优化系统以实现最低能耗、低温运行、安静运行、平衡模式，还是追求最大原始性能，在固件管理的功耗、热和风扇运行模式之间切换。该平台配置文件接口已通过 sysfs 在支持的硬件上暴露，便捷的 UI 切换开关也已进入各大桌面环境。随着 Linux 7.5 的到来，这一平台配置文件基础设施正在被重塑。</p><p>已合并到 Linux 7.5 的改动使平台配置文件处理不再依赖固件，并更改接口以反映其不再与 ACPI 绑定，同时增加了轻松暴露多个平台配置文件接口的能力。平台配置文件并不显式绑定于 ACPI，尽管到目前为止它们一直位于 Linux 内核的 ACPI 代码之下，且代码最初是针对 ACPI 系统编写的。平台配置文件也可以由嵌入式控制器（EC）或其他平台特定机制管理。</p><p>高通工程师 Daniel Lezcano 一直在努力清理 Linux 内核中的平台配置文件代码，使其在不同用例下更加健壮，并去除与 ACPI 的绑定。由于不再绑定于 ACPI 且需要支持多个平台配置文件，现有的 sys/firmware/acpi/platform_profile 和 sys/firmware/acpi/platform_profile_choices sysfs 接口被视为遗留接口。它现在由一个新增的 Kconfig 选项（默认启用）控制，但计划在 Linux 2028 LTS 内核之后移除这一遗留接口。</p><p>新的固件无关接口为：/sys/class/platform-profile/platform-profile-X/name 用于表示该平台的名称，/sys/class/platform-profile/platform-profile-X/choices 用于表示平台配置文件选项，/sys/class/platform-profile/platform-profile-X/profile 用于表示该单个平台所选的平台配置文件。其中 X 根据系统暴露的平台配置文件数量进行编号。</p><p>这一平台配置文件代码的重构已合并到 Linux 7.5，以便未来在 Linux 上实现更健壮的平台配置文件。</p><p>Linux 7.5 使动态调试快许多倍</p><p>Linux 7.3 确认为今年的 LTS 内核</p><p>Linux 7.5 内核将通过最新的 Kbuild 优化实现更快编译</p><p>Linux 7.5 准备引入证明子系统</p><p>Linux 7.5 使列出大目录快 8~21%</p><p>Linux 7.5 合并优化使 Landlock 操作时间减少 18 倍</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他</p><p>Oracle VirtualBox 似乎走到了尽头</p><p>前 VirtualBox 开发者正考虑创建分支以免其“消亡”</p><p>Oxygen Labs 项目正在试验新的 KDE 样式概念</p><p>Linux 7.4 发布，性能更强，默认启用 AMD HDMI 2.1 并支持新硬件</p><p>Linux 程序加载通过实验性研究快 2.7 倍至 11 倍</p><p>Linux 7.4 是给 AMD 用户的绝佳圣诞礼物，带来 HDMI 2.1、PerfOpt 等</p><p>X.Org Server 26.1 发布，为五年来首个主要版本</p><p>GNU Linux-Libre 7.4 发布，呼吁“解放固件”并逆向工程更多固件</p><p>享受无广告浏览、单页文章查看</p><p>法律免责声明、隐私政策、Cookie</p><p>版权</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Linux-7.5-Platform-Profile" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

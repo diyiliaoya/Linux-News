@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LibreOffice 表示在“免费”措辞引发免费软件担忧后仍保持开源 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #10b9811a; color: #10b981;
+    border: 1px solid #10b98130;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月23日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">软件应用</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>LibreOffice 表示在“免费”措辞引发免费软件担忧后仍保持开源</h1>
+
+  <div class="article-summary">文档基金会（TDF）更新章程后，其中“免费提供”的措辞引发外界担忧 LibreOffice 可能沦为免费软件。TDF 明确表示 LibreOffice 仍是自由开源软件，许可证不变，仍采用 MPL 2.0。两名董事会成员投了反对票，认为将“自由使用”改为“免费使用”重新定义了自由软件。TDF 否认这一解读，称修改并非迈向新许可证或专有模式，并说明章程还调整了董事会与成员规则。</div>
+
+  <div class="article-body"><p>LibreOffice 表示在“免费”措辞引发免费软件担忧后仍保持开源</p><p>LibreOffice 表示在“免费”措辞引发免费软件担忧后仍保持开源</p><p>文档基金会表示，在新出现的“免费”措辞引发免费软件担忧后，LibreOffice 仍将保持开源。其两名董事会成员对该修改投了反对票。</p><p>LibreOffice 仍是自由开源软件，其许可证不会改变。LibreOffice 背后的组织文档基金会（The Document Foundation）在其章程中出现新措辞、引发其正沦为单纯免费软件的担忧后，不得不对此作出明确说明。</p><p>此前，有关部门批准了文档基金会（TDF）更新后的章程，这家德国非营利组织表示这些章程已经生效。</p><p>在序言中，TDF 现在将其软件描述为向所有人——从企业到公共机构——提供的东西，且全部免费使用。TDF 将其描述为一项义务：以免费且可直接运行的形式（二进制文件）提供软件。</p><p>序言还称该社区独立于个人、公司和组织的利益。</p><p>该文章共列出七项修改，并附有新旧文本的德文和英文对照链接。德文为官方版本，英文为译本。</p><p>对照 2010 年宣言</p><p>2010 年的单页文件《下一个十年宣言》（Next Decade Manifesto）将免费获取办公工具列为首要承诺，排在翻译、开放格式和开放开发之前。它没有提及源代码或二进制文件。</p><p>基于开放标准的自由开源软件仍是序言中声明的目标，TDF 也保留其非营利和慈善宗旨。</p><p>除此之外，TDF 对大部分自由开源软件的措辞未作改动。如果基金会解散或清算，其资产仍归 Freies Office Deutschland 所有；若该协会不复存在，则归欧洲自由软件基金会（Free Software Foundation Europe）所有。</p><p>“人人免费使用”的目标仍与“免费”措辞并存。其他大部分修改涉及谁担任董事会和委员会成员以及他们如何行事。</p><p>免费软件担忧从何而来</p><p>源于一次董事会投票。副主席 Simon Phipps 称“删除对自由软件的提及是一个巨大的错误”，并投了反对票。</p><p>László Németh 也投了反对票。他认为，在德文文本中将“freie Nutzung”（自由使用）改为“kostenfreie Nutzung”（免费使用），是把自由软件重新定义为免费软件。他还表示，如此重大的修改需要更严格的修订程序。</p><p>TDF 拒绝这一解读。它表示，该修改并非迈向新许可证、免费增值模式或专有模式的一步。LibreOffice 仍采用 MPL 2.0，TDF 从未要求贡献者转让其版权。更改许可证需要每一位版权持有者的同意，而自 2010 年以来已有超过 2500 名开发者参与贡献。</p><p>董事会与成员规则</p><p>TDF 表示，它将其章程细则中的三分之一限制纳入了章程。此前，章程仅将同一公司的员工限制在董事会、成员委员会和顾问委员会的三分之一以内。</p><p>该限制现在也涵盖选举董事会的受托人，并计入与某一外部公司或组织的任何密切关系，例如咨询工作或持股，无论是现在存在的还是在三年内结束的。</p><p>即使是理论上可能影响决策的关系也算数，当情况不明确或有人试图规避规则时，章程推定其算数。TDF 自己的员工和服务提供商不受此限。</p><p>此外，主席和副主席现在任期为一届董事会任期，且均可辞去该职位而留在董事会。</p><p>候选人参加选举时还必须接受基金会的道德准则、受托责任和利益冲突政策，并将其视为具有约束力。</p><p>成员资格也得到澄清。为其他组织所做的工作通常不计入其中，而 TDF 的年度……</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/document-foundation-statutes-update/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
