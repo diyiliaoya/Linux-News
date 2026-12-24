@@ -27674,5 +27674,159 @@
     "title_zh": "Arch Linux 图形化软件包管理器 Shelly 3.4.4 带来全新外观与体验",
     "summary_zh": "Shelly 3.4.4 是面向 Arch Linux 发行版的图形化软件包管理器，现已开放下载。该版本带来全新外观设计、更清晰的固件升级流程以及其他多项改进。",
     "fulltext_zh": "面向 Arch Linux 发行版的图形化软件包管理器 Shelly 3.4.4 现已可供下载，带来全新外观、更清晰的固件升级以及其他改动。"
+  },
+  "01b9cf476ec238af7d5a534a0e5fedeb": {
+    "id": "01b9cf476ec238af7d5a534a0e5fedeb",
+    "source": "OMG! Ubuntu",
+    "url": "https://www.omgubuntu.co.uk/2026/12/firefox-crash-on-launch-ubuntu",
+    "title_en": "Firefox crashes on launch in Ubuntu 26.10 after kernel update",
+    "summary_en": "Some Ubuntu 26.10 users report that Firefox (and other browsers based on it) no longer open with the latest 7.3 kernel update. Affected users say Firefox, Zen Browser and LibreWolf are among browsers crash on launch after applying and booting the recent 7.3.0-23-generic kernel update. All three are said to work fine if booting into an earlier kernel update, e.g., 7.3.0-15-generic. The crashes appear to be caused the kernel update, with a fatal error in glibc&#8217;s address-resolution code menti",
+    "pub_date": "Thu, 24 Dec 2026 01:09:11 +0000",
+    "title_zh": "Ubuntu 26.10 内核更新后 Firefox 启动崩溃",
+    "summary_zh": "部分 Ubuntu 26.10 用户在更新至 7.3.0-23-generic 内核后，Firefox 及基于 Firefox 的浏览器启动时崩溃，回退旧内核或禁用 IPv6 可临时规避。问题疑似由内核更新引发 glibc 地址解析致命错误，影响范围尚不明确。",
+    "fulltext_zh": "部分 Ubuntu 26.10 用户在最新 7.3 内核更新后，Firefox（以及其他基于 Firefox 的浏览器）无法打开。\n\n在应用并启动近期的 7.3.0-23-generic 内核更新后，这些浏览器在启动时崩溃。据称，如果启动到较早的内核更新（例如 7.3.0-15-generic），这三款浏览器均能正常工作。\n\n问题被归因于内核更新，从终端尝试运行 Firefox 时，代码输出中提到了 glibc 地址解析代码中的致命错误。\n\n目前尚不清楚有多少人受到影响，也不清楚是否只影响特定的硬件或软件组合。在我的 26.10 安装环境中，安装内核更新并重启后，Firefox 启动正常：\n\n我没有遇到崩溃——你受影响了吗？\n\n对于受影响用户，一个临时解决办法是启动较早的内核版本（可能缺少最新的安全补丁），或者禁用 IPv6。\n\n据报道，关闭 IPv6 确实能让 Firefox（以及其他受影响的基于 Firefox 的浏览器）在受影响的内核上打开，而重新开启 IPv6 会再次引入该问题。这确实表明问题是由回归引起的。\n\n要在 Ubuntu 系统范围内禁用 IPv6，请打开（网络设置），选择当前活动的连接，然后（关闭 IPv6）。\n\n长期来看，系统范围内关闭 IPv6 并非好主意，但它确实能让你打开 Firefox。关闭后，你可以通过 network.dns.disableIPv6 设置在 Firefox 中禁用 IPv6，双击将其设为 true（修复后重复操作即可重新开启）。\n\n你也可以编辑浏览器配置文件的（user.js）文件，但那样稍显繁琐。\n\n大多数网站支持 IPv4，因此临时在 Firefox（或系统范围）禁用 IPv6 不应影响日常浏览。当然，仅支持 IPv6 的网站或服务在关闭该设置后将无法访问。\n\n但话说回来；开启它时，其余网络又无法访问。\n\n在找到原因并发布修复之前，一个不那么极端的解决办法是改用非 Firefox 的网页浏览器。\n\n据报道也受到影响。\n\n你在 26.10 中安装最新内核更新后，运行 Firefox 是否遇到了问题？欢迎在评论区告诉我。"
+  },
+  "42f066ae52f7bfd2bf778bd8701f61cb": {
+    "id": "42f066ae52f7bfd2bf778bd8701f61cb",
+    "source": "It's FOSS News",
+    "url": "https://itsfoss.com/news/lf-holiday-deals-26/",
+    "title_en": "Linux Foundation's Year-End Sale Gives You Up to 75% Off Certification Bundles",
+    "summary_en": "Is getting certified your New Year resolution? Linux Foundation bundles are up to 75% off, including CKA, CKAD and CKS. Offer ends December 31. So hurry up.",
+    "pub_date": "Wed, 23 Dec 2026 08:46:00 GMT",
+    "title_zh": "Linux基金会年终促销：认证套餐最高享75%折扣",
+    "summary_zh": "Linux基金会推出年终“12项假日特惠”促销，12个认证套餐最高可享75%折扣，涵盖CKA、CKAD、CKS等热门认证。优惠需通过合作伙伴渠道并使用指定优惠码，12月31日截止。认证购买后12个月内有效，含一次免费重考，适合计划在2027年考取认证的学习者。",
+    "fulltext_zh": "Linux基金会年终促销：认证套餐最高享75%折扣\n\n考取认证是你的新年决心吗？Linux基金会套餐最高可享75%折扣，包括CKA、CKAD和CKS。优惠12月31日截止，抓紧时间。\n\n如果考取认证在你的愿望清单上，Linux基金会让这第一步变得更便宜了一些。其年终“12项假日特惠”促销活动对12个认证套餐提供最高75%的折扣。\n\n你在Linux基金会官网上看不到这个优惠，因为它是通过像我们这样的合作伙伴提供的，你需要在结账时使用提到的优惠码才能享受折扣。优惠截止于\n\n云原生超级套餐\n网络安全超级套餐\n云原生开发者超级套餐\n黄金Kubestronaut套餐\n黄金Kubestronaut升级\nCKA + CKAD + CKS考试套餐\nPTCA认证路径\nCKNE认证路径\nMCPA认证路径\n\n我认为对于任何希望在Linux系统管理、DevOps或AI工程师领域建立职业生涯的人来说，这都是一个不错的交易。\n\n对这些套餐不感兴趣？使用优惠码GLIDE26FOSS，可在Linux基金会目录中的任何其他认证或课程上享受40%折扣。\n\n即使优惠结束，你始终可以使用我们的专属优惠码享受30%折扣：ITSFOSS。\n\n在结账页面应用该优惠码。折扣仅适用于新的个人购买，不可与其他优惠叠加使用。\n\n本文包含联盟链接。请阅读我们的\n\n为什么Linux基金会认证很重要\n\nLinux基金会是Linux内核背后的官方组织。它雇佣了Linux的创造者Linus Torvalds，让他能够全职从事内核工作。\n\n它也是云原生计算基金会（CNCF）的所在地，该基金会托管着Kubernetes、Prometheus以及许多其他运行现代云基础设施的项目。最近，它也成为PyTorch和模型上下文协议（MCP）等AI项目的家园。\n\n因此，当Linux基金会为你颁发Kubernetes或Linux管理认证时，证书来自维护这些技术的人。这就是为什么招聘人员认可简历上的CKA或LFCS，以及为什么这些认证在IT、DevOps和AI工程就业市场中具有分量。\n\n现在购买，年内稍后考试\n\n这就是它成为不错新年决心的原因。你只需要在12月31日之前购买，不需要立即参加考试。\n\nLinux基金会认证附带12个月的考试资格，考试包含一次免费重考。所以你今天省钱，为自己设定2027年的目标，按自己的节奏准备，并在一年内获得两次考试机会。\n\n还有一些条件下可选的退款选项，仅3天内有效。请\n\n不如网络星期一那么大，但仍然值得\n\n网络星期一的报道，你知道那是全年最好的交易。所有东西至少打五折，套餐最高打65%折扣。\n\n今年的年终优惠范围更窄。它只涵盖12个精选套餐。但如果其中一个套餐符合你的计划，与常规价格相比，你仍然能省下一大笔钱。\n\n无需犹豫的选择：CKA + CKAD + CKS考试套餐\n\n如果你不确定选哪个，就选这个。Kubernetes技能仍然是大多数云和DevOps职位列表所要求的，而这个套餐涵盖了全部三项专业Kubernetes认证。\n\n可获得三门考试：认证Kubernetes管理员（CKA）、认证Kubernetes应用开发者（CKAD）和认证Kubernetes安全专家（CKS）。\n\n这三门都是2小时的实操考试。你需要在实时Kubernetes集群上通过命令行解决真实任务，所以无法靠猜测多选题来蒙混过关。每门考试都附带Killer.sh模拟器访问权限和一次重考。\n\n。算下来每门考试约208美元。\n\n请记住，你必须先通过CKA才能参加CKS。\n\n使用优惠码12KUBEFOSS获取CKA + CKAD + CKS套餐\n\n超级套餐"
+  },
+  "3cb2d7b60b22ba26a0836adf90f9ee8d": {
+    "id": "3cb2d7b60b22ba26a0836adf90f9ee8d",
+    "source": "DistroWatch",
+    "url": "https://distrowatch.com/13083",
+    "title_en": "Distribution Release: MX Linux 25.4",
+    "summary_en": "The DistroWatch news feed is brought to you by TUXEDO COMPUTERS.  The MX Linux project has published a new update to the distribution's 25.x series. The new release, MX Linux 25.4, introduces a number of fixes, a newer kernel, and updated hardware support from Debian's Unstable branch. \"MX 25.4 is now available. All releases feature updated 6.12.122 Debian kernels,....",
+    "pub_date": "",
+    "title_zh": "发行版发布：MX Linux 25.4",
+    "summary_zh": "MX Linux 25.4 发布，属于 25.x 系列更新。该版本更新了 Debian 6.12.122 内核（Xfce-ahs 版使用 Liquorix 7.3.9 内核），AHS 版本包含 Mesa 26.1.4 及从 Debian Sid 回溯的固件，并整合了截至 Debian 13.8 的全部更新与安全补丁。此外还改进了 Live 启动系统、BusyBox、GRUB 引导加载器及微码处理，并修复了大量 MX 应用中的缺陷。",
+    "fulltext_zh": "发行版发布：MX Linux 25.4\n\n该项目发布了其 25.x 系列发行版的新更新。新版本 MX Linux 25.4 引入了多项修复、更新的内核，以及来自 Debian Unstable 分支的更新硬件支持。\n\n“MX 25.4 现已可用。所有版本均配备更新后的 Debian 6.12.122 内核，但 Xfce-ahs 版本使用 7.3.9 liquorix 内核。此外，启用 AHS 的版本包含 Mesa 26.1.4 以及从 Debian Sid 仓库回溯的固件。新版本包含截至 Debian 13.8 的全部 Debian 更新、13.8 之后的安全更新，以及 MX 仓库中的所有更新。与往常一样，我们在此过程中已推送了大部分更新（参见我们的……），但本次 ISO 构建还有一些值得注意的特定更新。Live 启动系统的改进，包括更新后的 BusyBox、live grub 引导加载器以及改进的微码处理。在 Live 启动过程中更早地创建唯一的 machine-id，以确保某些 systemd 功能正常工作，并且不会触发 systemd 的‘首次启动模式’。MX 应用中修复了大量缺陷，包括安全性和功能更新。”\n\n更多详细信息可在 MX-25.4_fluxbox_x64.iso 中找到。\n\n近期相关新闻与发布：\n发行版发布：MX Linux 25.4\n发行版发布：MX Linux 25.3\n发行版发布：MX Linux 25.2\n发行版发布：MX Linux 25.1\n发行版发布：MX Linux 25\n开发版发布：MX Linux 25 RC1\n更多 MX Linux 新闻……\n\nMX Linux 是一个面向桌面的 Linux 发行版，基于 Debian 的“Stable”分支，是 antiX 与前 MEPIS Linux 社区的合作项目。它默认使用 Xfce 桌面（另有独立的 KDE Plasma 和 Fluxbox 版本），是一款中等体量的操作系统，旨在将优雅高效的桌面与简单配置、高稳定性、可靠性能和中等占用空间相结合。\n\nhttps://forum.mxlinux.org/\n替代用户论坛\nhttps://mxlinux.org/manuals\nhttps://www.mxlinux.org/wiki"
+  },
+  "dfd5dca987a1be18d5c08b6592f2d5d9": {
+    "id": "dfd5dca987a1be18d5c08b6592f2d5d9",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Linux-7.5-SoC",
+    "title_en": "Linux 7.5 Drops Most ARM32 Board Files, Adds Apple M4 Pro/Max + M5 & Qualcomm Maili",
+    "summary_en": "Merged to Linux 7.5 Git was a very large update to the SoC tree -- including the many ARM and RISC-V Device Trees. This Linux 7.5 merge was about 50% larger than what hit the SoC tree just for the Linux 7.4 cycle! Plus 54k lines removed of old ARM code... This set of SoC updates is very big for Linux 7.5 affecting both 64-bit ARM and RISC-V...",
+    "pub_date": "Wed, 23 Dec 2026 20:43:22 -0500",
+    "title_zh": "Linux 7.5 移除大部分 ARM32 板级文件，新增 Apple M4 Pro/Max + M5 与 Qualcomm Maili 支持",
+    "summary_zh": "Linux 7.5 的 SoC 树更新规模比 7.4 周期大约 50%，移除了 5.4 万行旧 ARM 代码，包括大部分 ARM32 板级文件及无 MMU、ARM1136r2 平台支持。新增 Apple M4 Pro/Max 与 M5 初始目标、Qualcomm Maili（八核 Oryon-3）、Rockchip RK3506、Allwinner A733 等 SoC，以及 RISC-V 的 CVA6、Tenstorrent Atlantis 等平台和 Ambarella CV75 主线支持。",
+    "fulltext_zh": "Linux 7.5 移除大部分 ARM32 板级文件，新增 Apple M4 Pro/Max + M5 与 Qualcomm Maili 支持 - Phoronix\n\nLinux 7.5 移除大部分 ARM32 板级文件，新增 Apple M4 Pro/Max + M5 与 Qualcomm Maili 支持\n2026 年 12 月 23 日美国东部时间晚上 8:43 发布。\n\n已合并到 Linux 7.5 Git 的 SoC 树更新规模非常庞大——其中包括众多 ARM 和 RISC-V 设备树。此次 Linux 7.5 合并的规模比 Linux 7.4 周期进入 SoC 树的内容大约多出 50%！此外还移除了 5.4 万行旧 ARM 代码……这组 SoC 更新对 Linux 7.5 来说规模很大，同时影响 64 位 ARM 和 RISC-V。\n\nSoC 树带来了新的 ARM64 和 RISC-V 设备树文件、一些新的 SoC，同时也移除了大量旧代码。既然 Linux 7.3 已被宣布为 2026 年 LTS 内核，酝酿已久的旧 ARM 代码和板级文件移除工作现已合并。除了移除大部分剩余的 ARM32 板级文件（设备树之前的旧目标）外，无 MMU 以及基于 ARM1136r2 的 SoC 的平台支持也在先前弃用后一并移除。\n\n所谓“大部分”被移除，是指 1994 年及之后的 m68k Coldfire 2/3 以及 SuperH J2 等无 MMU 平台仍被维护。这次最新的旧 ARM 清理使代码树减少了 5.4 万行。\n\nLinux 7.5 新增的 ARM SoC 包括 Apple M4 Pro / M4 Max / M5 的初始目标。但如前所述，这些 M4 Pro/Max 和 M5 目标只是为了促进主线内核的进一步开发，目前它只能让你启动到控制台，功能极为有限……对于拥有 M4 / M5（或 M6）SoC 的用户，由 AI 驱动的 Aurora Silicon 在我对 Apple M6 Mac Mini 的初步测试中表现得出奇地好。\n\n其他新 SoC 包括采用三个 Cortex-A7 核心的 Rockchip RK3506、作为单 Cortex-A7 设计的 Qualcomm Kuno，以及作为其当前最快 SoC 的 Allwinner A733。另一个新核心是新的 Qualcomm Maili，这是一款使用八个 Oryon-3 核心的新 SoC。\n\n在 RISC-V 方面也有一些令人兴奋的新增内容：面向 P8700 RISC-V 核心的基于 FPGA 的开发板 MIPS Boston、来自 OpenHW Group 的基于 FPGA 的 RISC-V 实现 CVA6，以及搭载八个高端 RISC-V Ascalon 核心的 Tenstorrent Atlantis SoC 平台。\n\n至于新增支持的板卡，面向 Snapdragon X2 设计的 HP OmniBook Ultra kg0xxx 现已获得支持。\n\n另一个值得注意的 SoC 新增是 Ambarella SoC 的主线支持。Ambarella 自 2004 年以来一直是一家总部位于加利福尼亚的公司，专注于面向计算机视觉和 AI 边缘应用的 SoC。Linux 7.5 最初合并的是其 CV75 平台。此前该厂商一直只在下游维护其 Linux 支持。\n\n对于 Raspberry Pi 粉丝，Linux 7.5 还为重启模式支持添加了与 Raspberry Pi 固件交互的功能，用于处理 A/B 更新方案类型的用法。Raspberry Pi PMIC 驱动也终于进入主线。\n\nLinux 7.5 中 SoC 变更的完整长列表可通过现已进入 Linux Git 的拉取请求查看。\n\n面向 Rockchip RK3576 和 RK3588 SoC 的 HDMI 2.1 FRL 开源补丁已发布\nLinux 7.5 IOMMU 修复自 Linux 7.3 以来的重大 NVMe 吞吐量回退\nLinux 7.5 中的 MSI Mystic Light 驱动、Razer 风扇驱动及其他新传感器支持\nLinux 7.5 电源管理默认启用 CPPC Boost、OSPM 标称性能寄存器\n英国知识产权局就 DisplayLink 与开源 Vino 驱动的专利纠纷征求意见\nCXL 3.0 的 Back-Invalidate “BI” 与 HDM-DB 特性已为 Linux 7.5 准备就绪\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创办该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持现状、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他。\n\n前 VirtualBox 开发者正考虑创建一个分支，以免其“消亡”\nOxygen Labs 项目正在试验新的 KDE 样式概念\nLinux 7.4 已发布，带来 Gre"
+  },
+  "1404f294ceacc38d4bac1d24c4cdffd6": {
+    "id": "1404f294ceacc38d4bac1d24c4cdffd6",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/GNU-Coreutils-9.13",
+    "title_en": "GNU Coreutils 9.13 Released With Some Nice Performance Improvements",
+    "summary_en": "GNU Coreutils 9.13 is out today as a nice Christmas gift for those using this set of common core utilities to Linux systems and other platforms. With GNU Coreutils 9.13 there are some nice performance improvements making this release worthwhile...",
+    "pub_date": "Wed, 23 Dec 2026 18:40:08 -0500",
+    "title_zh": "GNU Coreutils 9.13 发布，带来多项性能提升",
+    "summary_zh": "GNU Coreutils 9.13 正式发布，为 Linux 及其他平台用户带来多项性能改进：处理小文件时避免大量内核分配，某命令在 UTF-8 输入下速度提升 10 倍，另一命令吞吐量提升最高 1.6 倍，还有命令在 ASCII 输入下快 14 倍、UTF-8 输入下快 7 倍。此外还新增速度保存与恢复、timeout 命令的 -q 选项、多调用语法支持等健壮性改进。",
+    "fulltext_zh": "GNU Coreutils 9.13 发布，带来多项性能提升\n2026 年 12 月 23 日 18:40 EST\n\nGNU Coreutils 9.13 今日发布，对于在 Linux 系统及其他平台上使用这套常用核心工具集的用户来说，是一份不错的圣诞礼物。GNU Coreutils 9.13 带来了一些可观的性能改进，使这个版本值得升级。\n\n在性能方面，处理小文件时现在避免了大量的内核分配。据称，该命令在 UTF-8 输入下现在快了 10 倍。该命令的吞吐量也提升了最高 1.6 倍。最后，该命令在 ASCII 输入下快了 14 倍，在 UTF-8 输入下快了 7 倍。\n\nGNU Coreutils 9.13 的其他改进包括：现在支持速度的保存与恢复；timeout 命令新增 -q 选项以提升健壮性和隔离性；支持多调用（multi-call）调用语法；以及其他健壮性工作。\n\nGNU Coreutils 9.13 的下载及今日发布的更多信息可通过邮件列表公告获取。\n\nGNU Gawk 5.4.2 发布，性能大幅提升\nGCC 17 功能开发将于下周结束\nAutomake 1.20 带来新功能，希望重新确立 GNU 作为领先构建系统的地位\nGCC 17 编译器合并对 AVX10V1AUX 的支持\nGNU Linux-libre 7.3-gnu 移除更多固件二进制块\nIntel 编译器工程师分享 APX 项目的最新进展\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创办该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他。\n\n前 VirtualBox 开发者正考虑创建分支，以免其“消亡”\nOxygen Labs 项目正在试验新的 KDE 样式概念\nLinux 7.4 发布，性能更强，默认启用 AMD HDMI 2.1 并支持新硬件\n实验性研究使 Linux 程序加载速度提升 2.7 倍至 11 倍\nLinux 7.5 准备引入证明（Attestation）子系统\nLinux 7.4 是送给 AMD 用户的绝佳圣诞礼物，带来 HDMI 2.1、PerfOpt 等\nX.Org Server 26.1 发布，为五年来首个主要版本\nGNU Linux-Libre 7.4 发布，“解放固件”呼吁逆向工程更多固件\n\n享受无广告浏览、单页文章视图\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "0ac023f57dedc9326ff61284784183f4": {
+    "id": "0ac023f57dedc9326ff61284784183f4",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Linux-7.5-Non-MM",
+    "title_en": "Linux 7.5 Makes Kernel Stack Traces More Straight-Away Useful With New Option",
+    "summary_en": "The non-MM changes were merged this week for the Linux 7.5 kernel and it brought a new CONFIG_KALLSYMS_LINEINFO option for making kernel stack traces more straight-away useful with being able to easily include the source file and line number in them, in a low overhead manner and without any extra steps involved by the user reporting kernel bugs...",
+    "pub_date": "Wed, 23 Dec 2026 17:02:48 -0500",
+    "title_zh": "Linux 7.5 新增选项让内核堆栈跟踪立即可用",
+    "summary_zh": "Linux 7.5 合并了非内存管理改动，新增 CONFIG_KALLSYMS_LINEINFO 选项。该选项在内核镜像中嵌入紧凑的地址到行号查找表，使内核堆栈跟踪在打印时直接显示源文件和行号，无需用户额外解码步骤。开发者 Sasha Levin 指出，这能让错误报告中的堆栈跟踪立即可用，并解决内联函数、汇编代码和模块帧难以解码的问题。",
+    "fulltext_zh": "Linux 7.5 新增选项让内核堆栈跟踪立即可用\n2026年12月23日 05:02 PM EST。\n\n本周，Linux 7.5 内核合并了非内存管理（non-MM）改动，其中引入了一个新的 CONFIG_KALLSYMS_LINEINFO 选项，使内核堆栈跟踪能够以低开销的方式轻松包含源文件和行号，从而立即可用，且无需报告内核错误的用户采取任何额外步骤。\n\nLinux 开发者 Sasha Levin 实现了 CONFIG_KALLSYMS_LINEINFO 选项，在内核镜像中嵌入紧凑的地址到行号查找表。启用后，它会直接打印源位置，包括源文件和行号，无需任何额外解码，也无需用户采取额外步骤。\n\nSasha 为这一可选的内核堆栈跟踪增强功能提出了合理的理由，认为它能让提交的错误报告立即可用，无需报告内核问题的用户采取额外步骤，同时也能让堆栈跟踪在长期内更有用：\n\n“错误报告中的堆栈跟踪通常是你唯一能得到的东西。报告者已经重启了机器，机器属于客户，或者故障来自一小时前就已拆除环境的自动化运行。最终进入报告的是符号+偏移帧列表：\next4_do_update_inode+0x2a1/0x4c0\next4_mark_iloc_dirty+0x5f/0x210\n__ext4_mark_inode_dirty+0x9c/0x330\n将其转换为源位置需要产生该跟踪的精确 vmlinux，并带有调试信息，再交给 decode_stacktrace.sh 或 addr2line 处理。实践中，缺失的正是这个产物：\n- 发行版会剥离发布的内核，并将调试信息放在一个数百兆字节的单独软件包中，该包默认不安装。事后获取它只有在仍与崩溃的构建匹配时才有帮助，而在已经更新过的机器上则无法匹配。\n- 报告者重新构建‘相同’内核来解码跟踪时，得到的偏移量并不相同。不同的编译器版本、一个更改的配置选项或不同的链接顺序都会移动符号位置。解码随后会产生看似合理但错误的行号，这比不产生行号更糟，因为没有任何东西会标记它是错误的。\n- 通过 pstore/ramoops、串行控制台、屏幕照片或客户工单系统捕获的 panic 以文本形式到达。没有二进制文件可供回溯。\n通常的回答‘请使用 CONFIG_DEBUG_INFO 重新构建并复现’会悄然终结相当一部分调查：复现者很少见，机器在生产环境中，或者报告者已经不再跟进。嵌入查找表后，上述跟踪在打印时就在崩溃的机器上自行解码，无需寻找第二个产物。\n有两种情况超出了便利性的范畴，因为符号+偏移根本无法表达它们：\n- 内联。帧命名的是内联后存活的最外层函数，因此静态辅助函数或头文件内联中的 oops 会报告调用者。偏移量是关于哪个内联体出错唯一的线索，而如果没有二进制文件，任何人都无法追踪这个线索。文件:行号则指向代码实际来源的头文件。\n- 汇编。.S 文件中的帧在普通跟踪中没有有用的解码；而在这里它们像其他帧一样解析，例如 arch/x86/entry/entry_64.S:121。\n模块帧是目前最糟糕的情况，因为解码它们需要匹配的 .ko，且该 .ko 需带调试信息构建并保留自运行时的构建。补丁 2 使它们能够自我标注，这对于树外和厂商模块尤为重要，因为阅读跟踪的人很少拥有这些模块。\n对于大规模分类处理的人员，如 syzbot 风格的流水线、发行版崩溃聚合、kdump 集群，携带文件:行号的跟踪可以按源位置聚类，而不是按随构建变化的符号+偏移聚类。相同的跟踪文本在不同内核版本之间保持可比性的时间要长得多。”\n不利的一面是，在 x"
+  },
+  "6028dce45efc3cbc11b59c575edd925f": {
+    "id": "6028dce45efc3cbc11b59c575edd925f",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/review/apple-m6-mac-mini-linux",
+    "title_en": "Running Linux On The Apple M6 Mac Mini Is Surprisingly Successful",
+    "summary_en": "Well, consider me surprised and impressed. The Apple M6 Mac Mini that just released in September is now up and running on Linux just three months later! The Aurora Silicon effort has exceeded my expectations with this latest-generation Apple M6 SoC now working on their downstream Linux codebase. Considering it was just in September that Asahi Linux rolled out its official M3 support (and remains their latest generation currently supported by that prominent Apple Silicon Linux distribution) and j",
+    "pub_date": "Wed, 23 Dec 2026 14:12:07 -0500",
+    "title_zh": "在 Apple M6 Mac Mini 上运行 Linux 出乎意料地成功",
+    "summary_zh": "Aurora Silicon 项目发布了支持 M1 至 M6 SoC 的测试版，使刚于九月发布的 Apple M6 Mac Mini 在三个月内就能运行 Linux。与禁止使用生成式 AI 的 Asahi Linux 不同，Aurora Silicon 和 Gravity Linux 积极借助 AI 加速硬件适配，进展远超预期。作者在赞助者提供的 M6 Mac Mini 上测试了基于 Fedora 的 Aurora Silicon 测试版，初步体验良好，性能基准测试结果将于下周公布。",
+    "fulltext_zh": "在 Apple M6 Mac Mini 上运行 Linux 出乎意料地成功 - Phoronix\n在 Apple M6 Mac Mini 上运行 Linux 出乎意料地成功\n发布于 2026 年 12 月 23 日下午 02:12（美国东部时间）。\n\n好吧，我确实感到惊讶和印象深刻。刚刚于九月发布的 Apple M6 Mac Mini 现在仅三个月后就能运行 Linux 了！Aurora Silicon 的努力超出了我的预期，最新一代 Apple M6 SoC 现已能在他们的下游 Linux 代码库上运行。考虑到 Asahi Linux 直到九月才推出官方 M3 支持（这仍是该知名 Apple Silicon Linux 发行版目前支持的最新一代），而就在几天前还报道了 Gravity Linux 上 Apple M4 支持的初步适配，我完全没有预料到在 2026 年就能看到 Linux 在 Apple M6 级别硬件上相当流畅地运行。\n\n昨天，Aurora Silicon 项目宣布了支持 M1 至 M6 SoC 的测试版。这非常雄心勃勃，因为 Asahi Linux 目前官方仅支持到 M3，Gravity Linux 刚刚推出 M4 支持，而上游 Linux 内核的支持基本上只在 M2 及更早机型上处于良好状态（最近添加到主线内核的 M3/M4 支持主要用于启动到控制台，尚无完整的硬件支持）。Aurora Silicon 的说明中列出了每个 SoC 及相关 Apple 产品的确切功能水平。对于最新的 M6 Mac Mini，其状态出乎意料地稳健。\n\nAurora Silicon 和 Gravity Linux 的推进速度远快于 Asahi Linux，因为它们大量利用 AI。Asahi Linux 的生成式 AI/LLM 政策认为 LLM 对其围绕软件自由和开源社区的工作支柱有害。此外，出于净室逆向工程的考虑，Asahi Linux 禁止使用生成式 AI 工具进行贡献。与此同时，Aurora Silicon 和 Gravity Linux 则公开使用 AI 来加速其硬件适配和验证。\n\n出于对 Apple M6 Mac Mini 上 Linux 前景的强烈好奇，我通过一位 Phoronix 支持者/赞助商获得了一台 M6 Mac Mini 用于 Linux 测试。本文是我对 Aurora Silicon 测试版的初步体验和想法，下周将发布 Apple M6 Linux 的初步性能基准测试结果和 CPU 对比。请期待下周在 Phoronix 上看到有趣的 Apple M6 性能和功耗/每瓦性能数据。\n\nAurora Silicon 测试版提供基于 Omarchy、Fedora、Arch Linux ARM、Debian、NixOS 和 Ubuntu 的不同版本。由于最近在 M4 上测试了基于 Fedora 的 Gravity Linux，我的初步测试使用了 Aurora Silicon 测试版的 Fedora 版本。Aurora Silicon 其他 Linux 发行版版本的测试/对比将在未来的 Phoronix 文章中呈现。\n\nApple M4 在 Gravity Linux 上的 macOS 27 与 Linux 性能对比\nGMKtec EVO-X2 Ryzen AI Max 迷你主机上的 CachyOS 与 Fedora 45 与 Ubuntu 26.10 对比\nHP ZBook Ultra G1a 上的 Ubuntu 26.10 与 Windows 11 对比显示 Linux 在 Strix Halo 上的性能优势\nSystem76 Thelio Prime 上的 CachyOS 与 Pop!_OS 与 Ubuntu 对比\nDell XPS 14 在 Omarchy 与 Ubuntu Linux 下的性能对比\nPop!_OS 26.04 LTS 与 Pop!_OS 24.04 LTS 基准测试对比\n\n享受无广告浏览，\n单页文章视图\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "a64056f81d4f70c5b8e143032481fd2b": {
+    "id": "a64056f81d4f70c5b8e143032481fd2b",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Linux-7.5-Networking",
+    "title_en": "Linux 7.5 Networking Merges Initial Infrastructure For QUIC, More WiFi 8",
+    "summary_en": "There are many exciting wired and wireless networking improvements that have been merged for the in-development Linux 7.5 kernel...",
+    "pub_date": "Wed, 23 Dec 2026 12:24:15 -0500",
+    "title_zh": "Linux 7.5 网络子系统合并 QUIC 初始基础设施及更多 WiFi 8 支持",
+    "summary_zh": "Linux 7.5 网络子系统更新亮点包括：内核 QUIC 初始基础设施合并（面向网络存储与文件系统）、IP 隧道 BIG TCP 数据包支持、更多 WiFi 8 UHR 支持与无缝漫游初步工作、高通 Ath12k 与英特尔 IWLWIFI 驱动增强、树莓派 4 巨型帧支持、AMD Pensando 网卡监控、Microchip LAN9645x DSA 驱动、Synopsys STMMAC 新增多款 SoC 支持、Realtek RTL8251B 5Gbps PHY、博通 brcmfmac 对 Apple Silicon 的 BCM4388 支持、Atheros Ath10k 实验性 USB QCA9377-7 支持、Realtek RTW89 6GHz AP 模式以及蓝牙 EKS 初始支持等。",
+    "fulltext_zh": "Linux 7.5 网络子系统合并 QUIC 初始基础设施及更多 WiFi 8 支持 - Phoronix\n\nLinux 7.5 网络子系统合并 QUIC 初始基础设施及更多 WiFi 8 支持\n2026 年 12 月 23 日 12:24 PM EST 发布。\n\n针对正在开发中的 Linux 7.5，已有大量令人兴奋的有线和无线网络改进被合并。\n\nLinux 7.5 网络子系统更新的亮点包括：\n\n- Linux 内核中 QUIC 的初始基础设施已合并。该内核内 QUIC 面向网络存储和文件系统。在 Linux 7.5 中，基础设施和核心组件代码已合并，而套接字支持仍在评审中。\n- IP 隧道的 BIG TCP 数据包即将到来，以帮助实现更高吞吐量。\n- 其他多项核心网络性能优化。\n- 围绕 UHR 的更多 WiFi 8 支持启用，以及无缝漫游的初步工作。\n- 高通 Ath12k 驱动也包含针对支持 WiFi 8 的 QCN9575 的初步工作。\n- 英特尔 IWLWIFI 驱动也在 WiFi 8 UHR 支持方面有更多工作。\n- 树莓派 4 网络支持巨型帧，以帮助提升该博通驱动的性能。\n- AMD Pensando 网卡的温度、电压和功耗监控支持。\n- 支持对 PSP 保护的套接字进行密钥更新。\n- 新的 Microchip LAN9645x DSA 交换机驱动。\n- Synopsys STMMAC 驱动现已支持 MediaTek MT8189、Amlogic T7、Rockchip RK3572 和 Synaptics SL2610。\n- 支持 Realtek RTL8251B 5Gbps PHY。\n- 博通 brcmfmac WiFi 驱动为 Apple Silicon 提供 BCM4388 支持。\n- Atheros Ath10k 驱动对 USB QCA9377-7 提供实验性支持。\n- Realtek RTW89 驱动现允许在 6GHz 上使用 AP 模式。\n- Linux 蓝牙现对 EKS 和 EKS 机会加密提供初始支持。\n\nLinux 网络变更的完整长列表可通过已为 Linux 7.5 合并的内容查看。\n\n英特尔 IWD 已九个月无活动\n树莓派 4 网络将在 Linux 7.5 中支持巨型帧以提升性能\nBRCMAX Linux 驱动发布，用于逆向工程的博通 BCM47622 802.11ax MAC\nBIG TCP 数据包将在 Linux 7.5 中进入 IP 隧道以提升吞吐量\nLinus Torvalds 在多年 WiFi 不稳定后找到一行 Ath10k Linux 驱动修复\nWireGuard v2 正在开发中，用于防范 AI 在破解安全方面的进展\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持现状、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他。\n\n前 VirtualBox 开发者正考虑创建分支以免其“消亡”\nOxygen Labs 项目正在试验新的 KDE 样式概念\nLinux 7.4 发布，性能更强，默认启用 AMD HDMI 2.1 并支持新硬件\n实验性研究使 Linux 程序加载速度提升 2.7 倍至 11 倍\nLinux 7.5 准备引入证明子系统\nLinux 7.4 是 AMD 用户的绝佳圣诞礼物，带来 HDMI 2.1、PerfOpt 等\nX.Org Server 26.1 发布，为五年来首个主要版本\nGNU Linux-Libre 7.4 发布，“解放固件”呼吁逆向工程更多固件\n\n同时享受无广告浏览、单页文章查看\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "12749ea8bd45c6719f7fe5ac9584d3f2": {
+    "id": "12749ea8bd45c6719f7fe5ac9584d3f2",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/far-worlds-a-free-co-op-rpg-built-from-blocks-has-a-linux-desktop-app/",
+    "title_en": "Far Worlds, a free co-op RPG built from blocks, has a Linux desktop app",
+    "summary_en": "Far Worlds is a free cooperative RPG featuring block-based environments and a dedicated Linux desktop app for multiplayer adventures.\nThe post Far Worlds, a free co-op RPG built from blocks, has a Linux desktop app appeared first on Linux Today.",
+    "pub_date": "Wed, 23 Dec 2026 07:16:29 +0000",
+    "title_zh": "Far Worlds：一款由方块构建的免费合作RPG，现已推出Linux桌面应用",
+    "summary_zh": "Far Worlds是一款由方块构建的免费合作RPG，支持1至8名玩家，并提供.deb和AppImage格式的Linux桌面应用。玩家从家园营地出发，跟随向导探索新世界，进行采矿、钓鱼、挑战Boss并帮助遇到的人，所得资源用于发展营地。好友可通过一个链接加入，无需账号即可开始游戏。目前处于抢先体验阶段，每周更新。",
+    "fulltext_zh": "Far Worlds是一款由方块构建的免费合作RPG，支持1至8名玩家，并提供.deb和AppImage格式的Linux桌面应用。从家园营地出发，一位名叫向导的老旅行者会在每次远征时带领玩家前往一个新世界。在那里，他们采矿、钓鱼、挑战Boss并帮助遇到的人，而他们的发现会被带回营地以发展壮大。好友通过一个链接即可加入，无需账号即可开始。游戏目前处于抢先体验阶段，每周都有新更新。在Linux电脑上，该链接指向应用下载。在Windows或Mac上，则可在Chrome、Brave或Edge中游玩。"
+  },
+  "1da314e2b4743d2b2da3846c30a430e1": {
+    "id": "1da314e2b4743d2b2da3846c30a430e1",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/gnome-51-2-desktop-environment-released-with-security-fixes/",
+    "title_en": "GNOME 51.2 Desktop Environment Released With Security Fixes",
+    "summary_en": "GNOME 51.2 introduces security fixes and stability improvements, enhancing the reliability of the open-source desktop environment.\nThe post GNOME 51.2 Desktop Environment Released With Security Fixes appeared first on Linux Today.",
+    "pub_date": "Wed, 23 Dec 2026 07:12:41 +0000",
+    "title_zh": "GNOME 51.2 桌面环境发布，包含安全修复",
+    "summary_zh": "GNOME 51.2 桌面环境现已发布，包含重要的安全补丁、错误修复以及对 GNOME Shell、Mutter、Nautilus 等组件的改进。",
+    "fulltext_zh": "GNOME 51.2 桌面环境发布，包含安全修复\n\nGNOME 51.2 桌面环境发布，包含安全修复\n\nGNOME 51.2 现已推出，包含重要的安全补丁、错误修复，以及对 GNOME Shell、Mutter、Nautilus 和其他组件的改进。"
+  },
+  "39c68a35ac75e13d12418037b37b26a5": {
+    "id": "39c68a35ac75e13d12418037b37b26a5",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/chainguard-expands-repository-to-cover-both-what-developers-pull-and-what-they-build/",
+    "title_en": "Chainguard Expands Repository to Cover Both What Developers Pull and What They Build",
+    "summary_en": "Chainguard expands its software repository to secure both prebuilt dependencies and developer-built software, strengthening software supply chain security.\nThe post Chainguard Expands Repository to Cover Both What Developers Pull and What They Build appeared first on Linux Today.",
+    "pub_date": "Wed, 23 Dec 2026 07:08:09 +0000",
+    "title_zh": "Chainguard扩展仓库，同时覆盖开发者拉取与构建的内容",
+    "summary_zh": "Chainguard宣布对其Repository进行重大升级，将开发者拉取的镜像与自行构建的软件统一纳入管理。此前，保护拉取内容与管理构建产物分属两个完全独立的体系，如今新仓库将两者整合，旨在简化软件供应链安全流程，为开发者提供更一致的安全保障。",
+    "fulltext_zh": "Chainguard扩展仓库，同时覆盖开发者拉取与构建的内容\n\nChainguard扩展仓库，同时覆盖开发者拉取与构建的内容\n\nChainguard表示：“到目前为止，保护你所拉取的内容与管理你所构建的内容，一直处于两个完全独立的世界。”如今，借助全新升级的Repository，这不再是个问题。"
+  },
+  "c5cef59b82836e3dbb49956a0ff3727b": {
+    "id": "c5cef59b82836e3dbb49956a0ff3727b",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/wordpress-7-2-cms-released-with-new-default-theme-php-8-6-support/",
+    "title_en": "WordPress 7.2 CMS Released With New Default Theme, PHP 8.6 Support",
+    "summary_en": "WordPress 7.2 introduces a new default theme and PHP 8.6 support, expanding compatibility and customization options for website owners.\nThe post WordPress 7.2 CMS Released With New Default Theme, PHP 8.6 Support appeared first on Linux Today.",
+    "pub_date": "Wed, 23 Dec 2026 06:54:26 +0000",
+    "title_zh": "WordPress 7.2 CMS 发布，带来全新默认主题与 PHP 8.6 支持",
+    "summary_zh": "WordPress 7.2“Vince”正式发布，引入全新的 Ipsum 默认主题，新增对 PHP 8.6 的支持，并带来更快的后台管理体验和基于浏览器的图像处理功能。",
+    "fulltext_zh": "WordPress 7.2 CMS 发布，带来全新默认主题与 PHP 8.6 支持\n\nWordPress 7.2“Vince”正式发布，带来全新的 Ipsum 默认主题、PHP 8.6 支持、更快的后台管理以及基于浏览器的图像处理功能。"
+  },
+  "756aff8dee81d1932b8dbd75ec664d9c": {
+    "id": "756aff8dee81d1932b8dbd75ec664d9c",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/truenas-27-released-with-native-s3-storage-and-openzfs-2-4/",
+    "title_en": "TrueNAS 27 Released with Native S3 Storage and OpenZFS 2.4",
+    "summary_en": "TrueNAS 27 introduces native S3 object storage and OpenZFS 2.4, expanding storage management capabilities for NAS users.\nThe post TrueNAS 27 Released with Native S3 Storage and OpenZFS 2.4 appeared first on Linux Today.",
+    "pub_date": "Wed, 23 Dec 2026 06:44:54 +0000",
+    "title_zh": "TrueNAS 27 发布，原生支持 S3 存储并搭载 OpenZFS 2.4",
+    "summary_zh": "TrueNAS 27 正式发布，新增原生 S3 对象存储支持，升级至 OpenZFS 2.4 和 Linux 内核 6.18，并改进了混合存储与虚拟化能力。",
+    "fulltext_zh": "TrueNAS 27 发布，原生支持 S3 存储并搭载 OpenZFS 2.4\n\nTrueNAS 27 新增原生 S3 对象存储、OpenZFS 2.4、Linux 内核 6.18，改进了混合存储，并带来新的虚拟化能力。"
+  },
+  "745d0434850368024464c88561abf79a": {
+    "id": "745d0434850368024464c88561abf79a",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/giada-1-6-1-hardcore-loop-machine-released-with-faster-and-more-stable-audio",
+    "title_en": "Giada 1.6.1 Hardcore Loop Machine Released with Faster and More Stable Audio",
+    "summary_en": "Giada 1.6.1 open-source minimalistic and hardcore music production software has been released today as the first point release in the Giada 1.6 series with small improvements and bug fixes.\nThe post Giada 1.6.1 Hardcore Loop Machine Released with Faster and More Stable Audio appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Wed, 23 Dec 2026 16:41:46 +0000",
+    "title_zh": "Giada 1.6.1 Hardcore Loop Machine 发布，音频更快更稳定",
+    "summary_zh": "开源极简音乐制作软件 Giada 发布 1.6.1 版本，这是 Giada 1.6 系列的首个维护版本，主要带来小幅改进和错误修复，并提升了音频性能与稳定性。",
+    "fulltext_zh": "Giada 1.6.1 开源极简硬核音乐制作软件于今日发布，这是 Giada 1.6 系列的首个维护版本，包含小幅改进和错误修复。"
   }
 }

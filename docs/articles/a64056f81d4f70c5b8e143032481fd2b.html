@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux 7.5 网络子系统合并 QUIC 初始基础设施及更多 WiFi 8 支持 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月24日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>Linux 7.5 网络子系统合并 QUIC 初始基础设施及更多 WiFi 8 支持</h1>
+
+  <div class="article-summary">Linux 7.5 网络子系统更新亮点包括：内核 QUIC 初始基础设施合并（面向网络存储与文件系统）、IP 隧道 BIG TCP 数据包支持、更多 WiFi 8 UHR 支持与无缝漫游初步工作、高通 Ath12k 与英特尔 IWLWIFI 驱动增强、树莓派 4 巨型帧支持、AMD Pensando 网卡监控、Microchip LAN9645x DSA 驱动、Synopsys STMMAC 新增多款 SoC 支持、Realtek RTL8251B 5Gbps PHY、博通 brcmfmac 对 Apple Silicon 的 BCM4388 支持、Atheros Ath10k 实验性 USB QCA9377-7 支持、Realtek RTW89 6GHz AP 模式以及蓝牙 EKS 初始支持等。</div>
+
+  <div class="article-body"><p>Linux 7.5 网络子系统合并 QUIC 初始基础设施及更多 WiFi 8 支持 - Phoronix</p><p>Linux 7.5 网络子系统合并 QUIC 初始基础设施及更多 WiFi 8 支持</p><p>2026 年 12 月 23 日 12:24 PM EST 发布。</p><p>针对正在开发中的 Linux 7.5，已有大量令人兴奋的有线和无线网络改进被合并。</p><p>Linux 7.5 网络子系统更新的亮点包括：</p><p>- Linux 内核中 QUIC 的初始基础设施已合并。该内核内 QUIC 面向网络存储和文件系统。在 Linux 7.5 中，基础设施和核心组件代码已合并，而套接字支持仍在评审中。</p><p>- IP 隧道的 BIG TCP 数据包即将到来，以帮助实现更高吞吐量。</p><p>- 其他多项核心网络性能优化。</p><p>- 围绕 UHR 的更多 WiFi 8 支持启用，以及无缝漫游的初步工作。</p><p>- 高通 Ath12k 驱动也包含针对支持 WiFi 8 的 QCN9575 的初步工作。</p><p>- 英特尔 IWLWIFI 驱动也在 WiFi 8 UHR 支持方面有更多工作。</p><p>- 树莓派 4 网络支持巨型帧，以帮助提升该博通驱动的性能。</p><p>- AMD Pensando 网卡的温度、电压和功耗监控支持。</p><p>- 支持对 PSP 保护的套接字进行密钥更新。</p><p>- 新的 Microchip LAN9645x DSA 交换机驱动。</p><p>- Synopsys STMMAC 驱动现已支持 MediaTek MT8189、Amlogic T7、Rockchip RK3572 和 Synaptics SL2610。</p><p>- 支持 Realtek RTL8251B 5Gbps PHY。</p><p>- 博通 brcmfmac WiFi 驱动为 Apple Silicon 提供 BCM4388 支持。</p><p>- Atheros Ath10k 驱动对 USB QCA9377-7 提供实验性支持。</p><p>- Realtek RTW89 驱动现允许在 6GHz 上使用 AP 模式。</p><p>- Linux 蓝牙现对 EKS 和 EKS 机会加密提供初始支持。</p><p>Linux 网络变更的完整长列表可通过已为 Linux 7.5 合并的内容查看。</p><p>英特尔 IWD 已九个月无活动</p><p>树莓派 4 网络将在 Linux 7.5 中支持巨型帧以提升性能</p><p>BRCMAX Linux 驱动发布，用于逆向工程的博通 BCM47622 802.11ax MAC</p><p>BIG TCP 数据包将在 Linux 7.5 中进入 IP 隧道以提升吞吐量</p><p>Linus Torvalds 在多年 WiFi 不稳定后找到一行 Ath10k Linux 驱动修复</p><p>WireGuard v2 正在开发中，用于防范 AI 在破解安全方面的进展</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持现状、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他。</p><p>前 VirtualBox 开发者正考虑创建分支以免其“消亡”</p><p>Oxygen Labs 项目正在试验新的 KDE 样式概念</p><p>Linux 7.4 发布，性能更强，默认启用 AMD HDMI 2.1 并支持新硬件</p><p>实验性研究使 Linux 程序加载速度提升 2.7 倍至 11 倍</p><p>Linux 7.5 准备引入证明子系统</p><p>Linux 7.4 是 AMD 用户的绝佳圣诞礼物，带来 HDMI 2.1、PerfOpt 等</p><p>X.Org Server 26.1 发布，为五年来首个主要版本</p><p>GNU Linux-Libre 7.4 发布，“解放固件”呼吁逆向工程更多固件</p><p>同时享受无广告浏览、单页文章查看</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026</p><p>所有使用的商标均为其各自所有者的财产。保留所有权利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Linux-7.5-Networking" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

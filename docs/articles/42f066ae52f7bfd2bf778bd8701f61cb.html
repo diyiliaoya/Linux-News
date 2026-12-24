@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux基金会年终促销：认证套餐最高享75%折扣 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月24日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>Linux基金会年终促销：认证套餐最高享75%折扣</h1>
+
+  <div class="article-summary">Linux基金会推出年终“12项假日特惠”促销，12个认证套餐最高可享75%折扣，涵盖CKA、CKAD、CKS等热门认证。优惠需通过合作伙伴渠道并使用指定优惠码，12月31日截止。认证购买后12个月内有效，含一次免费重考，适合计划在2027年考取认证的学习者。</div>
+
+  <div class="article-body"><p>Linux基金会年终促销：认证套餐最高享75%折扣</p><p>考取认证是你的新年决心吗？Linux基金会套餐最高可享75%折扣，包括CKA、CKAD和CKS。优惠12月31日截止，抓紧时间。</p><p>如果考取认证在你的愿望清单上，Linux基金会让这第一步变得更便宜了一些。其年终“12项假日特惠”促销活动对12个认证套餐提供最高75%的折扣。</p><p>你在Linux基金会官网上看不到这个优惠，因为它是通过像我们这样的合作伙伴提供的，你需要在结账时使用提到的优惠码才能享受折扣。优惠截止于</p><p>云原生超级套餐</p><p>网络安全超级套餐</p><p>云原生开发者超级套餐</p><p>黄金Kubestronaut套餐</p><p>黄金Kubestronaut升级</p><p>CKA + CKAD + CKS考试套餐</p><p>PTCA认证路径</p><p>CKNE认证路径</p><p>MCPA认证路径</p><p>我认为对于任何希望在Linux系统管理、DevOps或AI工程师领域建立职业生涯的人来说，这都是一个不错的交易。</p><p>对这些套餐不感兴趣？使用优惠码GLIDE26FOSS，可在Linux基金会目录中的任何其他认证或课程上享受40%折扣。</p><p>即使优惠结束，你始终可以使用我们的专属优惠码享受30%折扣：ITSFOSS。</p><p>在结账页面应用该优惠码。折扣仅适用于新的个人购买，不可与其他优惠叠加使用。</p><p>本文包含联盟链接。请阅读我们的</p><p>为什么Linux基金会认证很重要</p><p>Linux基金会是Linux内核背后的官方组织。它雇佣了Linux的创造者Linus Torvalds，让他能够全职从事内核工作。</p><p>它也是云原生计算基金会（CNCF）的所在地，该基金会托管着Kubernetes、Prometheus以及许多其他运行现代云基础设施的项目。最近，它也成为PyTorch和模型上下文协议（MCP）等AI项目的家园。</p><p>因此，当Linux基金会为你颁发Kubernetes或Linux管理认证时，证书来自维护这些技术的人。这就是为什么招聘人员认可简历上的CKA或LFCS，以及为什么这些认证在IT、DevOps和AI工程就业市场中具有分量。</p><p>现在购买，年内稍后考试</p><p>这就是它成为不错新年决心的原因。你只需要在12月31日之前购买，不需要立即参加考试。</p><p>Linux基金会认证附带12个月的考试资格，考试包含一次免费重考。所以你今天省钱，为自己设定2027年的目标，按自己的节奏准备，并在一年内获得两次考试机会。</p><p>还有一些条件下可选的退款选项，仅3天内有效。请</p><p>不如网络星期一那么大，但仍然值得</p><p>网络星期一的报道，你知道那是全年最好的交易。所有东西至少打五折，套餐最高打65%折扣。</p><p>今年的年终优惠范围更窄。它只涵盖12个精选套餐。但如果其中一个套餐符合你的计划，与常规价格相比，你仍然能省下一大笔钱。</p><p>无需犹豫的选择：CKA + CKAD + CKS考试套餐</p><p>如果你不确定选哪个，就选这个。Kubernetes技能仍然是大多数云和DevOps职位列表所要求的，而这个套餐涵盖了全部三项专业Kubernetes认证。</p><p>可获得三门考试：认证Kubernetes管理员（CKA）、认证Kubernetes应用开发者（CKAD）和认证Kubernetes安全专家（CKS）。</p><p>这三门都是2小时的实操考试。你需要在实时Kubernetes集群上通过命令行解决真实任务，所以无法靠猜测多选题来蒙混过关。每门考试都附带Killer.sh模拟器访问权限和一次重考。</p><p>。算下来每门考试约208美元。</p><p>请记住，你必须先通过CKA才能参加CKS。</p><p>使用优惠码12KUBEFOSS获取CKA + CKAD + CKS套餐</p><p>超级套餐</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/lf-holiday-deals-26/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
