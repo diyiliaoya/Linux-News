@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026年假日黑客松：10项DIY、创客与AI挑战赛，赢取现金、开发板和机器人 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月25日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>2026年假日黑客松：10项DIY、创客与AI挑战赛，赢取现金、开发板和机器人</h1>
+
+  <div class="article-summary">本文汇总了2026年假日期间举办的10项DIY电子、创客和AI主题黑客松与竞赛，包括Virtax、Fly.io、Infineon、Autonomous Labs、Arduino等主办方的活动。参赛者可赢取现金、免费开发板、Jetson Orin Nano、价值约1000美元的Lamp Pro机器人等奖励。文章详细列出了各项赛事的主题、截止日期、参赛形式、奖品及硬件要求，并提醒参赛前查阅官方规则中的资格限制。</div>
+
+  <div class="article-body"><p>2026年假日黑客松：10项DIY、创客与AI挑战赛，赢取现金、开发板和机器人</p><p>免费Arduino开发板、Jetson Orin Nano、价值1000美元的台灯机器人以及数千美元现金。以下是你在假期里动手做点东西就能赢取的奖品。</p><p>新Plus会员。谢谢！</p><p>假期到了。如果你热衷于DIY电子、3D打印、树莓派或AI，你的个人知识库里可能正躺着一个项目点子。</p><p>现在是真正把它做出来的好时机。你手头大概有空闲时间，那为什么不把这些想法付诸行动，顺便赢点东西呢？</p><p>多家公司和创客社区在假期期间举办黑客松和竞赛，其中一些仅凭申请就能获赠硬件。</p><p>我列出了自己遇到的这些活动，附上活动内容、是否线上举办以及你能赢到什么等细节。最重要的是，你要留意截止日期。</p><p>开始动手之前，请先查看官方页面上的规则。参赛资格，尤其是国家/地区限制，可能就写在那里。</p><p>1. Boxd.sh主办的Virtax黑客松（Linux、开发者工具）</p><p>Virtax为开发者和AI智能体提供可组合的Linux计算机。本次黑客松要求你在此基础上进行构建：SDK、eBPF工具、托管服务、安装程序等等。</p><p>这项赛事面向喜欢基础设施工作的Linux爱好者。你需要自备Linux服务器，可以单干，也可以组队（最多4人）。奖金总额15000美元，是本榜单中奖金较高的竞赛之一。</p><p>Linux、基础设施、开发者工具</p><p>2026年12月21日至2027年1月2日</p><p>线上，团队最多4人</p><p>15000美元现金（第一名10000美元，第二名3000美元，第三名2000美元）</p><p>访问Virtax黑客松</p><p>2. Fly.io Hack-mas 2026（AI智能体、云）</p><p>Fly.io希望你在Sprite上构建一个个人AI智能体。Sprite是Fly.io平台上硬件隔离的Linux计算机，你的智能体必须使用至少一个Sprites连接器。</p><p>这是一项短赛，从12月26日持续到1月1日。计算资源免费，参赛无需花费。还有一项1000美元的“最丑毛衣”奖，我猜它跟听起来一样搞笑。</p><p>2026年12月26日至2027年1月1日</p><p>线上，提供免费计算资源</p><p>2500美元大奖、1500美元二等奖、1000美元“最丑毛衣”奖、合作伙伴奖（AirPods等）、贴纸</p><p>智能体必须运行在Sprite上并使用至少一个Sprites连接器</p><p>访问Fly.io Hack-mas</p><p>3. Infineon在AI竞技场的Boss Battle（边缘AI、电子）</p><p>该竞赛在Hackster上举办，要求使用Infineon的PSOC Edge AI Kit打造一个赛博朋克风格的边缘AI项目。想想带点风格的端侧AI。</p><p>奖金池总计2000美元。你需要PSOC Edge AI Kit，所以如果还没有，要把获取硬件的成本考虑进去。</p><p>Infineon PSOC Edge AI Kit</p><p>访问Infineon Boss Battle</p><p>4. Autonomous Labs台灯黑客松（AI、机器人）</p><p>Autonomous Labs制造Lamp，一款台灯机器人。在本次黑客松中，你要教它新把戏，比如打碟或表演单口喜剧。</p><p>活动从12月26日持续到1月10日。参赛不需要硬件，报名免费。奖品是一台Lamp Pro，价值约1000美元的机器人。</p><p>2026年12月26日至2027年1月10日</p><p>线上，免费，无需硬件</p><p>Lamp Pro（价值约1000美元的机器人）</p><p>据我所知，除了一台电脑没有其他要求</p><p>5. Arduino Emotion in Motion（DIY、Arduino）</p><p>这个很有趣。Arduino和Hackster希望你能做出通过运动表达情感的东西。他们的示例是一个戴着圣诞帽的机器人，配有LED点阵脸，用舵机挥手。</p><p>最棒的是，你可以申请一块免费的Arduino UNO R4 WiFi开发板。如果你一直想入门Arduino，这是一个免费的切入点。</p><p>DIY电子、Arduino、机器人</p><p>2027年1月10日前申请免费开发板</p><p>免费Arduino UNO R4 WiFi开发板</p><p>一个以情感或运动为主题的项目点子</p><p>访问Emotion in Motion</p><p>6. Open Agentic Web挑战赛（AI智能体、Web）</p><p>Cognizant及其合作伙伴正在举办</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/holiday-hackathons-2026/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
