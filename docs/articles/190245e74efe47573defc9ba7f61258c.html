@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从年龄验证法到《堡垒之夜》：定义2026年的10个Linux与开源故事 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月26日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>从年龄验证法到《堡垒之夜》：定义2026年的10个Linux与开源故事</h1>
+
+  <div class="article-summary">2026年Linux与开源领域大事频发：AUR遭恶意软件泛滥、法国数字机构转向Linux、《堡垒之夜》登陆Linux、加州年龄验证法豁免开源系统、Ubuntu彻底关闭X11支持，以及Linux内核为突发状况制定继任预案。这些事件深刻影响了用户能运行什么、玩什么，也迫使各发行版认真思考未来方向。</div>
+
+  <div class="article-body"><p>从年龄验证法到《堡垒之夜》：定义2026年的10个Linux与开源故事</p><p>2026年真是非同寻常的一年。我们目睹了AUR被恶意软件淹没、法国转向Linux，以及《堡垒之夜》登陆Linux。</p><p>新增Plus会员。谢谢！</p><p>当有人问起今年Linux发生了什么，你会意识到答案一分钟根本说不完。你从一个故事讲起，想起一个更大的，然后一直讲下去，直到对方早已失去好奇心。</p><p>问题在于，2026年拒绝只围绕一个主题。立法者开始关注你设置电脑时发生的事情。安全问题让维护者忙得不可开交，游戏公司也有自己的打算。</p><p>其中一些消息对多年来向朋友推荐Linux的人来说是好消息。另一些则让人们赶紧更新系统、检查自己安装了什么。其中一些故事肯定会延续到明年。</p><p>并非每个发行版或邮件列表上的争吵都能入选。以下是那些改变了你能运行什么、玩什么，或者让你的发行版不得不认真思考的故事。</p><p>1. Linux为糟糕的一天做好了预案</p><p>有没有想过，如果Linus Torvalds突然无法继续工作，谁来发布你的下一个内核？通常是他把所有人的工作拉入主仓库。该项目已经写下了应对方案。</p><p>速度优先。组织上次维护者峰会的人有三天时间启动讨论。Linux基金会技术咨询委员会的主席是后备人选。</p><p>目前还没有人被指定为继承人。上次峰会的嘉宾名单将与董事会一起讨论顶层树应如何运作。目标是让内核及其人员在未来多年保持良好状态。</p><p>你也不会被蒙在鼓里太久。该小组有两周时间在公开渠道说明下一步安排。</p><p>2. 加州允许开源系统跳过年龄询问</p><p>在加州设置电脑即将变得更加涉及个人隐私。一项将于2027年1月1日生效的州法律规定，操作系统提供商在用户创建账户时必须询问其年龄。</p><p>应用程序应接收年龄组而非具体生日。共有四个年龄段，从13岁以下到18岁及以上。应用商店和开发者可以向系统查询用户属于哪个年龄段。</p><p>各发行版早在三月就开始研究应对方案。Canonical启动了法律审查，System76权衡了小幅改动。Adenix和Omarchy明确表示不会配合。</p><p>9月10日迎来了转机。最终阶段两院均无一票反对。以允许人们复制、分享和修改的许可证分发系统，并不会使你成为提供商。</p><p>专有系统仍需遵守规定。2027年之前设置的电脑也不能豁免，因为其提供商必须在2027年7月1日前向账户持有人提出该问题。</p><p>3. 法国数字机构正在告别Windows</p><p>你可能看到过法国抛弃Windows的说法。真实情况规模更小，也更有趣。政府数字总局DINUM宣布其自身电脑正在转向Linux。</p><p>其余国家部门则收到了作业。各部委及其下属公共机构必须在秋季前写出如何减少依赖欧洲以外技术的方案。</p><p>这只是更大推进的一部分。数据库、杀毒软件、网络设备和人工智能都属于这些计划。虚拟化以及公务员协作使用的工具也在其中。</p><p>一些迁移已经在进行中。法国公共健康保险机构已宣布8万名员工将转向政府提供的消息、视频通话和文件传输工具。</p><p>4. Ubuntu对X11关上了大门</p><p>任何仍停留在旧版本的人都有很多要补课。新版本于四月发布，Canonical将为其提供补丁直至2031年。Ubuntu Pro订阅可将该日期延长至2036年。</p><p>你的桌面从GNOME 46一步跳到GNOME 50。X11也已不再……</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/linux-open-source-stories-2026/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

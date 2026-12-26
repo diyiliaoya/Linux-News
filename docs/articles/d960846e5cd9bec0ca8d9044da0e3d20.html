@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenZFS 2.4 对比 Bcachefs 1.40 与 Linux 7.4 的 EXT4 / F2FS / Btrfs / XFS 基准测试 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #10b9811a; color: #10b981;
+    border: 1px solid #10b98130;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月26日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">软件应用</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>OpenZFS 2.4 对比 Bcachefs 1.40 与 Linux 7.4 的 EXT4 / F2FS / Btrfs / XFS 基准测试</h1>
+
+  <div class="article-summary">Phoronix 对 Bcachefs 1.39.7、Bcachefs 1.40.1、OpenZFS 2.4.5 以及 Linux 7.4 内核树内的 EXT4、F2FS、Btrfs、XFS 进行了基准测试。测试平台为搭载 AMD Ryzen AI Max+ 395 Strix Halo SoC 的 Framework Desktop，使用 WD_BLACK SN7100 2TB 固态硬盘，各文件系统均采用全新格式化与默认挂载选项。结果显示 Bcachefs 1.40 随机读取更快，但其他方面有所下降。</div>
+
+  <div class="article-body"><p>OpenZFS 2.4 对比 Bcachefs 1.40 与 Linux 7.4 的 EXT4 / F2FS / Btrfs / XFS 基准测试 - Phoronix</p><p>OpenZFS 2.4 对比 Bcachefs 1.40 与 Linux 7.4 的 EXT4 / F2FS / Btrfs / XFS 基准测试</p><p>发布于 2026 年 12 月 25 日美国东部时间上午 10:28。</p><p>Bcachefs 1.40 基准测试</p><p>在针对这一全新 Bcachefs 文件系统版本（完全用 Rust 重写）与 Bcachefs 1.39 的对比测试之后，我接着测试了其他最新的 Linux 文件系统选项，包括同为树外文件系统的 OpenZFS 2.4.5。OpenZFS 和 Bcachefs 与 Linux 7.4 树内的 EXT4、F2FS、Btrfs 和 XFS 文件系统进行了基准对比。</p><p>本轮假日 Linux 基准测试的结果涵盖 Bcachefs 1.39.7、Bcachefs 1.40.1、OpenZFS 2.4.5、EXT4、F2FS、Btrfs 和 XFS。树内文件系统运行于截至 12 月 16 日的 Linux 7.5 Git 状态。</p><p>每个文件系统均在搭载 AMD Ryzen AI Max+ 395 Strix Halo SoC 的 Framework Desktop 中的西部数据 WD_BLACK SN7100 2TB 上进行测试。</p><p>这些文件系统均在全新格式化并使用各自默认挂载选项的情况下进行基准测试。这些基准测试主要应多位 Phoronix 读者的要求而提供，仅供参照。当然，为生产环境选择文件系统时，除了开箱即用的原始性能之外，还有更多因素需要考虑。</p><p>Bcachefs 1.40 基准测试显示随机读取更快，但其他方面更慢</p><p>Linux 5.10 LTS 到 Linux 7.4 内核基准测试：几何平均提升 24%，CPU 功耗降低 83%</p><p>Linux 内核 I/O 性能改进在 2026 年表现突出</p><p>AMD AOCC 6.0 编译器在 Ryzen AI Max 上与 GCC 和 Clang 的性能对比</p><p>PostgreSQL 19 带来可观的性能提升，在第六代 AMD EPYC Venice 上的基准测试</p><p>Linux 7.4 在 AMD Ryzen Threadripper 上的初步基准测试显示性能提升有限</p><p>同时享有无广告浏览、</p><p>单页文章视图</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026</p><p>所有使用的商标均为其各自所有者的财产。保留所有权利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/review/bcachefs-openzfs-2026" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
