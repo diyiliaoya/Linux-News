@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微软助力优化多核系统的Linux启动流程 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月27日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>微软助力优化多核系统的Linux启动流程</h1>
+
+  <div class="article-summary">微软工程师Saurabh Sengar为Linux 7.5工作队列子系统提交优化补丁，避免在启动时为每个CPU遍历所有工作池，从而消除二次方时间复杂度。在640 vCPU的Hyper-V虚拟机上，每次CPU上线遍历耗时从277微秒降至7.5微秒，smp_init()阶段节省约175毫秒。此外，谷歌工程师Samuel Wu的补丁通过跳过不可冻结工作队列，使Pixel 9系统挂起延迟改善4~5%。</div>
+
+  <div class="article-body"><p>感谢微软为Linux内核启动流程带来的最新微优化，该优化针对多核服务器或虚拟机的启动场景。</p><p>通过Linux 7.5的工作队列变更合并了一项来自微软Saurabh Sengar的优化：不再为每个CPU遍历所有工作池，从而避免了启动Linux内核时出现的二次方时间增长。Sengar在单个Linux内核补丁中解释道：</p><p>“workqueue_online_cpu()会遍历每个工作池并获取wq_pool_attach_mutex，即使这些池绑定到其他CPU也是如此。对每个CPU重复此操作会使绑定池遍历在启动时呈二次方增长。</p><p>只遍历即将上线CPU的工作池以及非绑定池哈希表。每CPU迭代器会跳过BH池。在持有wq_pool_mutex期间，哈希表和IDR包含相同的非绑定池。</p><p>在640 vCPU的Hyper-V虚拟机上，每次上线遍历耗时277微秒，smp_init()期间总计177毫秒。新的循环每次上线仅需7.5微秒。</p><p>之前    之后      变化</p><p>池遍历，639次上线     177.1毫秒    4.8毫秒   -172.3毫秒</p><p>smp_init()                  1005毫秒    830毫秒     -175毫秒</p><p>由于成本随CPU数量呈二次方增长，规模更大的机器节省更多。”</p><p>启动约640 vCPU的Linux虚拟机对普通用户来说并不常见，但对于拥有超高核心数Linux服务器的用户而言，他们通常希望尽可能减少停机时间。在smp_init()（内核在系统启动过程中将次级CPU核心上线的函数）中节省175毫秒是值得的，每一项优化都会累积起来，而未来几年核心数只会继续增长。</p><p>另外，此次工作队列拉取还带来了谷歌Samuel Wu的补丁，通过在冻结和解冻过程中跳过不可冻结的工作队列，帮助改善系统挂起性能。在谷歌Pixel 9设备上，系统挂起期间的延迟改善了4~5%。</p><p>关于Linux 7.5合并的这些变更的更多细节，请参阅：</p><p>Linux 7.5针对现代Intel和AMD CPU的加密改进</p><p>Linux 7.5合并驱动覆盖限制，Torvalds：“我只是一个嗑药的猴子”</p><p>Linux 7.5删除67行代码，帮助AMD Zen 4及更早型号提升性能</p><p>Linux 7.5合并新的ARM/ARM64 CRC优化</p><p>Linux 7.5新增内核恐慌时向SPI内存转储数据的能力</p><p>Linux 7.5通过新选项使内核堆栈跟踪更直接有用</p><p>Michael Larabel是Phoronix.com的主要作者，于2004年创立该网站，专注于丰富Linux硬件体验。Michael已撰写超过20,000篇文章，涵盖Linux硬件支持状况、Linux性能、图形驱动及其他主题。Michael还是Phoronix Test Suite、Phoromatic和OpenBenchmarking.org自动化基准测试软件的首席开发者。可通过以下方式关注他：</p><p>KDE Plasma展示全新“Tokamak”视觉风格</p><p>Oxygen Labs项目尝试新的KDE样式概念</p><p>Linux 7.4发布，性能更强，默认启用AMD HDMI 2.1并支持新硬件</p><p>Linux 7.5准备引入认证子系统</p><p>Distrobox 2.0在用Go重写后发布</p><p>GNU Linux-Libre 7.4发布，“解放固件”呼吁逆向工程更多固件</p><p>Linux 7.5删除67行代码，帮助AMD Zen 4及更早型号提升性能</p><p>CachyOS从其Linux 7.4内核中榨取更多性能</p><p>同时享受无广告浏览、</p><p>单页文章视图</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026</p><p>所有使用的商标均为其各自所有者的财产。保留所有权利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Linux-7.5-Workqueue" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

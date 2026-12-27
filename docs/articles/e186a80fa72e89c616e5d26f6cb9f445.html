@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NTFS 驱动为 Linux 7.5 加入 O_TMPFILE 支持及大量修复 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月27日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>NTFS 驱动为 Linux 7.5 加入 O_TMPFILE 支持及大量修复</h1>
+
+  <div class="article-summary">Linux 7.5 内核的现代 NTFS 读写驱动新增 O_TMPFILE 支持，可创建匿名临时文件，并带来大量缺陷修复：改进 NTFS 兼容性、修复大小写不敏感查找的 EIO 错误、修正 POSIX ACL 继承与权限检查、解决文件扩展与共享映射写入的竞态、修复 LZNT1 解压边界检查等。此外新增 Baolin Liu 作为代码审查者。</div>
+
+  <div class="article-body"><p>Linux 的现代 NTFS 文件系统驱动在开发中的 Linux 7.5 内核中获得了 O_TMPFILE 支持，同时还合入了一系列缺陷修复。</p><p>Namjae Jeon 持续为这个 NTFS 读写驱动带来诸多改进，该驱动的活跃度已超过内核中同样存在的 NTFS3 驱动。Linux 7.5 中该驱动的主要新功能是支持 O_TMPFILE，用于创建匿名、无名的常规临时文件，以供暂存或其他用途；如果之后未将其链接到可见的文件系统目录树中，这些文件最终会被删除。</p><p>除了驱动现已支持 O_TMPFILE 之外，还有大量缺陷修复，包括更好、更广泛的 NTFS 兼容性，解决大小写不敏感处理中可能出现的 EIO 错误等。对驱动健康同样重要的是，现在又多了一位代码审查者 Baolin Liu。</p><p>- 为常规文件添加 O_TMPFILE 支持。</p><p>- 恢复文档中规定的默认值：对于没有存储 Linux 模式（$LXMOD）的文件和目录，fmask=0177、dmask=0077。需要先前行为的挂载可指定 umask=0。</p><p>- 无论 sys_immutable 挂载选项如何，都将 $Extend 及其直接子项设为不可变。</p><p>- 仅允许 inode 所有者或拥有 CAP_FOWNER 的调用者修改 system.* xattr。仅当 NTFS 只读标志发生变化时才更新 POSIX 写位。</p><p>- 修复文件创建时的 POSIX ACL 继承，并在 inode 驱逐后重新加载 ACL 以进行权限检查。允许读回大于 PATH_MAX 的 ACL。</p><p>- 修复文件扩展与通过共享映射写入之间的竞态。在增大 i_size 之前，对包含旧 EOF 的 folio 进行写保护并将其新暴露的尾部清零。</p><p>- 在短写后回滚文件大小并将未写入的尾部清零，以防止陈旧数据变为可见。缩小文件时，在释放簇之前先将新的大小写入磁盘。</p><p>- 修复从 folio 中间开始的同步属性写入的起始扇区和长度。这可防止索引记录小于 folio 时目录索引损坏。</p><p>- 避免对驻留文件进行缓冲写入时从同一文件的映射读取所导致的递归加锁。修复访问目录上命名流时的死锁。</p><p>- 在 unlink 之前刷新脏属性，以便已打开文件上的 xattr 仍可读。在创建失败时清理缓存的属性 inode，并将属性查找和回写错误传播给调用者。</p><p>- 在 LZNT1 解压期间检查输入和输出边界，并在解码出错时停止。修复页大小超过压缩单元大小时压缩文件最后一页的读取。</p><p>- 验证更新序列数组和压缩单元。在挂载时检查根 inode 是否为目录。</p><p>- 修复对仅大小写不同的 POSIX 名称进行大小写不敏感查找时出现的虚假 EIO 错误。继续搜索精确匹配。</p><p>- 添加 Baolin Liu 作为 NTFS 审查者。</p><p>Linux 7.5 合入的 NTFS 补丁完整列表可通过以下链接查看。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Linux-7.5-NTFS" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

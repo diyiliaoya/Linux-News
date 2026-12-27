@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shotcut 27.1 Alpha 引入全新 Vulkan GPU 管线与可选 AI 功能 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月27日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>Shotcut 27.1 Alpha 引入全新 Vulkan GPU 管线与可选 AI 功能</h1>
+
+  <div class="article-summary">开源视频编辑器 Shotcut 发布 27.1 Alpha 版本，引入基于 libplacebo 的实验性 Vulkan GPU 视频处理管线，支持 Windows、Linux 和 macOS，提供硬件解码、16 位浮点线性 GPU 滤镜、硬件编码、GPU 代理生成及 HDR 色调映射等功能。OpenGL/Movit 模式已被标记为弃用，预计 2027 年移除。此外新增“Coproducer”助手功能，包含可选 AI 特性、兼容 OpenAI API 的 AI 聊天及 MCP 外部 API 支持。稳定版预计 1 月底发布。</div>
+
+  <div class="article-body"><p>Shotcut 27.1 Alpha 引入全新 Vulkan GPU 管线与可选 AI 功能</p><p>2026 年 12 月 26 日 20:28 EST 发布。</p><p>作为一款提供完整 Vulkan 视频管线的视频编辑器，开源视频编辑器 Shotcut 正在引入全新的实验性 Vulkan 视频管线。Shotcut 27.1 Alpha 今日发布，带来这一功能及更多改进。</p><p>Shotcut 27.1 Alpha 推出了全新的 Vulkan GPU 处理管线。这一新的 Vulkan 视频处理支持基于 libplacebo 构建，可在 Windows、Linux 和 macOS 上运行。Shotcut 的 OpenGL/Movit 模式现已被视为弃用，可能在 2027 年某个时候移除。</p><p>Shotcut 27.1 的 Vulkan GPU 管线提供硬件视频解码、16 位浮点线性 GPU 滤镜、视频预览和硬件编码。此外还有 GPU 代理生成、HDR 色调映射与 SDR 转 HDR 等功能。</p><p>Shotcut 27.1 Alpha 还带来了新的“Coproducer”功能，附带包含 AI 和非 AI 特性的助手工具。AI 功能为可选项。此外还提供可选的 AI 聊天功能，支持兼容 OpenAI 的 API，并通过模型上下文协议（MCP）支持外部 API。</p><p>Shotcut 27.1 Alpha 还包含安全修复和其他增强功能，详见 GitHub 发布公告。Shotcut 27.1 稳定版预计将于 1 月底之前发布。</p><p>LZ4 面临大量 AI 改动：性能大幅提升但长期隐患重重</p><p>Darktable 5.8 发布，支持 Wayland 广色域与 HDR、MCP 服务器</p><p>Servo 0.9 带来近 600 个提交，现已能加载 Google Docs</p><p>Linux 基金会成立太空级 Linux 基金会</p><p>观点：为何如此多开源项目走向倦怠</p><p>Inkscape 1.5 Alpha 带来 GTK4 界面、多文档标签页支持</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创办该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持现状、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他。</p><p>KDE Plasma 展示全新“Tokamak”视觉风格</p><p>Oxygen Labs 项目正在试验新的 KDE 样式概念</p><p>Linux 7.4 发布，性能更强，默认启用 AMD HDMI 2.1 并支持新硬件</p><p>Linux 7.5 准备引入认证子系统</p><p>Distrobox 2.0 在用 Go 重写后发布</p><p>GNU Linux-Libre 7.4 发布，呼吁“解放固件”并逆向工程更多固件</p><p>Linux 7.5 中删除 67 行代码有助于提升 AMD Zen 4 及更早平台的性能</p><p>CachyOS 从其 Linux 7.4 内核中榨取更多性能</p><p>同时提供无广告浏览、单页文章视图</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026</p><p>所有使用的商标均为其各自所有者的财产。保留所有权利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Shotcut-27.1-Alpha" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
