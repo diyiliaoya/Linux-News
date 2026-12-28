@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCC LLM 技能助力开源编译器开发者 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月28日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>GCC LLM 技能助力开源编译器开发者</h1>
+
+  <div class="article-summary">高通 GCC 开发者 Jeff Law 发布了一套非官方的 GCC LLM 技能，帮助开发者处理 GCC 开发任务。这些技能包括用于 BugZilla 回归优先级排序的 gcc-p3-prioritize、跟踪 RISC-V 移植补丁的 gcc-patchwork-maintenance，以及基于 Sashiko AI 的 sashiko-second-look 和 sashiko-sort。尽管 GCC 禁止 LLM 生成内容作为代码贡献，但开发者仍可在个人工作流中使用 AI 工具。</div>
+
+  <div class="article-body"><p>尽管 GNU 编译器集合（GCC）禁止任何包含 LLM 生成内容的“具有法律意义”的代码贡献，但这并不妨碍 GCC 开发者在自己个人的工作流中利用 AI/LLM 来提升开发体验。本周发布了一些非官方的全新 GCC LLM 技能，用于帮助开发者。</p><p>高通公司的 GCC 开发者 Jeff Law 发布了一套他已在 GCC 开发任务中开始使用的大语言模型技能。</p><p>首批 GCC LLM 技能包括“gcc-p3-prioritize”，该技能用于查看已报告的 P3 回归问题，并帮助对应当提升为更高优先级 P1/P2 状态或降级为较低优先级 P4/P5 的项目进行优先级排序。该技能直接与 GCC BugZilla 交互。</p><p>另一项技能是“gcc-patchwork-maintenance”，用于与 Patchwork 对接，帮助跟踪 GCC RISC-V 移植的补丁。</p><p>由于 GCC 还利用 Sashiko AI 软件来评估补丁，因此引入了“sashiko-second-look”技能，用于对补丁进行二次审查。</p><p>第四项也是目前最后一项是“sashiko-sort”，用于根据补丁的 Sashiko 状态对 GCC 补丁进行排序，以帮助确定补丁的优先级。</p><p>Jeff Law 还在试验一个 Bugzilla 扫描器，用于帮助识别他个人关心的 bug，以及一个“dead-bugs”技能，用于查找可能已被较新 GCC 代码解决的 bug 报告。</p><p>“需要 100% 明确的是，这些技能本身是基于与我的交互由 LLM 生成的。基本上，我描述了核心目标，在 LLM 提出几个问题时来回沟通，然后让它自由发挥，通常是以交互方式进行的。之后我会与 LLM 再迭代一下，使其行为更符合我的期望，然后由 LLM 进行一轮清理。就这样。”</p><p>感兴趣的人可以在相关页面找到更多细节，其他 GCC 开发者对这些新 AI 技能迄今反响积极。这些技能目前至少托管在相关平台上。</p><p>GNU Coreutils 9.13 发布，带来一些不错的性能改进</p><p>GNU 的 Gawk 5.4.2 发布，性能大幅提升</p><p>GCC 17 功能开发将于下周结束</p><p>Automake 1.20 带来新功能，希望重新确立 GNU 作为领先构建系统的地位</p><p>GCC 17 编译器合并对 AVX10V1AUX 的支持</p><p>GNU Linux-libre 7.3-gnu 移除更多固件 blob</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创办该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。</p><p>KDE Plasma 展示全新“Tokamak”视觉风格</p><p>Shotcut 27.1 Alpha 引入新的 Vulkan GPU 管线及新的可选 AI 功能</p><p>Linux 7.4 发布，性能更强，默认启用 AMD HDMI 2.1 并支持新硬件</p><p>Oxygen Labs 项目试验新的 KDE 样式概念</p><p>Linux 7.5 合并驱动覆盖限制，Torvalds：“我只是一个嗑药的猴子”</p><p>Linux 7.5 准备引入认证子系统</p><p>Distrobox 2.0 在用 Go 重写后发布</p><p>GNU Linux-Libre 7.4 发布，“解放固件”呼吁逆向工程更多固件</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/GCC-LLM-Skills" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
