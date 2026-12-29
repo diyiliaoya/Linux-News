@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apple M6 上 Linux 性能与 macOS 极具竞争力：Aurora Silicon 评测 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月29日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>Apple M6 上 Linux 性能与 macOS 极具竞争力：Aurora Silicon 评测</h1>
+
+  <div class="article-summary">本文首次对 Apple M6 上的 Linux 性能进行基准测试，对比 Aurora Silicon 发行版（基于 Fedora 45 Remix，Linux 7.3 内核）与 macOS 27.3.1 在同一台 12 核 M6 Mac Mini 上的表现。测试显示 Linux 性能与 macOS 极具竞争力，Aurora Silicon 对 M6 的支持出人意料地稳健。</div>
+
+  <div class="article-body"><p>Linux 性能在 Apple M6 上与 macOS 极具竞争力：Aurora Silicon 评测 - Phoronix</p><p>Linux 性能在 Apple M6 上与 macOS 极具竞争力：Aurora Silicon</p><p>发布于 2026 年 12 月 28 日上午 11:51 EST。</p><p>上周发布的 Aurora Silicon Beta 覆盖了 Apple M1 至 M6，堪称一项了不起的 AI 工程壮举。Asahi Linux 目前仅支持 M3 及更早的机型，而 Gravity Linux 在 12 月初推出了 M4 支持，Aurora Silicon Linux 发行版则处于 beta 阶段，不仅支持 M4，还支持 M5 和 M6 Apple 硬件。上周我介绍了在 Apple M6 Mac Mini 上运行 Aurora Silicon 的情况，而本文则是我们首次在 Linux 上对 Apple M6 进行基准测试。</p><p>首次在 Linux 上对 Apple M6 进行基准测试，或者说对 Aurora Silicon 的总体测试，是考察这个新 Linux 发行版在同一硬件上与 macOS 27.3 Golden Gate 的竞争表现。测试平台为搭载 12 核 M6 SoC、16GB LPDDR5 内存和 256GB Apple SSD 的 Apple Mac Mini。</p><p>macOS 27.3.1 的性能针对 Apple 操作系统的最新版本进行了评估。随后，使用 Fedora 45 Remix 的 Aurora Silicon 接受了测试，以考察下游 Aurora Silicon 代码中这一全新 Apple M6 Linux 支持的性能潜力。</p><p>Aurora Silicon Fedora Remix 45 目前使用 Linux 7.3 内核、GCC 16.2.1，默认使用 Btrfs 文件系统，配备 KDE Plasma 6.8.4 桌面环境（Wayland），以及基于 Mesa 27.0 Git 的图形驱动代码及其下游 Apple 驱动组件。正如上周文章所述，Aurora Silicon 在 Apple M6 Mac Mini 上的体验出人意料地稳健，到目前为止在我的测试中运行良好，但让我们看看它的性能表现如何。</p><p>对于那些想知道 Linux 上的 Apple M6 与 Linux 下的 AMD Ryzen AI 和 Intel Core Ultra 方案相比如何的读者，那些竞争性 CPU 基准测试将在 Phoronix 的另一篇文章中呈现。在等待期间，如果你错过了本月早些时候 Phoronix 的相关内容，以下也值得关注：</p><p>Apple M4 Linux 性能对比 AMD Ryzen AI 对比 NVIDIA GB10 基准测试</p><p>CachyOS 以一些性能改进和一些退步结束 2026 年</p><p>在 Apple M6 Mac Mini 上运行 Linux 出人意料地成功</p><p>Windows 11 Arm64 对比 Linux 性能：Qualcomm Snapdragon X2 Elite Extreme</p><p>macOS 27 对比 Linux 性能：Gravity Linux 上的 Apple M4</p><p>CachyOS 对比 Fedora 45 对比 Ubuntu 26.10：GMKtec EVO-X2 Ryzen AI Max 迷你主机</p><p>Ubuntu 26.10 对比 Windows 11：HP ZBook Ultra G1a 显示 Strix Halo 在 Linux 上的性能占优</p><p>同时享有无广告浏览、</p><p>单页文章视图</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026</p><p>所有使用的商标均为其各自所有者的财产。保留所有权利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/review/apple-m6-macos-linux" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iximiuz Labs 将于12月31日终止终身计划，现在仍可享受8折优惠 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月29日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>iximiuz Labs 将于12月31日终止终身计划，现在仍可享受8折优惠</h1>
+
+  <div class="article-summary">iximiuz Labs 是一个提供真实 Linux 虚拟机动手实验的学习平台，由 Ivan Velichko 创建。该平台将于12月31日停止销售终身会员计划，此后仅提供周期性订阅。在截止日期前购买终身计划可享8折优惠，并支持30天内退款。平台提供每日挑战、教程课程和实验环境，适合学生、系统管理员、DevOps 工程师及备考认证者。</div>
+
+  <div class="article-body"><p>iximiuz Labs 将于12月31日终止终身计划，现在仍可享受8折优惠</p><p>iximiuz Labs 将于12月31日终止终身计划，现在仍可享受8折优惠</p><p>阅读关于 Linux 和 Kubernetes 的内容只能让你走这么远。iximiuz Labs 为你提供真实的机器来折腾和修复，你有直到12月31日的时间一次性付费并永久保留访问权限。强烈推荐。</p><p>新的 Plus 会员。谢谢！</p><p>你可以读十篇关于 cgroups 的教程，但当某个进程吃光服务器所有内存时你仍然会手足无措。Linux、Docker 和 Kubernetes 这些技能，只有通过敲命令、搞坏东西再修好它们，才能真正学会并掌握。</p><p>这就是 iximiuz Labs 的用武之地。它是一个口碑良好的学习平台，由 Ivan Velichko 创建，提供动手实验、每日挑战、引导式课程以及学习者社区。</p><p>到目前为止，你可以一次性付费获得终身访问权限。该选项将于12月31日取消。此后将仅提供周期性订阅。</p><p>现在还有机会。在12月31日前购买，可享受终身价格8折优惠。如果你不喜欢（这种情况很少见），可以在30天内申请退款。这是双赢。</p><p>以8折优惠获取 iximiuz Labs 终身访问权限</p><p>本文包含联盟链接。请阅读我们的相关说明。</p><p>iximiuz Labs 提供什么？</p><p>一切都在浏览器中运行，基于真实的 Linux 虚拟机。你无需在自己的电脑上做任何设置，也不必担心把它弄坏。</p><p>挑战，包括每天更新的一组新题</p><p>挑战是我首先会推荐的部分。你会得到一个问题和一台机器，然后需要解决它。如果卡住了，有提示和详细解答。</p><p>每天，“今日练习”页面会从四个类别中各挑选一道挑战题给你：Linux、网络、容器和 Kubernetes。</p><p>挑战难度各不相同，你可以跳过不感兴趣的题目。</p><p>我觉得每日挑战很有趣。</p><p>Tuxdle——每日 Linux 单词谜题</p><p>一个类似 Wordle 的每日谜题，使用 Linux 词汇：命令、发行版、应用和术语。</p><p>教程、课程和引导式学习路径</p><p>如果你还没准备好做挑战，可以从学习材料开始。教程展示事物在底层如何运作，而课程则带你从头到尾学习一个主题。</p><p>用于自行实验的游乐场</p><p>游乐场是即用型环境，你可以随意尝试任何东西。其中有带 Docker Engine 的 Linux 虚拟机、多节点 Kubernetes 集群、Ubuntu 26.04 服务器以及多种其他 Linux 发行版。</p><p>你还可以构建包含多台虚拟机的自定义实验环境，或者拿一台裸虚拟机在上面安装操作系统。可以把它想象成无需硬件的家庭实验室。</p><p>iximiuz Labs 适合谁？</p><p>学生和初学者</p><p>他们已经学过理论，但缺乏足够的真实问题来练习。</p><p>在职系统管理员和 DevOps 工程师</p><p>他们希望保持技能敏锐，尤其是在日常工作接触不到的领域。</p><p>准备认证考试的人。</p><p>这类考试要求你在命令行上解决任务，因此动手实践比背卡片更有帮助。</p><p>Linux 和 Docker 用户</p><p>他们只是想测试和提升自己已有的知识。你不需要有职业目标才能使用它。</p><p>为什么终身计划要取消？</p><p>这些实验运行在真实的虚拟机和容器基础设施上，每月都需要花钱。终身会员只付一次费。以下是 Ivan 的解释：</p><p>iximiuz Labs 由社区资助，订阅收入仍然无法覆盖平台运营和增长的全部成本。终身会员目前对此有所帮助：预付款给了我更多继续建设的资金跑道，而你则获得永久访问权限作为回报。</p><p>但终身访问权限不能永远存在。每一位终身会员都是平台需要持续服务却无法获得未来订阅收入的人。</p><p>只有新销售在12月31日后停止。如果你在那之前成为终身会员，你将在平台存续期间保留访问权限。</p><p>费用是多少？</p><p>常规终身价格为360美元，适用于美国和其他发达国</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/iximiuz-labs-lifetime/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

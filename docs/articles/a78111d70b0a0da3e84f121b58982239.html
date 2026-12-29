@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux 7.5 的 USB4STREAM 改进，LLM 机器人深入探究“Gadget 驱动乱局” — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #10b9811a; color: #10b981;
+    border: 1px solid #10b98130;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月29日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">软件应用</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>Linux 7.5 的 USB4STREAM 改进，LLM 机器人深入探究“Gadget 驱动乱局”</h1>
+
+  <div class="article-summary">Linux 7.5 的 USB/Thunderbolt 更新中，Intel 的 USB4STREAM 耦合功能得到改进，支持 USB4/Thunderbolt 的 PC 间传输。Greg Kroah-Hartman 指出，LLM 机器人开始介入 USB gadget 驱动代码，清理引用计数等理论问题，并可能移除老旧驱动。此外还有大量 Type-C 驱动修复、USB 串口和杂项驱动更新，以及针对恶意 USB 存储设备的修复。</div>
+
+  <div class="article-body"><p>Linux 7.5 的 USB4STREAM 改进，LLM 机器人深入探究“Gadget 驱动乱局” - Phoronix</p><p>Linux 7.5 的 USB4STREAM 改进，LLM 机器人深入探究“Gadget 驱动乱局”</p><p>2026 年 12 月 28 日 20:47 EST 发布。</p><p>鉴于 Linux 7.5 的一个不寻常的 staging 拉取请求及其未来走向的不确定性，Greg Kroah-Hartman 今天也提交了下一版 Linux 内核的所有 USB/Thunderbolt 更新。</p><p>Linux 7.5 的 USB/Thunderbolt 拉取请求之所以不同寻常，是因为 AI/LLM 机器人已经开始深入探究 USB gadget 驱动代码。Linux 的 USB gadget 子系统负责让基于 Linux 的系统/设备自身充当 USB 外设，而不是作为 USB 主机。gadget 代码可用于 USB 转以太网、某些文件传输方案、模拟键盘/鼠标支持、串行控制台等用途。</p><p>Greg KH 在拉取请求中评论说，LLM 机器人已经开始探索 USB gadget 驱动代码，希望这些噪音能尽快平息，和/或移除一些较老的嘈杂驱动。</p><p>Linux 7.5 在 USB 方面的新开发中，值得关注的是 Intel 围绕通过 USB4/Thunderbolt 进行有趣的 PC 间传输的持续工作。Linux 7.5 的新特性是 USB4STREAM 耦合功能。</p><p>Greg 对 Linux 7.5 USB 变更的总结如下：</p><p>“这是 7.5-rc1 的大量 USB 和 Thunderbolt 驱动变更。其中包括常规的大量驱动更新和修复，现在 LLM 机器人终于开始深入探究我们现有的 gadget 驱动乱局，并取得了还算合理的结果。简要总结如下：</p><p>- Thunderbolt 驱动更新和新增，特别是 usb4stream 工作和大量 DMA 隧道修复。希望现在能在更广泛的系统上更好地工作。</p><p>- 大量 Type-C 驱动修复、新增和更新。这是此处变更的绝大部分，原因是新硬件的加入，以及人们再次让 LLM 在 Type-C API 和硬件接口的复杂性上自由发挥。希望现在在更多奇特硬件类型上能更加稳定。</p><p>- USB gadget 驱动更新，非常多。大量针对移除竞态的引用计数‘修复’，以至于这些代码之前对人们似乎能工作简直令人惊讶。事实证明，这些*理论上的*问题已经存在很长时间，但在现实世界中，没有人真正遇到过，所以它们优先级很低。希望很快这些都能被清理掉，或者由于不再有人需要而移除较老的驱动（Android 多年前就已转向‘现代’gadget API）。但这些清理工作留待未来的内核版本，我们这里有一个良好的开端。</p><p>- USB 串口驱动更新、修复和设备 ID 新增</p><p>- USB 杂项驱动更新</p><p>- dwc3 和 dwc2 驱动针对更多硬件类型的修复和更新</p><p>- chipidea 和 cdns3 驱动更新</p><p>- 少量 USB 主机控制器更新和‘修复’</p><p>- USB 存储驱动针对故意恶意设备的‘修复’</p><p>- 其他小型 USB 清理、拼写更改以及整个 USB 驱动树中的其他微小变更。</p><p>所有这些都已在 linux-next 中停留了一段时间，仅有合并冲突，我将与此拉取请求分开发送以帮助解决。”</p><p>Linux 7.5 已合并的 USB 功能补丁完整列表可通过以下链接查看。</p><p>LoongArch 在 Linux 7.5 中迎来新的 BPF JIT 功能及其他改进</p><p>Linux 7.5 为 Logitech 和 HP HyperX 耳机引入新驱动</p><p>Linux 7.5 电源代码引入液体检测</p><p>Linux 7.5 移除大部分 ARM32 板级文件，新增 Apple M4 Pro/Max + M5 和 Qualcomm Maili</p><p>HDMI 2.1 FRL 开源补丁已为 Rockchip RK3576 和 RK3588 SoC 发布</p><p>Linux 7.5 IOMMU 修复自 Linux 7.3 以来的重大 NVMe 吞吐量回归</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形等领域。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Linux-7.5-USB" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

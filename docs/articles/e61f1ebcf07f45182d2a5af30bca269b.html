@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>定义Ubuntu 2026年的9大事件 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月29日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>定义Ubuntu 2026年的9大事件</h1>
+
+  <div class="article-summary">2026年对Ubuntu而言是重要的一年：4月发布的Ubuntu 26.04 LTS首次移除Xorg桌面会话、将桌面最低内存要求提升至6GB，并公布以本地推理为核心的AI路线图；Canonical的Web基础设施在LTS发布后及11月两度遭遇DDoS攻击，导致安全更新等服务中断数日；此外，Ubuntu 26.10引入首个AI功能，核心工具向Rust迁移完成，部分社区长期使用的服务被悄然关闭。</div>
+
+  <div class="article-body"><p>定义Ubuntu 2026年的9大事件</p><p>定义Ubuntu 2026年的9大事件</p><p>Ubuntu 2026年亮点回顾：摆弄AI、抵御DDoS攻击，以及不太稳固的社区衍生版。</p><p>新增Plus会员。感谢！</p><p>每个LTS年份对Ubuntu来说都是大年，2026年也不例外。但这一次，LTS发布只是故事的一部分。</p><p>Canonical弃用了Xorg，提高了内存门槛，公布了AI计划，完成了核心工具向Rust版本的替换，并悄然关闭了社区使用了近二十年的服务。</p><p>其服务器还宕机了数天，偏偏就发生在你最需要安全更新的时候。</p><p>我汇总了2026年一些最具影响力的Ubuntu新闻。这对Ubuntu用户以及其他Linux用户都很有意思，因为Ubuntu常常为其他发行版树立先例。</p><p>1. Ubuntu 26.04 LTS告别Xorg</p><p>今年最大的Ubuntu事件当然是4月23日发布的Ubuntu 26.04 LTS“Resolute Raccoon”。它搭载GNOME 50和Linux内核7.0，提供标准支持至2031年。</p><p>主要变化是，这是Ubuntu历史上首个没有Xorg桌面会话的LTS。不过别慌，你的X11应用仍可通过Xwayland运行。</p><p>这也是首个在自有软件源中提供NVIDIA CUDA的Ubuntu版本，如果你从事AI或GPU工作负载，这可是件大事。</p><p>Linux 7.0在发布前仅11天才被标记为最终版。该内核在获得十年支持承诺之前几乎没有经过公开测试。</p><p>如果你使用的是Ubuntu 24.04，要到26.04.1点版本发布时才会收到升级提示。如果你想了解全貌，我详细介绍了Ubuntu 26.04的所有新特性。</p><p>2. Ubuntu桌面现在最低要求6GB内存</p><p>在LTS发布前几周，Canonical将Ubuntu桌面的最低内存要求提高到6GB。此前是4GB。</p><p>时机真是微妙。在AI数据中心热潮已让内存价格高企之际，一个Linux发行版却在纸面上要求比Windows 11更多的内存。当然，Windows 11在4GB内存上运行实在太过牵强，所以Ubuntu在这方面更务实。</p><p>公平地说，6GB内存并非硬性要求。Ubuntu 26.04仍可安装在内存更少的系统上，只是可能没那么流畅。如果你有较旧的机器，最好还是选择Xubuntu或Lubuntu等更轻量的衍生版。</p><p>3. AI即将登陆Ubuntu</p><p>LTS发布后不久，Canonical工程副总裁Jon Seager在Ubuntu Discourse上阐述了Ubuntu的AI路线图。不，Ubuntu不会变成AI产品。</p><p>该计划依托本地推理和开放权重模型，以推理snap的形式交付。不过并没有全局AI开关。Canonical的论点是，既然所有AI功能都以snap形式提供，你可以移除这些snap来移除AI。</p><p>Canonical还确认将接受AI共同编写的代码进入Ubuntu。这一点并未得到所有人的认可。路线图公布时我们做了详细报道。</p><p>除此之外，Ubuntu已经提供Myna——本地AI语音转文字工具。此外还在讨论将AI助手加入启动器的计划。</p><p>4. Ubuntu的Web基础设施遭遇反复DDoS攻击</p><p>LTS发布一周后，Canonical的Web基础设施遭到其所称的“持续、跨境攻击”。</p><p>ubuntu.com、security.ubuntu.com、archive.ubuntu.com以及其他十多个服务宕机。</p><p>故障始于4月30日左右，Canonical直到5月6日才宣布已基本缓解攻击。一个自称313 Team的黑客活动组织声称对此负责。</p><p>攻击在11月Ubuntu峰会前后再次出现。</p><p>5. Ubuntu 26.10带来首个AI功能</p><p>Ubuntu 26.10“Stonking Stingray”于10月15日发布，搭载Linux 7.3和GNOME 51。这是一个过渡版本，因此仅提供九个月支持，至2027年7月。</p><p>AI路线图在这里成为现实。该版本引入了[此处原文截断]，一个可选启用的语音转文字功[能]</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/ubuntu-stories-2026/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

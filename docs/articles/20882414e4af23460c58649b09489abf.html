@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux暂存区因低垂果实耗尽而前景未卜 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #10b9811a; color: #10b981;
+    border: 1px solid #10b98130;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月29日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">软件应用</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>Linux暂存区因低垂果实耗尽而前景未卜</h1>
+
+  <div class="article-summary">Linux内核暂存区长期作为待清理驱动程序的栖息地，也是新手贡献者的入门场所。但随着低垂果实被摘尽，加上Linux 7.4周期移除了大量明显损坏的驱动，暂存区规模急剧萎缩。Greg Kroah-Hartman在Linux 7.5的暂存区拉取请求中表示，未来可能需要重新考虑暂存区的去留：要么将现有代码合并到内核树中的合适位置，要么删除无人关心的驱动。</div>
+
+  <div class="article-body"><p>Linux暂存区因低垂果实耗尽而前景未卜 - Phoronix</p><p>Linux暂存区因低垂果实耗尽而前景未卜</p><p>发布于2026年12月28日 美国东部时间下午03:15。</p><p>Linux内核的暂存区（staging area）及其目录长期以来一直是那些仍在重构和清理中的驱动程序的栖息地，直到它们准备好被提升到相应的Linux内核子系统。在某些情况下，驱动程序会一直留在暂存区，直到最终因缺乏开发活动而被移除。但Linux内核暂存区已经开始耗尽“低垂果实”，这引发了人们对暂存区未来的质疑。</p><p>Linux暂存区作为一个让内核驱动程序留在主线树中、直到它们被适当清理以正式被接受的地方，一直运作良好。它也为Linux内核开发新手提供了一个向内核做出首次贡献的场所，传统上这里有许多容易上手的贡献机会。无论好坏，暂存区一直在萎缩。</p><p>Greg Kroah-Hartman在今天针对Linux 7.5的暂存区拉取请求中表示：</p><p>“这是7.5-rc1的‘大’批暂存驱动变更。我说‘大’是因为它实际上很小，可能是有史以来最小的暂存驱动-rc1合并之一。这主要是因为drivers/staging（不包括drivers/staging/media）中所有的低垂果实现在都已被修复，再加上7.4周期中移除了‘明显损坏’的驱动程序。</p><p>所以这意味着我们可能不得不重新考虑drivers/staging/的未来：要么我们将目前在那里的代码合并到内核树中‘合适’的位置，因为它已经足够好了；要么我们删除这些驱动程序，因为显然已经没人在乎它们了。很可能是两者的混合，我们会在下一个开发周期中弄清楚……”</p><p>此前Linux 7.4移除大量老旧或维护不善的代码，例如VersaModular Eurocard vme_user代码。</p><p>我们将看看2027年Linux暂存区会发生什么。无论如何，Linux 7.5暂存区小幅变动的补丁列表可以通过以下方式找到。</p><p>Linux 7.5中众多出色的图形驱动新增内容：从RDNA5到Crescent Island</p><p>微软工程师用3行代码将Linux的SMP初始化时间几乎减半</p><p>Linux 7.5早期基准测试显示AMD Strix Halo上有不错的性能提升</p><p>Linux 7.5性能工具新增AMD Zen 6指标，为Diamond Rapids和Nova Lake做准备</p><p>微软帮助优化多核系统的Linux启动流程</p><p>Linux 7.5针对现代Intel和AMD CPU的加密改进</p><p>Michael Larabel是Phoronix.com的主要作者，于2004年创立该网站，专注于丰富Linux硬件体验。Michael已撰写超过20,000篇文章，涵盖Linux硬件支持状况、Linux性能、图形驱动及其他主题。Michael还是Phoronix Test Suite、Phoromatic和OpenBenchmarking.org自动化基准测试软件的首席开发者。可通过以下方式关注他。</p><p>KDE Plasma展示全新“Tokamak”视觉风格</p><p>Shotcut 27.1 Alpha引入新的Vulkan GPU管线及新的可选AI功能</p><p>Linux 7.5合并驱动覆盖限制，Torvalds：“我只是一个嗑药的猴子”</p><p>Linux 7.4发布，性能更强，默认启用AMD HDMI 2.1并支持新硬件</p><p>Oxygen Labs项目尝试新的KDE风格概念</p><p>Distrobox 2.0在改用Go重写后发布</p><p>Linux 7.5准备引入认证子系统</p><p>Linux 7.5删除67行代码有助于AMD Zen 4及更早产品的性能</p><p>同时享有无广告浏览、单页文章查看</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026</p><p>所有使用的商标均为其各自所有者的财产。保留所有权利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Linux-7.5-Staging" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
