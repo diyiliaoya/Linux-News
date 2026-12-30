@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux man-pages 未来充满不确定性：维护者因缺乏资金停止工作 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月30日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>Linux man-pages 未来充满不确定性：维护者因缺乏资金停止工作</h1>
+
+  <div class="article-summary">Linux man-pages 项目维护者 Alejandro Colomar 因赞助商从五家减至三家、资金无法覆盖工作，宣布无限期暂停维护 Linux man-pages 和 shadow 项目。现有手册页仍可使用，但新内核和 glibc 功能的文档可能滞后。文章呼吁大公司和 Linux 基金会提供资助。</div>
+
+  <div class="article-body"><p>Linux man-pages 未来充满不确定性：维护者因缺乏资金停止工作</p><p>Linux man-pages 未来充满不确定性：维护者因缺乏资金停止工作</p><p>大型科技公司能从 Linux 上赚取数十亿美元，却不愿帮助所有人都依赖的 Linux man-pages 社区项目，这实在令人遗憾。</p><p>新增 Plus 会员。谢谢！</p><p>- Alejandro Colomar 几天前停止了 Linux man-pages 和 shadow（来自 /etc/shadow）的工作。</p><p>- 赞助商从五家减少到三家，资金已无法覆盖这项工作。</p><p>- 你现有的手册页仍然可用，但新内核和 glibc 功能的文档可能会落后。</p><p>- shadow 还有其他维护者，不过它失去了一位活跃贡献者。</p><p>- 大公司和 Linux 基金会应当介入并提供资金。</p><p>读读那该死的手册！</p><p>但在你读之前，得有人维护它，这样我们才能在所有地方获得相同的手册页。</p><p>在你的 Linux 系统上，你会得到一个关于系统调用的详细页面。必须有人编写那个页面、修正它并保持其更新。在过去几年里，这个人主要是 Alejandro Colomar。</p><p>而现在他要停下了。在平安夜发给 Linux 内核邮件列表的一封邮件中，Colomar 表示他将“暂时且无限期地停止工作”，不再参与 Linux man-pages 和 shadow 项目。</p><p>原因是钱。过去两年里，有几家公司一直在赞助他的工作，但数量从五家降到了三家。</p><p>据 Colomar 说，在他提出赞助方案时，资金就已经处于较低水平。他预期的增长从未到来，通货膨胀在加剧，而赞助商数量减少意味着收入更少。</p><p>还有更多问题。赞助续约需要数月时间。谷歌为他 shadow 工作提供的补丁奖励资金也已停止，因为该项目不再属于该计划的范围。他说，Sovereign Tech Agency 和其他方面迄今忽视了他的赞助请求。</p><p>这种情况以前也发生过。Colomar 曾无偿从事这项工作，直到 2024 年 9 月通过 Linux 基金会安排了一项赞助协议后，他才暂停了工作。</p><p>什么是 Linux man-pages 项目？</p><p>这是托管在 kernel.org 上的官方项目，记录程序与 Linux 内核及 C 库（主要是 glibc）交互所使用的接口。</p><p>大多数人可能只把它当作 Linux 命令的帮助文档，但它还涵盖系统调用、库函数、文件格式，以及信号等工作方式的概述。</p><p>这是一个非常古老的项目。Rik Faith 于 1993 年启动它，Andries Brouwer 于 1995 年接手，Michael Kerrisk 于 2004 年接手。Colomar 于 2020 年作为共同维护者加入，而 Kerrisk 是……</p><p>开发者不是自己写手册页吗？</p><p>许多开发者确实会写。那些工具的手册页来自制作这些工具的项目。它们不受此次事件影响。</p><p>内核以及大部分 glibc 不会随代码发布手册页。man-pages 项目填补了这一空白。其维护者审查贡献、对照代码行为进行检查、记录新功能、修正错误并发布版本。</p><p>你发行版上的手册页会过时吗？</p><p>不会一夜之间过时。你系统上已有的页面会留在原处，而且大多数描述的是很少变化的内容。</p><p>如果真到了那一步，损害会是缓慢的。新的内核和 glibc 功能可能没有文档，行为变化可能被遗漏，错误可能需要更长时间才能修复。</p><p>如果没有人接手，代码与其手册之间的差距将不断扩大。开发者和系统管理员会最先感受到这一点。</p><p>这将是个问题，因为从人类到 AI，大家都把 man-pages 当作单一事实来源。</p><p>Linux 内核项目不为这个付费吗？</p><p>不。内核项目不是一个有工资单的雇主。大多数内核开发者是由公司付费来做那些公司需要的事情。</p><p>文档让每个人都受益一点，这使得很难让任何单一公司为其付费。因此 man-pages 必须寻找自己的赞助商。</p><p>6.17 版本的发布说明</p><p>感谢谷歌</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/linux-man-pages-maintainer-stops-work/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

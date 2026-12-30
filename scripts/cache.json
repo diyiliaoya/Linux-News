@@ -28257,5 +28257,148 @@
     "title_zh": "OpenSSH 10.7 发布，带来安全修复和后量子密码学增强",
     "summary_zh": "OpenSSH 10.7 现已可供下载，包含重要的安全修复和后量子密码学增强等功能。",
     "fulltext_zh": "OpenSSH 10.7 是 SSH 协议的开源实现，现已可供下载，包含重要的安全修复、后量子密码学增强以及更多内容。"
+  },
+  "6bf0c3fa975234e40b287739f3c54df8": {
+    "id": "6bf0c3fa975234e40b287739f3c54df8",
+    "source": "It's FOSS News",
+    "url": "https://itsfoss.com/news/linux-man-pages-maintainer-stops-work/",
+    "title_en": "Linux man-pages Future is Uncertain as Maintainer Stops Work Due to Lack of Funding",
+    "summary_en": "It's a shame on big tech that they can make billions off Linux but won't help out the Linux man-pages community project everyone depends on.",
+    "pub_date": "Tue, 29 Dec 2026 09:40:23 GMT",
+    "title_zh": "Linux man-pages 未来充满不确定性：维护者因缺乏资金停止工作",
+    "summary_zh": "Linux man-pages 项目维护者 Alejandro Colomar 因赞助商从五家减至三家、资金无法覆盖工作，宣布无限期暂停维护 Linux man-pages 和 shadow 项目。现有手册页仍可使用，但新内核和 glibc 功能的文档可能滞后。文章呼吁大公司和 Linux 基金会提供资助。",
+    "fulltext_zh": "Linux man-pages 未来充满不确定性：维护者因缺乏资金停止工作\n\nLinux man-pages 未来充满不确定性：维护者因缺乏资金停止工作\n\n大型科技公司能从 Linux 上赚取数十亿美元，却不愿帮助所有人都依赖的 Linux man-pages 社区项目，这实在令人遗憾。\n\n新增 Plus 会员。谢谢！\n\n- Alejandro Colomar 几天前停止了 Linux man-pages 和 shadow（来自 /etc/shadow）的工作。\n- 赞助商从五家减少到三家，资金已无法覆盖这项工作。\n- 你现有的手册页仍然可用，但新内核和 glibc 功能的文档可能会落后。\n- shadow 还有其他维护者，不过它失去了一位活跃贡献者。\n- 大公司和 Linux 基金会应当介入并提供资金。\n\n读读那该死的手册！\n\n但在你读之前，得有人维护它，这样我们才能在所有地方获得相同的手册页。\n\n在你的 Linux 系统上，你会得到一个关于系统调用的详细页面。必须有人编写那个页面、修正它并保持其更新。在过去几年里，这个人主要是 Alejandro Colomar。\n\n而现在他要停下了。在平安夜发给 Linux 内核邮件列表的一封邮件中，Colomar 表示他将“暂时且无限期地停止工作”，不再参与 Linux man-pages 和 shadow 项目。\n\n原因是钱。过去两年里，有几家公司一直在赞助他的工作，但数量从五家降到了三家。\n\n据 Colomar 说，在他提出赞助方案时，资金就已经处于较低水平。他预期的增长从未到来，通货膨胀在加剧，而赞助商数量减少意味着收入更少。\n\n还有更多问题。赞助续约需要数月时间。谷歌为他 shadow 工作提供的补丁奖励资金也已停止，因为该项目不再属于该计划的范围。他说，Sovereign Tech Agency 和其他方面迄今忽视了他的赞助请求。\n\n这种情况以前也发生过。Colomar 曾无偿从事这项工作，直到 2024 年 9 月通过 Linux 基金会安排了一项赞助协议后，他才暂停了工作。\n\n什么是 Linux man-pages 项目？\n\n这是托管在 kernel.org 上的官方项目，记录程序与 Linux 内核及 C 库（主要是 glibc）交互所使用的接口。\n\n大多数人可能只把它当作 Linux 命令的帮助文档，但它还涵盖系统调用、库函数、文件格式，以及信号等工作方式的概述。\n\n这是一个非常古老的项目。Rik Faith 于 1993 年启动它，Andries Brouwer 于 1995 年接手，Michael Kerrisk 于 2004 年接手。Colomar 于 2020 年作为共同维护者加入，而 Kerrisk 是……\n\n开发者不是自己写手册页吗？\n\n许多开发者确实会写。那些工具的手册页来自制作这些工具的项目。它们不受此次事件影响。\n\n内核以及大部分 glibc 不会随代码发布手册页。man-pages 项目填补了这一空白。其维护者审查贡献、对照代码行为进行检查、记录新功能、修正错误并发布版本。\n\n你发行版上的手册页会过时吗？\n\n不会一夜之间过时。你系统上已有的页面会留在原处，而且大多数描述的是很少变化的内容。\n\n如果真到了那一步，损害会是缓慢的。新的内核和 glibc 功能可能没有文档，行为变化可能被遗漏，错误可能需要更长时间才能修复。\n\n如果没有人接手，代码与其手册之间的差距将不断扩大。开发者和系统管理员会最先感受到这一点。\n\n这将是个问题，因为从人类到 AI，大家都把 man-pages 当作单一事实来源。\n\nLinux 内核项目不为这个付费吗？\n\n不。内核项目不是一个有工资单的雇主。大多数内核开发者是由公司付费来做那些公司需要的事情。\n\n文档让每个人都受益一点，这使得很难让任何单一公司为其付费。因此 man-pages 必须寻找自己的赞助商。\n\n6.17 版本的发布说明\n感谢谷歌"
+  },
+  "bc533f086caba611e699a3a5fe860172": {
+    "id": "bc533f086caba611e699a3a5fe860172",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/ReactOS-2026-Arbiter",
+    "title_en": "ReactOS Ends 2026 With Big Improvement Toward Booting On Modern Hardware & Driver Fixes",
+    "summary_en": "The ReactOS project for providing an open-source operating system with Windows software/driver binary compatibility had a pretty successful 2026. This year ReactOS saw SMP progress, initial USB 3.0 support, install and usage on its NTFS driver, a big update to its DirectX stack, and onto running more games and applications like Half-Life 2. In one of the final big merges of 2026, ReactOS saw some significant work land for enhancing its ability to boot on modern hardware and fixing various driver",
+    "pub_date": "Tue, 29 Dec 2026 19:45:43 -0500",
+    "title_zh": "ReactOS 2026年收官：现代硬件启动能力大幅提升及驱动修复",
+    "summary_zh": "ReactOS项目在2026年取得多项进展，包括初步支持USB 3.0、NTFS驱动改进、DirectX栈大更新以及更多游戏和应用运行。年末的重要合并为硬件抽象层（HAL）加入了仲裁器支持，历经多年开发，包含66个提交，显著改善了在现代硬件上启动ReactOS的能力，支持x64/SMP配置的APIC，并解决了大量驱动问题。",
+    "fulltext_zh": "ReactOS项目致力于提供与Windows软件/驱动二进制兼容的开源操作系统，在2026年取得了相当不错的成绩。今年ReactOS实现了初步的USB 3.0支持、NTFS驱动的安装与使用、DirectX栈的大幅更新，并能够运行更多游戏和应用程序。在2026年最后几次重要合并中，ReactOS落地了一些重要工作，增强了在现代硬件上启动的能力并修复了各种驱动问题。\n\nReactOS为其硬件抽象层（HAL）加入了仲裁器支持。这项工作历经多年，据称将极大帮助改善在现代硬件上启动ReactOS的支持，为x64/SMP配置启用APIC，并解决大量驱动问题，项目方面表示。该仲裁器支持已全部就绪，由66个提交组成，涉及大量代码库。这项工作使得能够正确管理真实硬件资源和分配，并让APIC HAL能够在真实的x64 SMP硬件上启动。\n\n令人期待的是2027年ReactOS将带来什么以及达成哪些新里程碑。"
+  },
+  "031b8a4e723734b955c0b1036120d726": {
+    "id": "031b8a4e723734b955c0b1036120d726",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/review/linux-graphics-eoy2026",
+    "title_en": "NVIDIA RTX 50 vs. AMD RX 9000 vs. Intel Arc B-Series Linux Performance For EOY2026",
+    "summary_en": "For those wondering how the latest NVIDIA GeForce RTX 50, AMD Radeon RX 9000 series, and Intel Arc Battlemage graphics cards are competing under Linux with the very latest drivers, here is a year-end look with the newest driver options with all testing atop CachyOS Linux.",
+    "pub_date": "Tue, 29 Dec 2026 10:00:49 -0500",
+    "title_zh": "NVIDIA RTX 50 vs. AMD RX 9000 vs. Intel Arc B-Series：2026年末Linux性能对比",
+    "summary_zh": "本文在CachyOS Linux上对比了NVIDIA GeForce RTX 50、AMD Radeon RX 9000和Intel Arc Battlemage系列显卡的最新驱动性能。测试使用Linux 7.3内核、Mesa 26.3.3和NVIDIA 620.85.02驱动，涵盖多款游戏与GPU工作负载，并考察功耗与每瓦性能。",
+    "fulltext_zh": "NVIDIA RTX 50 vs. AMD RX 9000 vs. Intel Arc B-Series：2026年末Linux性能对比\n2026年12月29日 上午10:00 EST发布。\n\n对于那些想知道最新NVIDIA GeForce RTX 50、AMD Radeon RX 9000系列和Intel Arc Battlemage显卡在Linux下搭配最新驱动表现如何的读者，这里提供一份年终对比，采用最新驱动选项，所有测试均在CachyOS Linux上进行。\n\n鉴于近几个月Linux图形驱动的改进，尤其是Intel Arc B-Series现在使用Jay编译器，现在正是运行一些新的Linux显卡基准测试的好时机，涵盖各种游戏和其他GPU工作负载。\n\n测试在CachyOS上进行，使用截至测试时最新的Linux 7.3内核。Mesa 26.3.3为AMD Radeon和Intel Arc显卡提供最新的OpenGL和Vulkan驱动支持。ROCm和Intel Compute Runtime分别提供GPU计算驱动栈。对于NVIDIA GeForce RTX 50 Blackwell显卡，测试使用NVIDIA 620.85.02 Linux驱动栈。\n\n本文测试的最新Intel / AMD / NVIDIA显卡基于我手头拥有的显卡，包括：\n- NVIDIA GeForce RTX 5060 Ti\n- NVIDIA GeForce RTX 5070\n- NVIDIA GeForce RTX 5080\n- NVIDIA GeForce RTX 5090\n\n除了原始性能外，还考察了GPU功耗和每瓦性能。\n\nNVIDIA RTX PRO Blackwell性能：在Linux上表现出色\n在Ubuntu 26.04上运行四款Intel显卡\nAMD Instinct MI350P：面向高性能开源AI/计算的高性能PCIe扩展卡\nIntel Arc Pro B70开源Linux性能对比NVIDIA RTX与AMD Radeon AI PRO\nIntel Arc Pro B70基准测试：LLM / AI、OpenCL、OpenGL与Vulkan\nIntel渲染工具包与OpenVINO AI GPU性能在Intel Panther Lake的Xe3 B390上\n\n同时享受无广告浏览、\n单页文章视图\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "d3fe9330f5198c912a86c347048317b8": {
+    "id": "d3fe9330f5198c912a86c347048317b8",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Linux-7.5-NTFS3",
+    "title_en": "NTFS3 Driver Sees Fixes & New Improvements With Linux 7.5",
+    "summary_en": "Following the merge request last week for improvements to the modern NTFS kernel driver for Linux 7.5, merged this week are improvements to the existing NTFS3 read/write kernel driver maintained by Paragon Software...",
+    "pub_date": "Tue, 29 Dec 2026 08:13:40 -0500",
+    "title_zh": "NTFS3 驱动在 Linux 7.5 中获得修复与新改进",
+    "summary_zh": "Linux 7.5 内核合并了 Paragon Software 维护的 NTFS3 读写驱动的多项修复与改进，重点包括 $LogFile 重放处理、集群分配器、回写增强、压缩文件 FIEMAP 支持以及挂载选项调整。新增 permissions 选项，ADS 需显式启用 ads，移除 prealloc 选项。",
+    "fulltext_zh": "继上周针对 Linux 7.5 现代 NTFS 内核驱动改进的合并请求之后，本周合并了由 Paragon Software 维护的现有 NTFS3 读写内核驱动的改进。\n\nNTFS3 在 Linux 7.5 中获得大量错误修复，其中许多工作围绕 $LogFile 重放处理的修复。此外还有集群分配器的改进、回写增强、对压缩文件的 FIEMAP 支持以及其他变更，还有一些挂载处理更新。\n\n“最大的一组修复位于 $LogFile 重放中。NTFS3 现在在应用更新之前会更仔细地检查重启表条目、位图范围和目录索引条目。这些检查可防止在挂载损坏卷时发生越界读写。重放还会处理 NTFS 省略零填充重做或撤销缓冲区的记录。\n\n集群分配器现在会考虑延迟写入所预留的空间。并发写入者可能会重复预留同一空间，而其他分配可能会在回写之前消耗它。这两种情况都可能导致在 write() 成功之后回写因 ENOSPC 而失败。\n\n回写现在会在提交 I/O 之前刷新块映射。否则并发的 truncate 或 hole punch 可能会将写入重定向到已重新分配给另一个文件的集群。NTFS3 还会在直接写入失败后恢复有效数据长度，使读取无法暴露过期的磁盘数据。\n\n三个挂载选项会影响现有设置。\n- 新的 'permissions' 选项允许受信任的 WSL 卷提供文件类型、设备号和特殊模式位。默认情况下，NTFS3 仅从 WSL 元数据中获取 uid、gid 和 rwx 位。\n- 备用数据流现在需要 'ads'，因此包含冒号的名称默认情况下又可正常工作。\n- 'prealloc' 选项已被移除。在增大文件时使用 'delalloc' 以减少碎片。\n\nFIEMAP 现在可用于压缩文件，并使用 FIEMAP_EXTENT_ENCODED 标记压缩区段。其他修复涵盖常驻数据上的 INSERT_RANGE、NTFS 系统属性的权限检查、statx 报告以及编译器警告。”\n\nLinux 7.5 中 NTFS3 变更的完整列表可通过以下链接查看。"
+  },
+  "cae2e072bbd0e51b0c9353a3b665dfc8": {
+    "id": "cae2e072bbd0e51b0c9353a3b665dfc8",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Ur-Project-PGO-LTO",
+    "title_en": "Ur Project Achieving Up To 54% Faster Performance With -O3, PGO + LTO Optimizations",
+    "summary_en": "Taking shape this year has been a new Linux distribution initiative led by a former Intel Clear Linux architect. That is The Ur Project and its Sandcastle general purpose OS. Similar to the nice performance gains achieved with Intel's former Clear Linux project, The Ur Project is also making extensive use of compiler optimization techniques as they recently outlined in a new blog post...",
+    "pub_date": "Tue, 29 Dec 2026 06:22:19 -0500",
+    "title_zh": "Ur项目通过-O3、PGO + LTO优化实现最高54%的性能提升",
+    "summary_zh": "由前Intel Clear Linux架构师领导的Ur项目及其Sandcastle通用操作系统，正广泛采用编译器优化技术。该项目在圣诞博客中介绍了对归档中相关软件包使用PGO和LTO优化的情况，Auke Kok展示了部分软件包在最大化优化后的显著性能提升，最高达54%。",
+    "fulltext_zh": "Ur项目通过-O3、PGO + LTO优化实现最高54%的性能提升 - Phoronix\n\nUr项目通过-O3、PGO + LTO优化实现最高54%的性能提升\n发布于2026年12月29日 06:22 AM EST。\n\n今年正在成形的是一个由前Intel Clear Linux架构师领导的新Linux发行版计划。这就是Ur项目及其Sandcastle通用操作系统。与Intel前Clear Linux项目所取得的良好性能提升类似，Ur项目也在广泛利用编译器优化技术，正如他们最近在一篇新博客文章中所概述的那样。\n\n与Clear Linux以及CachyOS等其他Linux发行版类似，Ur项目也在大力称赞编译器优化技术，如链接时优化（Link-Time Optimizations）和配置文件引导优化（Profile Guided Optimizations），而非通常的优化方式。\n\n在圣诞节当天的一篇博客文章中，Ur项目概述了他们对PGO的使用，并对其归档中的相关软件包采用了这些基于性能分析的优化。虽然PGO涉及捕获相关配置文件的额外工作，但对于性能敏感的工作负载，它们可以带来可观的回报。对于Linux发行版厂商而言，大规模收集所有配置文件是PGO的难点所在，因此未来他们能在多大范围内对二进制文件进行PGO优化将值得关注。\n\nAuke Kok展示了他一直在最大化优化的几个软件包所取得的一些不错结果：\n\n对Ur项目中PGO使用情况感兴趣的人可以通过以下内容了解更多：\n\nReactOS以向现代硬件启动的重大改进和驱动修复结束2026年\nDistrobox 2.0在改用Go重写后发布\nLinux Mint 27发布，基于Ubuntu 26.04 LTS + 良好的Wayland支持\nClear Linux开发者的Sandcastle OS发布更新安装程序，更好的GNOME体验\n尽管有反对AI代码的政策，Haiku OS仍被LLM错误报告轰炸\nPureDarwin 2026.12发布——8年来首个版本，基于Apple开源代码构建\n\nMichael Larabel是Phoronix.com的主要作者，于2004年创立该网站，专注于丰富Linux硬件体验。Michael已撰写超过20,000篇文章，涵盖Linux硬件支持状况、Linux性能、图形驱动及其他主题。Michael还是Phoronix Test Suite、Phoromatic和OpenBenchmarking.org自动化基准测试软件的首席开发者。可通过以下方式关注他：\n\nKDE Plasma展示新的“Tokamak”视觉风格\nShotcut 27.1 Alpha引入新的Vulkan GPU管线、新的可选AI功能\nLinux 7.5合并驱动覆盖限制，Torvalds：“我只是一个嗑药的猴子”\n微软工程师用3行代码几乎将Linux的SMP初始化时间减半\nDistrobox 2.0在改用Go重写后发布\nLinux 7.5准备认证子系统\nLinux 7.5中删除67行代码有助于AMD Zen 4及更早版本的性能\nArch Linux AUR将在“准备就绪时”重新开放\n\n同时享有无广告浏览、单页文章查看\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "ca7da1f3322bc0618cb609bbdd1e6943": {
+    "id": "ca7da1f3322bc0618cb609bbdd1e6943",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Zlib-Modernization-LInux-7.5",
+    "title_en": "Zlib Modernization Off To A \"Good Start\" In Linux 7.5, More Coming In Linux 7.6",
+    "summary_en": "As covered a few weeks ago on Phoronix, patches have been floating about for updating Zlib's DEFLATE code to advance it beyond its late 1990s state. Yes, the Zlib code in the kernel hadn't been updated in many years but thankfully there's a new maintainer stepping into the role for getting the code updated. The initial updates to Zlib have been merged for Linux 7.5 with more expected to follow in Linux 7.6...",
+    "pub_date": "Tue, 29 Dec 2026 06:11:02 -0500",
+    "title_zh": "Zlib 现代化改造在 Linux 7.5 中取得“良好开端”，Linux 7.6 将有更多更新",
+    "summary_zh": "Linux 内核中的 Zlib DEFLATE 代码长期停留在 1998 年的 1.1.3 版本。Greg Kroah-Hartman 接手内核 Zlib 维护工作后，在 Linux 7.5 中将其逐步更新至 2005 年的 Zlib 1.2.3，为后续二分排查回归问题提供便利。更多更新预计将在 Linux 7.6 中完成，目标是对齐最新上游版本 Zlib 1.4。内核中 Btrfs、F2FS 透明压缩、Crypto API 及崩溃诊断压缩等功能均依赖 Zlib。",
+    "fulltext_zh": "Zlib 现代化改造在 Linux 7.5 中取得“良好开端”，Linux 7.6 将有更多更新 - Phoronix\n\nZlib 现代化改造在 Linux 7.5 中取得“良好开端”，Linux 7.6 将有更多更新\n发布于 2026 年 12 月 29 日东部时间上午 06:11。\n\n正如几周前 Phoronix 所报道的，已有补丁在流传，用于更新 Zlib 的 DEFLATE 代码，使其摆脱 1990 年代末的状态。是的，内核中的 Zlib 代码多年来一直未更新，但幸运的是，有一位新的维护者接任该角色来推动代码更新。Zlib 的初步更新已合并到 Linux 7.5 中，预计 Linux 7.6 还会有更多更新。\n\nchar/misc/IIO 拉取请求已于周一发出并随后合并。除了工业 I/O 代码及其他各类常规变动外，值得关注的是期待已久的 Zlib 更新：\n\n“  - zlib 维护权交接，并开始与上游变更同步，下一个内核版本还会有更多更新，但这是一个良好的开端。”\n\nGreg Kroah-Hartman 决定将自己添加为内核内 Zlib 的维护者，并将代码从 Zlib 1.1.3 一路更新至 Zlib 1.2.3，其间涵盖了许多中间版本。更新到这些中间版本有助于对未来的任何回归问题进行二分排查。Zlib 1.2.3 发布于 2005 年，虽然仍然远远过时，但比 1998 年 7 月发布的 Zlib 1.1.3 要好得多。\n\n据推测，在 Linux 7.6 中，他有望完成与 Zlib DEFLATE 代码的同步，最新上游版本是今年 11 月发布的 Zlib 1.4。\n\n内核内 Zlib 的使用包括 Btrfs 和 F2FS 透明文件压缩、Crypto API、崩溃/恐慌诊断压缩以及其他内核内压缩用户。\n\nLinux 7.5 的 char/misc 和 IIO 更新完整列表可通过以下链接查看\n\nCon Kolivas 为 Linux 内核发布新的 MuQSS 调度器补丁\nLinux 7.5 利用连续内存加速 IOremap、vmalloc 和 vmap\nLinux 暂存区的未来因低垂果实耗尽而未知\nLinux 7.5 中众多出色的图形驱动新增内容，从 RDNA5 到 Crescent Island\n微软工程师用 3 行代码几乎将 Linux 的 SMP 初始化时间减半\n早期 Linux 7.5 基准测试显示 AMD Strix Halo 上有一些不错的性能提升\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他\n\nKDE Plasma 展示新的“Tokamak”视觉风格\nShotcut 27.1 Alpha 引入新的 Vulkan GPU 管线及新的可选 AI 功能\nLinux 7.5 合并驱动覆盖限制，Torvalds：“我只是一个嗑药猴子”\n微软工程师用 3 行代码几乎将 Linux 的 SMP 初始化时间减半\nDistrobox 2.0 在用 Go 重写后发布\nLinux 7.5 准备引入认证子系统\nLinux 7.5 中删除 67 行代码有助于提升 AMD Zen 4 及更早型号的性能\nArch Linux AUR 将在“准备就绪时”重新开放\n\n同时享受无广告浏览、\n单页文章视图\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "62526d12ecd72046ccfe598e8456e38a": {
+    "id": "62526d12ecd72046ccfe598e8456e38a",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/ai-agents-with-human-approval-controls/",
+    "title_en": "AI Agents with Human Approval Controls",
+    "summary_en": "Explore how AI agents with human approval controls improve oversight, reduce automation risks, and prevent unauthorized actions.\nThe post AI Agents with Human Approval Controls appeared first on Linux Today.",
+    "pub_date": "Tue, 29 Dec 2026 08:34:35 +0000",
+    "title_zh": "具备人工审批控制的AI代理",
+    "summary_zh": "本文探讨了具备人工审批控制的AI代理如何增强监督、降低自动化风险并防止未经授权的操作。",
+    "fulltext_zh": "探索具备人工审批控制的AI代理如何改善监督、降低自动化风险并防止未经授权的操作。\n\n文章《具备人工审批控制的AI代理》首次发布于Linux Today。"
+  },
+  "cfd5de21b0044cf8e6ba02bc5a720138": {
+    "id": "cfd5de21b0044cf8e6ba02bc5a720138",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/gstreamer-1-28-10-multimedia-framework-released-with-security-fixes/",
+    "title_en": "GStreamer 1.28.10 Multimedia Framework Released With Security Fixes",
+    "summary_en": "GStreamer 1.28.10 introduces security fixes to the open-source multimedia framework, improving the security and reliability of multimedia processing.\nThe post GStreamer 1.28.10 Multimedia Framework Released With Security Fixes appeared first on Linux Today.",
+    "pub_date": "Tue, 29 Dec 2026 08:29:38 +0000",
+    "title_zh": "GStreamer 1.28.10 多媒体框架发布，包含安全修复",
+    "summary_zh": "GStreamer 1.28.10 版本发布，为该开源多媒体框架引入了安全修复，提升了多媒体处理的安全性和可靠性。",
+    "fulltext_zh": "GStreamer 1.28.10 为该开源多媒体框架引入了安全修复，提升了多媒体处理的安全性和可靠性。\n\n文章《GStreamer 1.28.10 多媒体框架发布，包含安全修复》最初发布于 Linux Today。"
+  },
+  "4a29f39e495ea49383e62a44a65ed4b2": {
+    "id": "4a29f39e495ea49383e62a44a65ed4b2",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/noctalia-plans-full-fledged-wayland-desktop-environment-for-2027/",
+    "title_en": "Noctalia Plans Full-Fledged Wayland Desktop Environment for 2027",
+    "summary_en": "Noctalia plans to evolve into a full-fledged Wayland desktop environment in 2027, expanding beyond its existing desktop shell.\nThe post Noctalia Plans Full-Fledged Wayland Desktop Environment for 2027 appeared first on Linux Today.",
+    "pub_date": "Tue, 29 Dec 2026 08:28:13 +0000",
+    "title_zh": "Noctalia 计划于 2027 年推出完整的 Wayland 桌面环境",
+    "summary_zh": "Noctalia 计划在 2027 年从现有的桌面外壳扩展为完整的 Wayland 桌面环境，进一步丰富 Linux 桌面生态。",
+    "fulltext_zh": "Noctalia 计划于 2027 年发展为一个完整的 Wayland 桌面环境，在其现有桌面外壳的基础上进一步扩展。\n\n文章《Noctalia 计划于 2027 年推出完整的 Wayland 桌面环境》最初发布于 Linux Today。"
+  },
+  "75b1f8b3c6384e9521f39e4316ca1931": {
+    "id": "75b1f8b3c6384e9521f39e4316ca1931",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/neovim-0-13-text-editor-adds-native-multiple-cursors-ssh-remote-editing/",
+    "title_en": "Neovim 0.13 Text Editor Adds Native Multiple Cursors, SSH Remote Editing",
+    "summary_en": "Neovim 0.13 introduces native multiple cursors and SSH remote editing, expanding the text editor’s capabilities for developers.\nThe post Neovim 0.13 Text Editor Adds Native Multiple Cursors, SSH Remote Editing appeared first on Linux Today.",
+    "pub_date": "Tue, 29 Dec 2026 08:22:20 +0000",
+    "title_zh": "Neovim 0.13 文本编辑器新增原生多光标与 SSH 远程编辑功能",
+    "summary_zh": "Neovim 0.13 版本发布，为开发者带来原生多光标编辑和 SSH 远程编辑两项重要功能，进一步扩展了这款文本编辑器的能力。",
+    "fulltext_zh": "Neovim 0.13 引入了原生多光标和 SSH 远程编辑功能，扩展了这款文本编辑器面向开发者的能力。\n\n文章《Neovim 0.13 文本编辑器新增原生多光标与 SSH 远程编辑功能》最初发布于 Linux Today。"
+  },
+  "418ac0265f7fcaa98f0e8cf01d44c956": {
+    "id": "418ac0265f7fcaa98f0e8cf01d44c956",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/mesa-26-3-2-open-source-graphics-stack-released-with-more-driver-fixes/",
+    "title_en": "Mesa 26.3.2 Open-Source Graphics Stack Released with More Driver Fixes",
+    "summary_en": "Mesa 26.3.2 introduces additional graphics driver fixes, improving stability and compatibility across the open-source graphics stack.\nThe post Mesa 26.3.2 Open-Source Graphics Stack Released with More Driver Fixes appeared first on Linux Today.",
+    "pub_date": "Tue, 29 Dec 2026 08:21:08 +0000",
+    "title_zh": "Mesa 26.3.2 开源图形栈发布，带来更多驱动修复",
+    "summary_zh": "Mesa 26.3.2 版本发布，为开源图形栈引入了更多图形驱动修复，提升了整体稳定性与兼容性。",
+    "fulltext_zh": "Mesa 26.3.2 引入了更多图形驱动修复，提升了开源图形栈的稳定性和兼容性。\n\n文章《Mesa 26.3.2 开源图形栈发布，带来更多驱动修复》最初发布于 Linux Today。"
+  },
+  "8bcf200f8984d612b681fe544b7848ab": {
+    "id": "8bcf200f8984d612b681fe544b7848ab",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/obs-studio-33-1-released-with-support-for-vst3-filters-on-audio-sources",
+    "title_en": "OBS Studio 33.1 Released with Support for VST3 Filters on Audio Sources",
+    "summary_en": "OBS Studio 33.1 open-source video recording and live streaming software is now available for download with support for VST3 filters on audio sources and support for ASIO devices.\nThe post OBS Studio 33.1 Released with Support for VST3 Filters on Audio Sources appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Tue, 29 Dec 2026 23:43:59 +0000",
+    "title_zh": "OBS Studio 33.1 发布，音频源支持 VST3 滤镜",
+    "summary_zh": "开源视频录制与直播软件 OBS Studio 33.1 现已开放下载，新增对音频源 VST3 滤镜的支持，并加入对 ASIO 设备的支持。",
+    "fulltext_zh": "OBS Studio 33.1 开源视频录制与直播软件现已开放下载，新增对音频源 VST3 滤镜的支持，并加入对 ASIO 设备的支持。"
+  },
+  "df57937f5c860a0aa590b952d987d852": {
+    "id": "df57937f5c860a0aa590b952d987d852",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/labwc-0-20-4-wayland-compositor-released-with-new-options-and-bug-fixes",
+    "title_en": "Labwc 0.20.4 Wayland Compositor Released with New Options and Bug Fixes",
+    "summary_en": "Labwc 0.20.4 wlroots-based window-stacking compositor for Wayland is now available for download with new abilities and several bug fixes.\nThe post Labwc 0.20.4 Wayland Compositor Released with New Options and Bug Fixes appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Tue, 29 Dec 2026 15:22:12 +0000",
+    "title_zh": "Labwc 0.20.4 Wayland 合成器发布，新增选项并修复错误",
+    "summary_zh": "基于 wlroots 的 Wayland 窗口堆叠合成器 Labwc 0.20.4 现已可供下载，带来新功能和多项错误修复。",
+    "fulltext_zh": "基于 wlroots 的 Wayland 窗口堆叠合成器 Labwc 0.20.4 现已可供下载，带来新功能和多项错误修复。"
   }
 }
