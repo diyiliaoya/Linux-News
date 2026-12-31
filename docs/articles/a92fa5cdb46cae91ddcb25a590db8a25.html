@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intel显卡、NVIDIA Vera与Ryzen 9 9950X3D2领跑2026年Linux爱好者关注榜 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月31日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>Intel显卡、NVIDIA Vera与Ryzen 9 9950X3D2领跑2026年Linux爱好者关注榜</h1>
+
+  <div class="article-summary">Phoronix回顾2026年最受读者关注的Linux硬件评测文章，全年共发布229篇原创评测。热门话题包括Intel Arc Pro B70显卡的AI/LLM与图形性能、NVIDIA Vera ARM CPU的Olympus核心表现、AMD Ryzen 9 9950X3D2桌面处理器，以及在Ubuntu 26.04下运行四块Intel显卡的多GPU测试。</div>
+
+  <div class="article-body"><p>Intel显卡、NVIDIA Vera与Ryzen 9 9950X3D2领跑2026年Linux爱好者关注榜 - Phoronix</p><p>Intel显卡、NVIDIA Vera与Ryzen 9 9950X3D2领跑2026年Linux爱好者关注榜</p><p>发布于2026年12月30日 20:46 EST。</p><p>今年截至目前，Phoronix共发布了229篇原创Linux硬件评测/多页专题基准测试文章（第230篇应该明天就会发布……），涵盖广泛的CPU、GPU及其他硬件测试，以及内核性能基准测试、Linux发行版性能测试等。以下是2026年最受读者关注的内容。</p><p>对于那些想知道读者最感兴趣的是哪些Linux硬件评测/专题基准测试文章的人，下面是本日历年度浏览量最高的20篇文章。明天将发布2026年数千篇Phoronix新闻文章的类似榜单。一如既往，感谢今年在</p><p>网络出版领域及其他方面支持Phoronix的各位。希望2027年更加光明。</p><p>浏览量最高的文章集中在Intel Linux图形性能、大量关于Intel Panther Lake的内容、AMD Ryzen 9 9950X3D2非常适合各种Linux使用场景、NVIDIA的Vera CPU凭借其Olympus核心引人关注，等等。此外，AMD Zen 6从我们目前看到的EPYC 9006系列表现来看已经非常令人兴奋。</p><p>Intel Arc Pro B70基准测试：LLM/AI、OpenCL、OpenGL与Vulkan</p><p>上个月Intel发布了Arc Pro B70，配备32GB GDDR6显存，这是备受期待的Battlemage G31显卡。这款新的高端Battlemage显卡拥有32个Xe核心和32GB GDDR6显存，在LLM/AI及其他用例方面潜力巨大，尤其是在运行多块Arc Pro B70时。上周Intel向Phoronix寄来了四块Arc Pro B70显卡用于Linux测试。鉴于目前正在为即将发布的Ubuntu 26.04进行重新测试，我仍在整理所有基准测试，尤其是多GPU场景。本文包含一些Arc Pro B70单卡在Linux上的初步基准测试，与其他Intel Arc Graphics硬件在OpenVINO和Llama.cpp的AI/LLM、OpenCL计算基准测试以及一些OpenGL和Vulkan基准测试方面的对比。更多基准测试和竞争对比将在新一轮测试完成后发布，但到目前为止，Arc Pro B70在完全开源的Linux图形驱动栈上表现相当不错。</p><p>NVIDIA Vera CPU基准测试：Olympus核心带来ARM上迄今最佳性能</p><p>NVIDIA的Vera数据中心CPU要到今年晚些时候才会量产，但我最近有机会试用这款专为智能体AI工作负载设计的新型ARM架构CPU。NVIDIA Vera CPU搭载其自研的Olympus CPU核心，最终展现出强劲的实力，与Intel/AMD x86_64 CPU的竞争力是我在其他任何ARM或非x86_64处理器上从未见过的。请继续阅读这些NVIDIA Vera CPU在Linux上的早期基准测试。</p><p>AMD Ryzen 9 9950X3D2基准测试：为Linux开发者和创作者提供最佳桌面性能</p><p>今天我们终于可以分享传闻已久的AMD Ryzen 9 9950X3D2 Dual Edition处理器的性能基准测试。这款Ryzen 9000系列桌面产品线的新旗舰为经常编译代码的开发者、创作者、学生或爱好者的技术计算工作负载，以及那些无法负担Threadripper/EPYC类型工作站或类似重计算用途的用户提供了引人注目的性能。凭借16核/32线程以及两个CCD均配备3D V-Cache，AMD Ryzen 9 9950X3D2在当前一代桌面处理器中提供了领先的性能。</p><p>在Ubuntu 26.04下于Linux运行四块Intel显卡</p><p>距离Intel推出Project Battlematrix——其改善Arc Pro B系列Linux驱动支持的计划——几乎正好一年，该计划包括增强多GPU支持，允许每系统最多八块Arc Pro GPU，以及其他开源驱动</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Top-Phoronix-Articles-2026" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

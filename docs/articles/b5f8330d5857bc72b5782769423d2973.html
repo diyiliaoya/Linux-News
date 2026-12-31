@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stamp：一款新的 GTK4 电子邮件客户端发布首个正式版本 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月31日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">OMG! Ubuntu</span>
+  </div>
+
+  <h1>Stamp：一款新的 GTK4 电子邮件客户端发布首个正式版本</h1>
+
+  <div class="article-summary">Stamp 是一款面向 GNOME 的桌面邮件客户端，由 Jan-Michael Brummer 开发，基于 Evolution Data Server 栈，支持 OpenPGP、S/MIME 加密签名及 BIMI，可通过 GNOME Online Accounts 配置 Google、Microsoft、Yahoo 等服务，也支持手动 IMAP/SMTP。它内置联系人与日历功能，采用 GTK4/libadwaita 界面，响应式设计适合窄屏设备，并支持一键退订邮件列表。v0.6.0 是其首个正式版本，已在 Flathub 上架。</div>
+
+  <div class="article-body"><p>Stamp，一款新的 GTK4 电子邮件客户端，发布首个正式版本 - OMG! Ubuntu</p><p>2026 年，Linux 平台上的电子邮件客户端可谓琳琅满目，从 AI 辅助的 Geary 克隆产品，到不断改进的各类应用，应有尽有。</p><p>就在圣诞节前夕，又有一款新客户端悄然问世：Stamp 是一款面向 GNOME 的桌面邮件客户端，已开发了一段时间，出自 Jan-Michael Brummer 之手，他同时还维护着其他项目。但 v0.6.0 是它的首个正式版本，并已在 Flathub 上架。</p><p>Stamp 基于 Evolution Data Server 栈，支持“多种行业标准数据格式和网络协议”，包括 OpenPGP 和 S/MIME 签名与加密，以及品牌标识消息识别（BIMI）。</p><p>它可以处理多个账户（支持独立收件箱和合并收件箱）。设置通过 GNOME Online Accounts（GOA）完成，支持 Google、Microsoft 和 Yahoo 等主流在线服务，也支持手动配置 IMAP/SMTP。</p><p>联系人与撰写界面——简洁的 UI</p><p>应用内还提供联系人和日历功能，因此无需在多个工具之间来回切换。日历和联系人同步适用于支持这些功能的提供商（通过 GOA），因此请确保在那里启用了相应的权限开关。</p><p>你可以设置邮件签名、启用安全和加密密钥，并调整行为，例如在后台检查新邮件、播放提示音、打开邮件时标记为已读、为触摸屏和触控板配置左右滑动手势等。</p><p>它还提供一键退订邮件列表的功能，非常实用。</p><p>它能获得 Stamp 的认可吗？</p><p>作为一款面向 GNOME 的项目，Stamp 使用 GTK4/libadwaita。界面清晰易懂，在 Ubuntu 桌面上看起来很棒。它完全响应式，能很好地适应窄屏显示，因此对于使用 Linux 手机（如 PinePhone）的用户来说是个可靠的选择。</p><p>虽然它相对较新，但我发现 Stamp 运行得足够好。诚然，我用的是“演示”账户——我太习惯于 Gmail 简洁、轻盈、有序的网页界面，不太会切换到桌面客户端——但 Stamp 做到了我预期的一切，没有崩溃或报错。</p><p>和许多 GTK4/libadwaita 邮件客户端一样，Stamp 不允许调整侧边栏大小。我觉得默认情况下它太宽了，浪费的白色（好吧，灰色）空间挤占了实际内容的显示空间。我不喜欢为了隐藏侧边栏而不得不把应用窗口调窄。</p><p>我知道，这是“第一世界”的邮件客户端烦恼。</p><p>不过邮件撰写界面的布局很不错。它把“收件人”放在顶部，“外观”放在底部，“正文内容”夹在中间。我觉得这比某些客户端那种混乱、头重脚轻的布局更平衡（也更合乎逻辑）。</p><p>如果你想看看它是否能获得你的认可（抱歉/不抱歉），请通过下方链接从 Flathub 安装 Stamp 亲自体验。</p><p>我说“我”——这里其实是“格式塔接近性原则”在起作用，这在 GNOME HIG 的部分内容中也有呼应。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.omgubuntu.co.uk/2026/12/stamp-mail-client-linux-flathub" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

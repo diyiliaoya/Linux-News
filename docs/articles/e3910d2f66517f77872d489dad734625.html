@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flathub 在 2026 年交付超过 10 亿次应用更新 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #10b9811a; color: #10b981;
+    border: 1px solid #10b98130;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月31日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">软件应用</span>
+    <span class="source">OMG! Ubuntu</span>
+  </div>
+
+  <h1>Flathub 在 2026 年交付超过 10 亿次应用更新</h1>
+
+  <div class="article-summary">Flathub 2026 年应用更新量突破 10 亿次，较上年的 7.28 亿次大幅增长；新下载量超过 5.2 亿次，同比增长 19%。更新增速达 45%，可能与 AI 编程及安全漏洞修复有关。平台应用总数达 3,878 款，新增 626 款。尽管下载量不等于用户数，但数据表明 Flathub 对 AI 生成应用采取审慎审核策略并未阻碍其增长。</div>
+
+  <div class="article-body"><p>Flathub 在 2026 年交付了超过 10 亿次 Linux 应用更新</p><p>根据该软件商店的年度统计数据，Flathub 在 2026 年突破了 10 亿次应用更新的门槛，高于前一年的 7.28 亿次。</p><p>新下载量也有所上升，超过 5.2 亿次，较 2025 年增长 19%。更新量的增长速度更快（45%），但这一年更新频繁，很可能是因为 AI——既有直接影响（LLM 编程），也有间接影响（安全漏洞）。</p><p>下图（呃，是几张图）展示了 2020 年至 2026 年间 Flathub 上应用下载量（内条）和更新下载量（外条）的增长情况：</p><p>应用下载量（百万）</p><p>新增应用数量也有所增加。该商店托管着 3,878 款应用（截至 2026 年 12 月 28 日）。这比 2025 年增加了 626 款（19%），2026 年新增的应用中包括包装工具和思维导图工具。</p><p>最受欢迎的应用是什么？你不必太……</p><p>Flathub 的第一名应用没有变化</p><p>在多年落后之后于去年终于夺得桂冠的它，在 2026 年仍然是 Flathub 上下载量最高的应用。</p><p>AI 巨头的浏览器？它跌至第三名（230 万次下载），被……（180 万次）超越，后者跻身前五。</p><p>ONLYOFFICE Desktop Editors</p><p>等也表现强劲——还有</p><p>，这是我在 Ubuntu 上搜索、安装和管理 Flathub 应用的首选图形界面工具。</p><p>与此同时，游戏玩家继续将</p><p>保持在第一名。这款非官方的 Roblox 工具在 2026 年被下载了 250 万次，紧随其后的是</p><p>游戏启动器（约 22.8 万次）和</p><p>不过，大数字并不代表一切。下载量和更新量并不等于用户数，而且新应用的大幅激增并不总是好事，正如 Snap 商店上大量涌入的</p><p>AI 生成的垃圾应用</p><p>但数字就是数字，再加上 Flathub 在呈现这些数据方面所做的出色工作，它们令人鼓舞。它们表明，对 AI 生成的应用提交采取谨慎、精选的方式，远未损害 Flathub，反而……</p><p>你在 2026 年使用过 Flathub 吗？欢迎在评论区告诉我。</p><p>这是轶事，但我追踪软件更新。举个例子：</p><p>，这款 Linux TIDAL 客户端就在 Flathub 上。新的维护者使用 AI 编程工具（并合并 AI 编写的请求），该应用今年发布版本的速度飞快，单月最多发布了 5 个版本。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.omgubuntu.co.uk/2026/12/flathub-1-billion-app-updates-2026" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

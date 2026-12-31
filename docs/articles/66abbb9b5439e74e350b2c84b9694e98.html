@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026年崭露头角的9个Linux发行版 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2026年12月31日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>2026年崭露头角的9个Linux发行版</h1>
+
+  <div class="article-summary">2026年，Linux桌面领域迎来多个重要进展：Linux Mint转向年度发布并全面支持Wayland，Pop!_OS推出自研COSMIC桌面，Omarchy成为年度黑马并获得近2400万美元资助，CachyOS在ProtonDB上超越Arch成为玩家新宠。此外，Zorin OS吸引大量Windows用户，Bazzite为掌机玩家带来深度优化，NixOS被荷兰市政部门测试，微软将Azure Linux转为通用服务器系统。这九个发行版均保持活跃开发，各自取得了显著成就。</div>
+
+  <div class="article-body"><p>2026年几乎可以说是Linux桌面之年。以下是获得最多关注的发行版。</p><p>新增Plus会员。感谢！</p><p>说实话，你上次查看其他发行版的动态是什么时候？如果你的配置运行良好，就没什么理由去探索，而你可能已经错过了今年不少大事。</p><p>现在发布周期改为整整一年，Cinnamon终于全面支持Wayland。</p><p>获得了新的长期支持版本，让你一键即可改变整个桌面外观。</p><p>拆掉了原有的桌面外壳，重建了一个新的，结果人们疯狂下载。</p><p>通过添加对Linux版Easy Anti-Cheat的支持，让游戏玩家露出了笑容。</p><p>Zorin OS持续吸引Windows用户转投，其下载数据表明不少人确实说了“是”。Bazzite为掌机用户带来了经过深度重构的配置体验。</p><p>NixOS最终被荷兰市政部门用于测试的桌面环境所采用。微软将Azure Linux转变为面向云客户的通用服务器操作系统。</p><p>真是奇妙的时代，对吧？</p><p>这九个发行版理所应当地赢得了榜单上的位置，而且它们都仍在积极开发中。那么，以下是它们这一年的表现。</p><p>1. Linux Mint——充实的一年</p><p>Mint通常因“不折腾”而受到赞誉；我的意思是，即使经过大量更新，该发行版依然保持稳定。</p><p>今年它放弃了每六个月发布新版本的节奏，用整整一年打磨一个版本，并于12月交付，支持持续到2031年。</p><p>Wayland是这里最大的亮点。Cinnamon作为Mint的旗舰桌面，过去几年一直将其视为实验性功能，而Linux Mint 27“Adrien”终于全面支持它。</p><p>为了做到这一点，连锁屏界面都被重建了，不过X11仍是默认选项。</p><p>不止于此；在Ubuntu放弃休眠功能的地方，Mint保留了它，任何让笔记本电脑合盖数天的人都会感激这一点。只需确保你的交换空间足够大，以应对新的睡眠模式。</p><p>开发者还打造了一套以Mint为核心的应用栈。Velocitty接替成为你的终端，Superlight监控你的系统，Clockentstein则提供日历和闹钟功能。</p><p>2. Pop!_OS——COSMIC重生</p><p>如果第一次没关注，它值得再看一眼。System76花了将近一年时间构建其自研桌面，而成果就体现在这里。</p><p>有趣的部分是Constellations，这是一组现成的外观方案，一键即可更改壁纸、图标、字体和强调色。你可以调整任何不满意的地方，并将结果分享给他人。</p><p>常规桌面功能也得到了一些关注。重新设计的COSMIC Store消除了页面之间的等待，如果你不想自己处理更新，自动更新功能也已就位。</p><p>仍在使用24.04？其中大部分功能已通过常规更新推送给你，而升级到26.04将在几周内开放。</p><p>3. Omarchy——年度突破之星</p><p>今年你浏览Linux新闻时，大概很难不碰到Omarchy。DHH基于Arch的发行版从一个人们争论的奇趣项目，变成了科技界一些大牌愿意资助的项目。</p><p>八月发布的版本获得了Michael Dell和Jack Dorsey等支持者，认捐金额此后攀升至近2400万美元。该基金会还资助Omarchy所依赖软件的开发者，Hyprland自然是第一个获得支持的。</p><p>这是其迄今最大的版本之一，桌面外壳被重建，AI代理默认接入。</p><p>在短短18天内吸引了超过20万次ISO下载，后续更新增加了浮动窗口、Mac支持以及可在本地模型上运行的编码代理。</p><p>4. CachyOS——玩家的新宠</p><p>在Linux上玩游戏的人似乎已经对CachyOS下定了决心，它在ProtonDB的桌面发行版排名中把Arch挤下了榜首。</p><p>该项目的年终回顾显示这一年有多忙碌：超过两百万次直接ISO下载尝试，Discord社区规模翻了一倍多……</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/linux-distros-2026/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
