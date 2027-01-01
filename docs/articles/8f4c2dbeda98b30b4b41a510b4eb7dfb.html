@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我们对2026年Linux的全部9项预测都成真了！ — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2027年01月01日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>我们对2026年Linux的全部9项预测都成真了！</h1>
+
+  <div class="article-summary">文章回顾了2026年初对Linux桌面发展的九项预测，包括Wayland进一步普及、更多应用集成本地AI、Linux游戏持续改善、RISC-V硬件增多、不可变发行版受关注以及欧洲政府推动开源等。作者表示九项预测全部应验，并逐条梳理了实际进展，同时指出部分发展仍处早期阶段，但整体趋势与预期高度吻合。</div>
+
+  <div class="article-body"><p>我们对2026年Linux的全部9项预测都成真了！</p><p>我们对2026年Linux的全部9项预测都成真了！</p><p>我们并非先知，却确实看到了未来 :)</p><p>不是自夸，但在2026年初，我们对Linux的发展方向做了一些预测。</p><p>没想到到年底时，它们全都成真了。</p><p>新增Plus会员。谢谢！</p><p>我们分享了九项预测</p><p>关于2026年Linux桌面格局可能呈现的样子。有些是相当稳妥的押注，另一些则稍显大胆。</p><p>如今一年即将结束，是时候看看实际情况如何了。而令人惊讶的是，我们九项全中！</p><p>从Wayland进一步打入主流桌面环境，到更多应用拥抱本地AI，2026年带来了多项与我们预期高度吻合的发展。</p><p>我们还看到了更多RISC-V硬件、对不可变发行版日益增长的兴趣，以及欧洲政府朝开源迈出的实际步伐。</p><p>当然，预测成真并不一定意味着一切都完全按想象发生。有些发展仍处于早期阶段，另一些则走得比我们预期的更远。</p><p>总之，让我们重温这些预测，看看发生了什么。</p><p>1. Wayland继续其接管之势</p><p>Wayland从替代方案转变为默认显示协议的进程今年加快了步伐。</p><p>完成了从GDM中移除X11支持的工作，使Wayland成为GNOME会话的唯一选项。</p><p>也随之发布，将这一变化带到了使用最广泛的Linux发行版之一。</p><p>KDE也紧随其后，</p><p>取消了启动X11会话的能力，使Wayland成为该桌面唯一受支持的选项。较旧的X11应用仍可通过XWayland运行，因此这并不意味着你的应用会突然停止工作。</p><p>Linux Mint取得了进展</p><p>。Cinnamon 6.8将其Wayland会话移出实验状态，并在多显示器设置、硬件加速和日常桌面交互方面有所改进。</p><p>X11仍是默认选项，但Wayland现在是完全受支持的选项，而不再是你得自担风险去尝试的东西。</p><p>较小的桌面环境也在推进。LXQt在其Wayland会话方面取得了进一步进展，尽管</p><p>其安装镜像仍不带Wayland。Budgie走得更远，因为</p><p>已通过labwc切换到Wayland。</p><p>与此同时，MATE仍在追赶，但</p><p>两个独立项目正在努力将其带到Wayland</p><p>X11不会一夜之间消失，仍有几个桌面环境依赖它。但随着GNOME和KDE完成切换、Cinnamon最终提供成熟的Wayland会话，新的方向已难以忽视。</p><p>2. 更多Linux应用实现本地AI集成</p><p>我们关于更多Linux应用将拥抱本地AI的预测被证明是准确的。开发者让将本地运行的模型带入日常桌面工作流变得更加容易，而不是将它们局限于终端实验。</p><p>例如，你现在可以</p><p>使用Ollama将本地AI集成到Obsidian中</p><p>为Linux带来了语音转录</p><p>是一个持续进行的尝试，旨在为KDE Plasma构建一个本地AI助手，能够响应语音命令并控制桌面。</p><p>请记住，并非每个项目都已成熟，本地运行能力强的模型仍需要合适的硬件。但应用和工作流的范围正在扩大，使本地AI对Linux用户而言越来越实用。</p><p>3. Linux游戏持续变得更好</p><p>Linux游戏又经历了多事的一年，而最大的进展之一来自一个意想不到的地方：Epic Games。</p><p>为Linux重建了其Easy Anti-Cheat支持</p><p>通过Valve的Proton兼容层将Fortnite带到了Linux</p><p>。对于一个长期无法供Linux玩家游玩的游戏来说，这是一个显著的变化。</p><p>社区自身也取得了进展。</p><p>Open Gaming Collective</p><p>将几个专注于游戏的Linux项目聚集在一起，共同开发共享组件，而不是重复劳动。</p><p>与此同时，NVIDIA发布了</p><p>a n</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/linux-predictions-2026-came-true/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

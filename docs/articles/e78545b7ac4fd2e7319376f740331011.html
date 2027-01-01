@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux 发布汇总（2026年12月） — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2027年01月01日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">OMG! Ubuntu</span>
+  </div>
+
+  <h1>Linux 发布汇总（2026年12月）</h1>
+
+  <div class="article-summary">2026年12月Linux应用更新汇总：SaveDesktop 4.2支持自定义备份文件与Flatpak应用选择；Audacity 4.1 Beta恢复宏功能并新增淡入淡出、定时录音等特性；Inkscape 1.5的GTK4移植版进入Alpha阶段，支持标签页与文本工具新模式；KDE新终端Kwi新增分屏窗格功能。</div>
+
+  <div class="article-body"><p>Linux 发布汇总（2026年12月） - OMG! Ubuntu</p><p>2026年即将结束，但在我们开始把年份写错之前（不？只有我这样？），还有时间梳理一下12月其他Linux应用更新。</p><p>一如既往，这些汇总涵盖那些没有获得专门文章和过度设计的头图图形的软件发布。有很多确实获得了：</p><p>（解决了一个13年前的请求）、</p><p>（GPU加速视频特效）以及</p><p>Fortnite正式可在Linux上运行</p><p>，虽然是测试版且附带一堆内核调整的注意事项——不过，不该对空投羊驼挑三拣四。</p><p>但既然有机纯素低敏气泡酒已经冰镇好，大本钟（这里是.co.uk）也正在预热准备午夜敲钟（不是那种</p><p>，兄弟），以下是12月在我们告别它（以及这一年）之前带来的其他内容……</p><p>SaveDesktop，现在更挑剔了</p><p>多系统启动的用户会知道</p><p>有多方便，帮你把桌面偏好设置从一个安装迁移到另一个。</p><p>SaveDesktop 4.2于12月发布。它基于v4.0加入的“自定义文件夹”功能，现在允许你选择单个文件进行备份。额外好处是，你不再需要在</p><p>中为所选路径提供权限。</p><p>你还可以选择是否包含系统设置（dconf和</p><p>文件夹），以及即使</p><p>为空也能选择Flatpak应用。备份归档使用新的</p><p>扩展名，允许从文件管理器中用SaveDesktop打开。</p><p>如果你周围有一堆旧的</p><p>备份，别慌：格式相同，只需重命名为</p><p>即可。</p><p>除此之外，SaveDesktop 4.2还增加了对</p><p>（基于GNOME的移动外壳）的支持，修复了保存和导入KDE Plasma配置的问题，并添加了“重置设置”选项以恢复合理的默认值重新开始。</p><p>SaveDesktop可从</p><p>获取，源代码在GitHub上</p><p>Audacity 4.1 Beta恢复宏功能</p><p>Audacity 4.1.0进入测试版</p><p>，重新加入了今年早些时候Audacity 4.0发布时遗漏的功能——那次发布让这款著名的FOSS音频编辑工具经历了彻底重建和急需的视觉刷新。</p><p>恢复的功能包括宏，现在提供命令搜索、可拖拽步骤重排序和每个宏的键盘快捷键。高级用户不必急着砸调音台，因为Audacity 3的宏在Audacity 4.1中不工作——你需要重新创建它们。</p><p>其他新增或恢复的功能：</p><p>拖拽片段角落创建淡入淡出</p><p>定时和声音激活录音</p><p>变速播放（可选保持音高）</p><p>用于无法打开文件的项目恢复工具</p><p>Linux用户现在可以下载并运行自更新的</p><p>，而且终于会在任务栏（或dock）显示图标了。</p><p>Audacity 4.1.0测试版不是稳定版本，所以不要用它处理任何重要或关键的项目或任务，或者先打开项目副本进行测试。</p><p>从GitHub获取Audacity 4.1.0测试版</p><p>，或继续使用稳定版本——v4.0.2已在</p><p>上为所有支持的操作系统提供。</p><p>Inkscape的GTK4移植版进入Alpha阶段</p><p>于12月发布，这款免费矢量图形编辑器从GTK3迁移到GTK4。没有libadwaita，但工具包移植让它在现代桌面上看起来更美观，并提供底层优势（原生文件选择器，来了）。</p><p>1.5支持标签页，因此你可以在同一窗口中打开多个文档。它还允许通过新的文本工具模式在形状内和沿路径输入文本，你也可以对文本应用下划线或删除线。</p><p>此外，该Alpha版包含“重新着色选区”选项，可一次更改多个对象的颜色，并首次搭载新的PDF导出引擎。</p><p>作为Alpha版，预计会有一些粗糙之处——一个矢量艺术笑话正等着被发现——但如果你急于尝试，可以从</p><p>获取AppImage构建进行测试</p><p>Kwi可以折中处理</p><p>KDE的新终端模拟器（基于</p><p>构建）在12月发布了两次更新。</p><p>主要亮点是</p><p>分屏窗格的到来</p><p>。它们的工作方式与其他浏览器一样，允许你将标签页分成多个区域，拖动窗格重新排列，将一个窗格拉出成为独立</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.omgubuntu.co.uk/2026/12/linux-app-release-roundup-december-2026" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>

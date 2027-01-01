@@ -28598,5 +28598,170 @@
     "title_zh": "Armbian Imager 2.6 发布，支持配置文件编辑和更快的刷写速度",
     "summary_zh": "Armbian Imager 2.6 现已开放下载，这是一款用于在单板计算机上刷写 Armbian Linux 的开源工具。新版本带来了配置文件编辑功能、更快的刷写速度，以及多项改进和错误修复。",
     "fulltext_zh": "Armbian Imager 2.6 是一款用于在单板计算机上刷写 Armbian Linux 的开源工具，现已开放下载，新版本带来了新功能、改进和错误修复。"
+  },
+  "e78545b7ac4fd2e7319376f740331011": {
+    "id": "e78545b7ac4fd2e7319376f740331011",
+    "source": "OMG! Ubuntu",
+    "url": "https://www.omgubuntu.co.uk/2026/12/linux-app-release-roundup-december-2026",
+    "title_en": "Linux Release Roundup (December 2026)",
+    "summary_en": "The clock has just about run down on 2026, but before we all start writing the wrong year on things (no? just me?), there&#8217;s time to sweep up a few of December&#8217;s other Linux app updates. As ever, these roundups cover the software releases that didn&#8217;t get a dedicated post and over-engineered hero graphic. Plenty did: Mozilla Firefox 162 (resolving a 13-year old request), OpenShot 4.3 (GPU-accelerated video effects) and HandBrake 1.12 (Intel VP9). We also saw Fortnite become playa",
+    "pub_date": "Thu, 31 Dec 2026 23:58:01 +0000",
+    "title_zh": "Linux 发布汇总（2026年12月）",
+    "summary_zh": "2026年12月Linux应用更新汇总：SaveDesktop 4.2支持自定义备份文件与Flatpak应用选择；Audacity 4.1 Beta恢复宏功能并新增淡入淡出、定时录音等特性；Inkscape 1.5的GTK4移植版进入Alpha阶段，支持标签页与文本工具新模式；KDE新终端Kwi新增分屏窗格功能。",
+    "fulltext_zh": "Linux 发布汇总（2026年12月） - OMG! Ubuntu\n\n2026年即将结束，但在我们开始把年份写错之前（不？只有我这样？），还有时间梳理一下12月其他Linux应用更新。\n\n一如既往，这些汇总涵盖那些没有获得专门文章和过度设计的头图图形的软件发布。有很多确实获得了：\n（解决了一个13年前的请求）、\n（GPU加速视频特效）以及\nFortnite正式可在Linux上运行\n，虽然是测试版且附带一堆内核调整的注意事项——不过，不该对空投羊驼挑三拣四。\n\n但既然有机纯素低敏气泡酒已经冰镇好，大本钟（这里是.co.uk）也正在预热准备午夜敲钟（不是那种\n，兄弟），以下是12月在我们告别它（以及这一年）之前带来的其他内容……\n\nSaveDesktop，现在更挑剔了\n\n多系统启动的用户会知道\n有多方便，帮你把桌面偏好设置从一个安装迁移到另一个。\n\nSaveDesktop 4.2于12月发布。它基于v4.0加入的“自定义文件夹”功能，现在允许你选择单个文件进行备份。额外好处是，你不再需要在\n中为所选路径提供权限。\n\n你还可以选择是否包含系统设置（dconf和\n文件夹），以及即使\n为空也能选择Flatpak应用。备份归档使用新的\n扩展名，允许从文件管理器中用SaveDesktop打开。\n\n如果你周围有一堆旧的\n备份，别慌：格式相同，只需重命名为\n即可。\n\n除此之外，SaveDesktop 4.2还增加了对\n（基于GNOME的移动外壳）的支持，修复了保存和导入KDE Plasma配置的问题，并添加了“重置设置”选项以恢复合理的默认值重新开始。\n\nSaveDesktop可从\n获取，源代码在GitHub上\n\nAudacity 4.1 Beta恢复宏功能\n\nAudacity 4.1.0进入测试版\n，重新加入了今年早些时候Audacity 4.0发布时遗漏的功能——那次发布让这款著名的FOSS音频编辑工具经历了彻底重建和急需的视觉刷新。\n\n恢复的功能包括宏，现在提供命令搜索、可拖拽步骤重排序和每个宏的键盘快捷键。高级用户不必急着砸调音台，因为Audacity 3的宏在Audacity 4.1中不工作——你需要重新创建它们。\n\n其他新增或恢复的功能：\n拖拽片段角落创建淡入淡出\n定时和声音激活录音\n变速播放（可选保持音高）\n用于无法打开文件的项目恢复工具\nLinux用户现在可以下载并运行自更新的\n，而且终于会在任务栏（或dock）显示图标了。\n\nAudacity 4.1.0测试版不是稳定版本，所以不要用它处理任何重要或关键的项目或任务，或者先打开项目副本进行测试。\n\n从GitHub获取Audacity 4.1.0测试版\n，或继续使用稳定版本——v4.0.2已在\n上为所有支持的操作系统提供。\n\nInkscape的GTK4移植版进入Alpha阶段\n\n于12月发布，这款免费矢量图形编辑器从GTK3迁移到GTK4。没有libadwaita，但工具包移植让它在现代桌面上看起来更美观，并提供底层优势（原生文件选择器，来了）。\n\n1.5支持标签页，因此你可以在同一窗口中打开多个文档。它还允许通过新的文本工具模式在形状内和沿路径输入文本，你也可以对文本应用下划线或删除线。\n\n此外，该Alpha版包含“重新着色选区”选项，可一次更改多个对象的颜色，并首次搭载新的PDF导出引擎。\n\n作为Alpha版，预计会有一些粗糙之处——一个矢量艺术笑话正等着被发现——但如果你急于尝试，可以从\n获取AppImage构建进行测试\n\nKwi可以折中处理\n\nKDE的新终端模拟器（基于\n构建）在12月发布了两次更新。\n\n主要亮点是\n分屏窗格的到来\n。它们的工作方式与其他浏览器一样，允许你将标签页分成多个区域，拖动窗格重新排列，将一个窗格拉出成为独立"
+  },
+  "8f4c2dbeda98b30b4b41a510b4eb7dfb": {
+    "id": "8f4c2dbeda98b30b4b41a510b4eb7dfb",
+    "source": "It's FOSS News",
+    "url": "https://itsfoss.com/news/linux-predictions-2026-came-true/",
+    "title_en": "All 9 of Our Linux Predictions for 2026 Came True!",
+    "summary_en": "We are not clairvoyant and yet we did see the future :)\n\nNot bragging but at the start of 2026, we made a few predictions on where things might move for Linux.\n\nLittle did we know that all of them would be true by the year end.",
+    "pub_date": "Thu, 31 Dec 2026 07:55:04 GMT",
+    "title_zh": "我们对2026年Linux的全部9项预测都成真了！",
+    "summary_zh": "文章回顾了2026年初对Linux桌面发展的九项预测，包括Wayland进一步普及、更多应用集成本地AI、Linux游戏持续改善、RISC-V硬件增多、不可变发行版受关注以及欧洲政府推动开源等。作者表示九项预测全部应验，并逐条梳理了实际进展，同时指出部分发展仍处早期阶段，但整体趋势与预期高度吻合。",
+    "fulltext_zh": "我们对2026年Linux的全部9项预测都成真了！\n我们对2026年Linux的全部9项预测都成真了！\n我们并非先知，却确实看到了未来 :)\n\n不是自夸，但在2026年初，我们对Linux的发展方向做了一些预测。\n\n没想到到年底时，它们全都成真了。\n新增Plus会员。谢谢！\n我们分享了九项预测\n关于2026年Linux桌面格局可能呈现的样子。有些是相当稳妥的押注，另一些则稍显大胆。\n如今一年即将结束，是时候看看实际情况如何了。而令人惊讶的是，我们九项全中！\n从Wayland进一步打入主流桌面环境，到更多应用拥抱本地AI，2026年带来了多项与我们预期高度吻合的发展。\n我们还看到了更多RISC-V硬件、对不可变发行版日益增长的兴趣，以及欧洲政府朝开源迈出的实际步伐。\n当然，预测成真并不一定意味着一切都完全按想象发生。有些发展仍处于早期阶段，另一些则走得比我们预期的更远。\n总之，让我们重温这些预测，看看发生了什么。\n1. Wayland继续其接管之势\nWayland从替代方案转变为默认显示协议的进程今年加快了步伐。\n完成了从GDM中移除X11支持的工作，使Wayland成为GNOME会话的唯一选项。\n也随之发布，将这一变化带到了使用最广泛的Linux发行版之一。\nKDE也紧随其后，\n取消了启动X11会话的能力，使Wayland成为该桌面唯一受支持的选项。较旧的X11应用仍可通过XWayland运行，因此这并不意味着你的应用会突然停止工作。\nLinux Mint取得了进展\n。Cinnamon 6.8将其Wayland会话移出实验状态，并在多显示器设置、硬件加速和日常桌面交互方面有所改进。\nX11仍是默认选项，但Wayland现在是完全受支持的选项，而不再是你得自担风险去尝试的东西。\n较小的桌面环境也在推进。LXQt在其Wayland会话方面取得了进一步进展，尽管\n其安装镜像仍不带Wayland。Budgie走得更远，因为\n已通过labwc切换到Wayland。\n与此同时，MATE仍在追赶，但\n两个独立项目正在努力将其带到Wayland\nX11不会一夜之间消失，仍有几个桌面环境依赖它。但随着GNOME和KDE完成切换、Cinnamon最终提供成熟的Wayland会话，新的方向已难以忽视。\n2. 更多Linux应用实现本地AI集成\n我们关于更多Linux应用将拥抱本地AI的预测被证明是准确的。开发者让将本地运行的模型带入日常桌面工作流变得更加容易，而不是将它们局限于终端实验。\n例如，你现在可以\n使用Ollama将本地AI集成到Obsidian中\n为Linux带来了语音转录\n是一个持续进行的尝试，旨在为KDE Plasma构建一个本地AI助手，能够响应语音命令并控制桌面。\n请记住，并非每个项目都已成熟，本地运行能力强的模型仍需要合适的硬件。但应用和工作流的范围正在扩大，使本地AI对Linux用户而言越来越实用。\n3. Linux游戏持续变得更好\nLinux游戏又经历了多事的一年，而最大的进展之一来自一个意想不到的地方：Epic Games。\n为Linux重建了其Easy Anti-Cheat支持\n通过Valve的Proton兼容层将Fortnite带到了Linux\n。对于一个长期无法供Linux玩家游玩的游戏来说，这是一个显著的变化。\n社区自身也取得了进展。\nOpen Gaming Collective\n将几个专注于游戏的Linux项目聚集在一起，共同开发共享组件，而不是重复劳动。\n与此同时，NVIDIA发布了\na n"
+  },
+  "73d9684bdd48de7165267e1987ae5380": {
+    "id": "73d9684bdd48de7165267e1987ae5380",
+    "source": "DistroWatch",
+    "url": "https://distrowatch.com/13087",
+    "title_en": "Distribution Release: Kali Linux 2026.4",
+    "summary_en": "The DistroWatch news feed is brought to you by TUXEDO COMPUTERS.  The Kali Linux project has announced the release of Kali Linux 2026.4. Some of the key changes in this release involve improving the GNOME desktop's performance. \"With this release, we are updating GNOME to version 51, bringing another round of performance improvements and quality-of-life changes to the Kali....",
+    "pub_date": "",
+    "title_zh": "发行版发布：Kali Linux 2026.4",
+    "summary_zh": "Kali Linux 2026.4 正式发布，重点升级 GNOME 桌面至 51 版本，带来多项性能优化与体验改进。桌面合成器优化使动画更流畅，屏幕录制减少缓冲区复制，截图工具支持键盘精确选区。网络与远程访问方面，新增 DNS 搜索域配置、套接字激活 SSH 服务器支持、智能卡重定向与 Kerberos 认证，并移除旧版 WEP 无线安全支持。",
+    "fulltext_zh": "该项目已宣布发布 Kali Linux 2026.4。本次发布的一些关键变化涉及提升 GNOME 桌面的性能。\n\n“在此版本中，我们将 GNOME 更新至 51 版本，为 Kali 桌面带来又一轮性能改进和生活质量变化。桌面合成器获得了多项优化，即使在系统高负载下也能提供更流畅的动画。屏幕录制也通过减少不必要的缓冲区复制得到改进，截图工具现在允许使用键盘控制进行精确区域选择——这在安全评估期间记录发现时特别有用。网络和远程访问方面也有一些值得注意的改进：网络设置现在允许配置 DNS 搜索域；远程登录现在支持套接字激活的 SSH 服务器；GNOME 远程桌面引入了智能卡重定向和 Kerberos 认证；GNOME 的网络设置中已移除对旧版 WEP 无线安全性的支持。”\n\n提供了更多细节。\n\nkali-linux-2026.4-installer-amd64.iso\nkali-linux-2026.4-installer-netinst-amd64.iso\n\n近期相关新闻与发布\n发行版发布：Kali Linux 2026.4\n发行版发布：Kali Linux 2026.3\n发行版发布：Kali Linux 2026.2\n发行版发布：Kali Linux 2026.1\n发行版发布：Kali Linux 2025.4\n发行版发布：Kali Linux 2025.3\n\nKali Linux（前身为 BackTrack）是一个基于 Debian 的发行版，包含一系列安全和取证工具。它提供及时的安全更新、对 ARM 架构的支持、四种流行桌面环境的选择，以及向更新版本的无缝升级。\n\nKali Linux（前身为 BackTrack）\nhttps://www.kali.org/\nhttps://forums.kali.org/\n替代用户论坛\nhttps://www.kali.org/kali-linux-documentation/"
+  },
+  "f0a82aedc671185b8520e81d9cd7ec0e": {
+    "id": "f0a82aedc671185b8520e81d9cd7ec0e",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Linux-7.5-Older-Laptops-HDR",
+    "title_en": "Linux 7.5 Finally Enables HDR Support For Pre-Icelake Intel Laptops",
+    "summary_en": "While Intel has been supporting High Dynamic Range (HDR) with their newer generations of iGPUs/dGPUs, a limitation not widely published was that it hasn't worked for older Intel laptops with pre-Icelake hardware. But should you have one of those early eDP laptop panels with HDR capabilities prior to Icelake, Linux 7.5 should hopefully now provide HDR support...",
+    "pub_date": "Thu, 31 Dec 2026 19:48:02 -0500",
+    "title_zh": "Linux 7.5 终于为 Icelake 之前的 Intel 笔记本启用 HDR 支持",
+    "summary_zh": "Linux 7.5 内核为 Icelake 之前的 Intel 笔记本 eDP 面板启用了 HDR 支持。独立开发者 Yitian Shao 扩展了 i915 DRM 驱动，通过 Intel AUX HDR 接口解码元数据，相关补丁已合并进 7.5-rc1 的 DRM 修复中。此次拉取请求还包含多项 Intel Xe 和 i915 修复。",
+    "fulltext_zh": "Linux 7.5 终于为 Icelake 之前的 Intel 笔记本启用 HDR 支持\n\n2026 年 12 月 31 日 19:48 EST 发布。\n\n尽管 Intel 一直在其较新一代的 iGPU/dGPU 上支持高动态范围（HDR），但一个未被广泛报道的限制是，该功能在 Icelake 之前硬件的旧款 Intel 笔记本上一直无法使用。不过，如果你拥有一块 Icelake 之前、具备 HDR 能力的早期 eDP 笔记本面板，Linux 7.5 有望现在提供 HDR 支持。\n\n独立开发者 Yitian Shao 一直在致力于扩展 i915 DRM Linux 内核驱动，使 HDR 能在 Icelake 之前的 eDP 面板上工作。对于这些早期型号，元数据解码是通过 Intel AUX HDR 接口完成的，而不是较新 Intel 硬件所使用的色域元数据 DIP。这些补丁已于今日作为 DRM 修复的一部分合并，赶在周日发布的 Linux 7.5-rc1 之前。\n\n这些补丁做出了必要的调整，以允许使用 Intel AUX HDR 接口的 eDP 面板支持 HDR：Intel 在 VESA 于后续 eDP 规范中标准化 HDR 背光控制和元数据信令之前使用了该接口。\n\n今日的 Direct Rendering Manager 拉取请求还带来了其他若干 Intel Xe 和 i915 修复：\n\ndrm next fixes for 7.5-rc1\n- dma-buf、prefetch 和 BO 迁移修复\n- vm bind/unbind 和用户 fence 修复\n- GuC PC 频率边界修复\n- vm/bo 拆除顺序修复\n- VF bo sleep evict 修复\n- SVM get pages 重试限制修复\n- 并行 WQ 快照修复\n- 修复恢复与挂起中的 suspend 竞争\n- 对 GuC 报告的 hwconfig 表大小进行合理性检查\n- 对于 SKL/衍生型号上缺失的 DPLL0 override 位不发出 WARN\n- 在读取 huc 清单之前验证 CPD 条目偏移\n- 在读取 gsc 清单之前验证 CPD 条目偏移\n- 修复 compute class 的 reset_engine_count 越界访问\n- 在 MTL 上将 surface 对齐提升至 32k 以支持异步翻转\n- 修复 intel_framebuffer_init() 中的错误处理洋葱\n- 在启用 PSR/PR 时修复 VSC DSP\n- 避免 pmdemand 端口时钟读取中的越界访问\n- 修复使用 Intel AUX HDR 的 HDR 或 eDP 面板\n- 为 tegra 添加 fuse 时钟启用修复\n- 最终的 tegra GV11B 设备树启用\n\n完整补丁列表见原文。\n\nLinux 7.5 适应 Intel TDX 模块变得过大\nIntel 的开源 Mesa 图形驱动代码为 Nova Lake P / Xe35 启用 FP8\nIntel oneDNN 3.15 将 RISC-V 从实验性提升为生产级\nIntel 的 Slim Bootloader 26.12 发布，支持 Panther Lake 和 Wildcat Lake\nIntel Xe3 图形在 Linux 上通过一行代码性能提升最高达 +12.6%\nIntel 发布 Slim Bootloader 26.06，带来新平台支持和功能\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他：\n\nKDE Plasma 展示新的“Tokamak”视觉风格\nShotcut 27.1 Alpha 引入新的 Vulkan GPU 管线、新的可选 AI 功能\n微软工程师用 3 行代码将 Linux 的 SMP 初始化时间几乎减半\nLinux 7.5 合并驱动覆盖限制，Torvalds：“我只是一个嗑药的猴子”\nDistrobox 2.0 在改用 Go 重写后发布\nLinux 7.5 中删除 67 行代码有助于 AMD Zen 4 及更早型号的性能\n微软帮助优化多核系统的 Linux 启动过程\nLinux 7.5 电源代码引入液体检测\n\n同时享有无广告浏览、\n单页文章视图\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "2f0d404ce931869d46cc72cea6f7d0db": {
+    "id": "2f0d404ce931869d46cc72cea6f7d0db",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/review/intel-arc-battlemage-linux-2026",
+    "title_en": "Intel Arc B580 Battlemage Performance Up 55% On Linux Over Last Year",
+    "summary_en": "Motivated by the recent, impressive performance gains for Intel's Jay compiler by default in Mesa 26.3, I ran some comparison benchmarks to see how far Intel Arc B-Series Battlemage performance has evolved on Linux over the past year. In this year-end article is showing how the Intel Arc B580 Linux gaming and graphics performance has evolved since late 2025 with Ubuntu 25.10.",
+    "pub_date": "Thu, 31 Dec 2026 10:23:33 -0500",
+    "title_zh": "Intel Arc B580 Battlemage 在 Linux 上的性能较去年提升 55%",
+    "summary_zh": "本文通过对比 Ubuntu 25.10、26.04、26.10 及最新 Linux 7.5 Git 内核与 Mesa 26.3.2 下 Intel Arc B580 的基准测试，展示其 Linux 游戏与图形性能在过去一年间的显著提升，整体性能最高增长 55%。测试基于同一套 Core Ultra 7 270K Plus 平台，除《蝙蝠侠：阿卡姆骑士》因着色器错误出现异常外，最新驱动栈的游戏体验整体更佳。",
+    "fulltext_zh": "Intel Arc B580 Battlemage 在 Linux 上的性能较去年提升 55% - Phoronix\nIntel Arc B580 Battlemage 在 Linux 上的性能较去年提升 55%\n发布于 2026 年 12 月 31 日美国东部时间上午 10:23。\n\n受近期 Mesa 26.3 中 Intel 的 Jay 编译器默认启用所带来的令人印象深刻的性能提升所启发，我进行了一些对比基准测试，以观察 Intel Arc B 系列 Battlemage 在 Linux 上的性能在过去一年中发展到了何种程度。在这篇年终文章中，将展示自 2025 年末使用 Ubuntu 25.10 以来，Intel Arc B580 的 Linux 游戏和图形性能是如何演变的。\n\nUbuntu 25.10 是首个 Intel Arc B 系列支持能够良好开箱即用的发行版。在今天的文章中，我重新安装了 Ubuntu 25.10，以测试 Arc B580 在其默认配置下的性能，然后重新测试了 Ubuntu 26.04、Ubuntu 26.10，以及搭配最新 Linux 7.5 Git 内核的 Mesa 26.3。\n\n本文测试的 Intel Linux 图形驱动配置如下：\n- Ubuntu 25.10，搭配 Linux 6.17 和 Mesa 25.2。\n- Ubuntu 26.04 LTS，搭配 Linux 7.0 和 Mesa 26.2（现已为 HWE 回溯移植）。\n- Ubuntu 26.10，搭配 Linux 7.3 和 Mesa 26.2。\n- Ubuntu 26.10，升级至截至 12 月 30 日的 Linux 7.5 Git，并搭配 Mesa 26.3.2。\n\n所有测试均使用同一台 Intel Core Ultra 7 270K Plus 台式机，配备 Intel Arc B580 显卡。这是一次直接的对比，旨在观察 Intel Arc Battlemage 图形性能从 2025 年末到 2026 年末的演变。\n\n使用最新的图形驱动代码后，整体 Linux 游戏体验也更好。唯一观察到的例外是《蝙蝠侠：阿卡姆骑士》，在最新驱动栈上出现了着色器错误，而此前测试的所有版本均运行正常……推测是由于遗留的 Jay 问题所致。\n\nIntel 的 Jay 编译器为 Linux 上的 Intel 游戏/人工智能/图形带来显著性能提升\n在 Nouveau 与 NVIDIA R620 Linux GPU 驱动之间对 AI+Rust 创建的 NVDRIVER 进行基准测试\nAMD Strix Halo 上 ROCm 10 OpenCL 与 Mesa 26.3-dev Rusticl 的性能对比\n使用 Llama.cpp 的 Lemonade 本地 AI 服务器上 AMD ROCm 与 Vulkan 的性能对比\nAMD 通过 Linux 7.4 将 Radeon iGPU 的 AI/LLM 性能提升多达 18~23%\n在 Ubuntu Linux 上升级 Mesa 对 Intel Arc B390 的性能收益\n\n同时享受无广告浏览、\n单页文章视图\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "8e1d5a28992d9f54321a4514f0ac971b": {
+    "id": "8e1d5a28992d9f54321a4514f0ac971b",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Top-Linux-News-2026",
+    "title_en": "Security Vulnerabilities, Vibe Coding & Arch Linux Malware Topping 2026 Open-Source News",
+    "summary_en": "With 3,505 original news articles published so far this year on Phoronix, here is a look back at the most popular open-source and Linux news for the year. This year was dominated by AI-driven security vulnerabilities, debates over AI usage and vibe coding in the open-source world, Arch Linux malware, and other Linux kernel happenings...",
+    "pub_date": "Thu, 31 Dec 2026 09:35:38 -0500",
+    "title_zh": "安全漏洞、氛围编程与Arch Linux恶意软件领衔2026年开源新闻",
+    "summary_zh": "Phoronix回顾2026年最受关注的开源与Linux新闻，全年发布3505篇原创文章。热点包括AI驱动的安全漏洞、开源界对AI使用与氛围编程的争论、Arch Linux恶意软件事件以及Linux内核动态。最受关注的新闻涵盖BTR新型Spectre V2攻击、Meta发布OpenZL 0.3、Linux内核漏洞误发至公开邮件列表、Linus Torvalds用氛围编程开发AudioNoise、Oracle VirtualBox走向终结、Debian推理门户上线、Linux 7.0导致PostgreSQL性能减半以及Arch Linux恶意软件事件影响超1500个软件包等。",
+    "fulltext_zh": "安全漏洞、氛围编程与Arch Linux恶意软件领衔2026年开源新闻 - Phoronix\n\n安全漏洞、氛围编程与Arch Linux恶意软件领衔2026年开源新闻\n发布于2026年12月31日 美国东部时间上午09:35。\n\n今年Phoronix已发布3505篇原创新闻文章，以下是对本年度最受欢迎的开源与Linux新闻的回顾。今年的热点由AI驱动的安全漏洞、开源界关于AI使用与氛围编程的争论、Arch Linux恶意软件以及其他Linux内核动态所主导。\n\n继昨天回顾2026年浏览量最高的Linux硬件评测与基准测试之后，以下是在Phoronix全年超过3500篇原创新闻文章中浏览量最高的二十条新闻。这是有趣的一年，难以想象2027年Linux/开源在AI时代将如何演变。\n\n分支目标复用（BTR）：针对JIT编译器的新型Spectre V2攻击\n\n已经有一段时间没有新的Spectre漏洞出现了，但今天情况有所改变。针对BTR（分支目标复用，Branch Target Reuse）的禁令现已解除，这是一种影响即时（JIT）编译器的新型Spectre-V2攻击。\n\nMeta发布OpenZL 0.3，解压速度比Zstd快144%\n\n差不多一年前，Meta发布了OpenZL，这是一个格式感知的压缩框架，专注于同时实现高压缩比和高速压缩/解压。OpenZL持续进行更多优化，今天发布的OpenZL v0.3宣称相比同样由Meta工程师参与开发的Zstandard（Zstd）取得了巨大提升。\n\n多个Linux内核漏洞被意外发布到公开内核邮件列表\n\n似乎是一次意外，一夜之间多个新的Linux内核漏洞报告被发布到了公开的Linux内核邮件列表，而非私密的安全邮件列表。这些漏洞在主线上尚未修补，但至少在某些情况下已有补丁正在测试或已排入“-next”分支。CVSS评分高达9.0。\n\nLinus Torvalds最新的开源项目是AudioNoise——借助氛围编程完成\n\n除了Linus Torvalds近期关于AI工具文档的评论之外，事实上Linus Torvalds自己一直在使用氛围编程。假期期间，Linus Torvalds一直在开发一个名为AudioNoise的新开源项目，该项目是在AI氛围编程的帮助下启动的。\n\nOracle VirtualBox似乎走到了尽头\n\n看起来Oracle VirtualBox虚拟化软件已经走到了尽头……这是来自他们Sun Microsystems项目的又一个面临悲惨结局的开源软件项目。\n\nDebian推理门户上线，为Debian开发者提供免费AI/LLM推理服务\n\n随着Debian投票允许负责任地使用生成式AI，现在有一项由Scaleway资助的新计划，旨在让Debian贡献者更容易利用AI：Debian推理门户。\n\nAWS工程师报告Linux 7.0导致PostgreSQL性能减半，但修复可能并不容易\n\n一位亚马逊/AWS工程师周五发出警报，称当前Linux 7.0开发内核导致PostgreSQL数据库服务器的吞吐量约为之前内核版本的一半。导致PostgreSQL性能减半的罪魁祸首已知，但回退似乎不太可能发生，目前建议PostgreSQL可能需要做出适配。\n\nArch Linux认为恶意软件事件已受控：受影响软件包超过1500个\n\n当天开始时，Arch Linux的AUR用户贡献仓库有超过400个软件包被恶意软件感染。如今在当天结束时，他们认为所有受影响的提交都已处理完毕。但最终受影响的软件包超过了1500个。\n\nLinus Torvalds正借助Claude Code进行一项重大的Linux内核改进\n\nLinux创始人Linus Torvalds以使用AI辅助内核调试而闻名，在内核树之外他还有一个"
+  },
+  "5e5ce8f2a575c0c4dca64d083a2794f4": {
+    "id": "5e5ce8f2a575c0c4dca64d083a2794f4",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Debian-On-Fuchsia",
+    "title_en": "Experimental Project Gets Debian User-Space Running On Google's Fuchsia",
+    "summary_en": "In addition to Debian GNU/Linux, over the years we have seen interesting Debian adaptations like Debian GNU/kFreeBSD for the FreeBSD kernel with the Debian user-space and Debian GNU/Hurd. Another new, experimental effort for swapping out the Linux kernel while keeping the Debian user-space is Debian-On-Fuchsia...",
+    "pub_date": "Thu, 31 Dec 2026 09:27:51 -0500",
+    "title_zh": "实验性项目让Debian用户空间在谷歌Fuchsia上运行",
+    "summary_zh": "一个名为Debian-On-Fuchsia的开源实验项目，旨在让未经修改的Debian用户空间栈运行在谷歌Fuchsia系统上。该项目利用Fuchsia的Linux运行器，已实现X.Org服务器、窗口管理器、Firefox、Chromium及APT包管理等功能，可运行标准Debian软件包。该项目与谷歌和Debian官方均无关联。",
+    "fulltext_zh": "实验性项目让Debian用户空间在谷歌Fuchsia上运行\n2026年12月31日 美国东部时间上午09:27\n\n除了Debian GNU/Linux之外，多年来我们还看到了一些有趣的Debian适配版本，比如面向FreeBSD内核搭配Debian用户空间的版本，以及其它项目。另一个旨在替换Linux内核同时保留Debian用户空间的新实验性尝试是Debian-On-Fuchsia。\n\nDebian-On-Fuchsia是一个开源项目，与谷歌和Debian官方均无关联，其目标是让未经修改的Debian用户空间栈运行在谷歌的Fuchsia上。它完整配备了X.Org服务器和窗口管理器，并能够运行标准的Debian软件包。\n\n该项目依赖Fuchsia的Linux运行器，使未经修改的Linux程序能够在Fuchsia系统上运行。在此基础上，Firefox和Chromium均可正常工作，APT也能用于安装新软件包等。\n\n对在Fuchsia基础之上运行Debian软件包感兴趣的人，可以通过GitHub上的Debian-On-Fuchsia项目进行尝试。"
+  },
+  "3c846bc7ea4de1996242b0a52698c21c": {
+    "id": "3c846bc7ea4de1996242b0a52698c21c",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Linux-Sun-3-LLM-Resurrection",
+    "title_en": "Claude AI Brought Linux On Late 1980s Sun Microsystems Workstations Back To Life",
+    "summary_en": "While the Linux kernel has been dropping a lot of old hardware support this year due to falling into disrepair without active maintenance and being functionally obsolete while just leading to LLM noise, one area of Linux vintage hardware support that remains active is around the Motorola 68000 \"m68k\" hardware support. Thanks to AI/LLMs, the Sun-3 UNIX workstations from the late 1980s have now been brought back to somewhat working order at least on Linux...",
+    "pub_date": "Thu, 31 Dec 2026 06:59:23 -0500",
+    "title_zh": "Claude AI 让 1980 年代末的 Sun Microsystems 工作站上的 Linux 重获新生",
+    "summary_zh": "借助 Claude AI 的协助，开发者 Daniel Palmer 修复了 Linux 内核对 1980 年代末 Sun-3 工作站的 m68k 支持，使其至少能在 QEMU 中启动并输出串口信息。这一工作属于为 Linux 测试完善更多 m68k 目标模拟的更广泛努力的一部分。",
+    "fulltext_zh": "Claude AI 让 1980 年代末的 Sun Microsystems 工作站上的 Linux 重获新生\n\n虽然 Linux 内核今年因缺乏活跃维护、功能过时且只会带来 LLM 噪音而放弃了许多旧硬件支持，但 Linux 复古硬件支持中仍保持活跃的一个领域是 Motorola 68000“m68k”硬件支持。得益于 AI/LLM，1980 年代末的 Sun-3 UNIX 工作站如今已在 Linux 上恢复到至少部分可用的状态。\n\nDaniel Palmer 在 LLM（Claude）的协助下复活了 Linux 上的 Sun-3 支持。两个补丁修复了一些代码腐化问题，并让 Sun-3 支持重新工作，至少能在 QEMU 中模拟运行。Sun-3 系统使用 Motorola 68020 处理器，于 1985 年首次亮相。\n\nSun-3 支持至少应能工作到通过串口输出的阶段。额外的补丁让真正的串口驱动工作，并启动到基于 nolibc 的用户空间。这一由 AI/LLM 驱动的努力，是为 Linux 测试更好地模拟更多 m68k 目标的更广泛工作的一部分。Daniel Palmer 解释道：\n\n“我正在重做我的 m68k 树中的一些内容，并添加了 SMP 等。我想要一些东西来测试我没有让所有其他机器出现回归，所以我把 qemu 和内核源码给了 claude，并告诉它‘模拟所有受支持的 m68k 机器，先尝试启动它们的原生操作系统，如果有移植版就试 netbsd，然后再试 linux。’\n\n据我记忆，这花了几周时间（显然模拟 030 Mac 很难……），但它基本做到了。一些原生操作系统以奇怪的方式使用 MMU，它放弃了在 QEMU 中模拟其中一些。它现在相当确定能在任何带有 m68k CPU 的机器上启动 Linux。它甚至创建了 Palm Pilot 模拟器，并测试了 68000 Palm Pilot 支持。\n\n在做 QEMU 工作的同时，它还修复了一些机器，使它们重新工作。几周前我发送了一个针对 Apollo 的补丁。\n\n这个系列修复了 sun3，达到你应该能让某些东西通过串口打印出来的程度。”\n\n感兴趣的人可以在 Linux 内核邮件列表上找到这项 m68k 工作。\n\nLinux 7.5 为 ASUS NVMe 硬盘盒上的 RGB LED 引入新驱动\nLinux 7.5 改进对 15 年前 ASUS Transformer 平板的支持\n旧输入键盘和 2000 年代中期的 Skype/VoIP 耳机驱动在 Linux 7.5 中被淘汰\nLinux 7.5 的 USB4STREAM 改进，LLM 机器人深入探究“Gadget Driver Mess”\nLoongArch 在 Linux 7.5 中迎来新的 BPF JIT 功能及其他改进\nLinux 7.5 为 Logitech 和 HP HyperX 耳机引入新驱动\n\nMichael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他\n\nKDE Plasma 展示新的“Tokamak”视觉风格\nShotcut 27.1 Alpha 引入新的 Vulkan GPU 管线、新的可选 AI 功能\n微软工程师用 3 行代码几乎将 Linux 的 SMP 初始化时间减半\nLinux 7.5 合并驱动覆盖限制，Torvalds：“我只是一个嗑药猴子”\nDistrobox 2.0 在用 Go 重写后发布\nLinux 7.5 中删除 67 行代码有助于改善 AMD Zen 4 及更早产品的性能\n微软帮助优化多核系统的 Linux 启动过程\nLinux 7.5 电源代码引入液体检测\n\n同时享受无广告浏览、\n单页文章视图\n法律免责声明、隐私政策、Cookie\n版权所有 © 2004 - 2026\n所有使用的商标均为其各自所有者的财产。保留所有权利。"
+  },
+  "8ef42ac230f7cb4e79dadb2f7c1fe7d7": {
+    "id": "8ef42ac230f7cb4e79dadb2f7c1fe7d7",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/what-35-controls-reveal-about-open-source-username-search/",
+    "title_en": "What 35 Controls Reveal About Open-source Username Search",
+    "summary_en": "Explore what 35 controls reveal about open-source username search tools, their reliability, and the accuracy of online identity searches.\nThe post What 35 Controls Reveal About Open-source Username Search appeared first on Linux Today.",
+    "pub_date": "Thu, 31 Dec 2026 00:28:38 +0000",
+    "title_zh": "35个对照项揭示了开源用户名搜索的哪些真相",
+    "summary_zh": "本文探讨了35个对照项所揭示的开源用户名搜索工具的特性、可靠性以及在线身份搜索的准确性。文章首发于Linux Today。",
+    "fulltext_zh": "探索35个对照项揭示了开源用户名搜索工具的哪些特性、其可靠性，以及在线身份搜索的准确性。\n\n这篇文章《35个对照项揭示了开源用户名搜索的哪些真相》首发于Linux Today。"
+  },
+  "eb62da087236d122a8eb3db843c99646": {
+    "id": "eb62da087236d122a8eb3db843c99646",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/rustifarians-or-crustacean-rust-grows-ever-more-important-in-linux/",
+    "title_en": "Rustifarians or cRustacean? Rust Grows Ever More Important in Linux",
+    "summary_en": "Explore Rust’s growing role in Linux development, from kernel integration and memory safety to the evolution of open-source software.\nThe post Rustifarians or cRustacean? Rust Grows Ever More Important in Linux appeared first on Linux Today.",
+    "pub_date": "Thu, 31 Dec 2026 00:23:56 +0000",
+    "title_zh": "Rust 信徒还是 cRustacean？Rust 在 Linux 中愈发重要",
+    "summary_zh": "本文探讨 Rust 在 Linux 开发中日益增长的作用，涵盖内核集成、内存安全以及开源软件的演进。",
+    "fulltext_zh": "探索 Rust 在 Linux 开发中日益增长的作用，从内核集成和内存安全到开源软件的演进。\n\n文章《Rust 信徒还是 cRustacean？Rust 在 Linux 中愈发重要》首发于 Linux Today。"
+  },
+  "2f71da2babb95a8c6b2dc584799cba77": {
+    "id": "2f71da2babb95a8c6b2dc584799cba77",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/noctalia-5-8-debuts-alongside-new-compositor-and-file-manager-releases/",
+    "title_en": "Noctalia 5.8 Debuts Alongside New Compositor and File Manager Releases",
+    "summary_en": "Noctalia 5.8 introduces desktop shell improvements alongside new compositor and file manager releases, expanding its Wayland ecosystem.\nThe post Noctalia 5.8 Debuts Alongside New Compositor and File Manager Releases appeared first on Linux Today.",
+    "pub_date": "Thu, 31 Dec 2026 00:19:24 +0000",
+    "title_zh": "Noctalia 5.8 发布，同时推出新的合成器与文件管理器版本",
+    "summary_zh": "Noctalia 5.8 带来了桌面外壳的多项改进，并伴随新的合成器和文件管理器版本一同发布，进一步扩展了其 Wayland 生态系统。",
+    "fulltext_zh": "Noctalia 5.8 引入了桌面外壳的改进，同时推出了新的合成器和文件管理器版本，扩展了其 Wayland 生态系统。\n\n该文章《Noctalia 5.8 发布，同时推出新的合成器与文件管理器版本》最初发布于 Linux Today。"
+  },
+  "fe091de13140efb05a609f281a1daca0": {
+    "id": "fe091de13140efb05a609f281a1daca0",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/galery-os-2-0-stable-brings-a-customized-gnome-desktop-to-debian-13/",
+    "title_en": "Galery OS 2.0 Stable Brings a Customized GNOME Desktop to Debian 13",
+    "summary_en": "Galery OS 2.0 Stable introduces a customized GNOME desktop experience built on Debian 13.\nThe post Galery OS 2.0 Stable Brings a Customized GNOME Desktop to Debian 13 appeared first on Linux Today.",
+    "pub_date": "Thu, 31 Dec 2026 00:13:41 +0000",
+    "title_zh": "Galery OS 2.0 稳定版为 Debian 13 带来定制 GNOME 桌面",
+    "summary_zh": "Galery OS 2.0 稳定版正式发布，基于 Debian 13 构建，提供经过定制的 GNOME 桌面体验。",
+    "fulltext_zh": "Galery OS 2.0 稳定版引入了基于 Debian 13 构建的定制 GNOME 桌面体验。\n\n文章《Galery OS 2.0 稳定版为 Debian 13 带来定制 GNOME 桌面》首发于 Linux Today。"
+  },
+  "e2d9008e3d2c0bfab7565a58adf26b39": {
+    "id": "e2d9008e3d2c0bfab7565a58adf26b39",
+    "source": "Linux Today",
+    "url": "https://www.linuxtoday.com/blog/raspberry-pi-imager-2-1-drops-root-requirements-adds-wpa3-support/",
+    "title_en": "Raspberry Pi Imager 2.1 Drops Root Requirements, Adds WPA3 Support",
+    "summary_en": "Raspberry Pi Imager 2.1 removes root requirements and introduces WPA3 support, improving usability and wireless network security.\nThe post Raspberry Pi Imager 2.1 Drops Root Requirements, Adds WPA3 Support appeared first on Linux Today.",
+    "pub_date": "Thu, 31 Dec 2026 00:11:58 +0000",
+    "title_zh": "Raspberry Pi Imager 2.1 取消 root 权限要求，新增 WPA3 支持",
+    "summary_zh": "Raspberry Pi Imager 2.1 取消了 root 权限要求，并新增 WPA3 支持，从而提升了易用性和无线网络安全性。",
+    "fulltext_zh": "Raspberry Pi Imager 2.1 取消了 root 权限要求，并引入 WPA3 支持，从而提升了易用性和无线网络安全性。\n\n这篇文章《Raspberry Pi Imager 2.1 取消 root 权限要求，新增 WPA3 支持》最初发布于 Linux Today。"
+  },
+  "ae487e5dec45d6e7879408a60fb02af7": {
+    "id": "ae487e5dec45d6e7879408a60fb02af7",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/neptune-9-2-distro-is-now-available-for-download-based-on-debian-13-8",
+    "title_en": "Neptune 9.2 Distro Is Now Available for Download Based on Debian 13.8",
+    "summary_en": "Neptune 9.2 distribution is now available for download based on Debian 13 “Trixie” and featuring the long-term supported Linux 6.12.123 LTS kernel.\nThe post Neptune 9.2 Distro Is Now Available for Download Based on Debian 13.8 appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Thu, 31 Dec 2026 22:59:07 +0000",
+    "title_zh": "Neptune 9.2 发行版现已开放下载，基于 Debian 13.8",
+    "summary_zh": "Neptune 9.2 发行版现已开放下载，该版本基于 Debian 13“Trixie”，并搭载长期支持的 Linux 6.12.123 LTS 内核。",
+    "fulltext_zh": "Neptune 9.2 发行版现已开放下载，该版本基于 Debian 13“Trixie”，并搭载长期支持的 Linux 6.12.123 LTS 内核。"
+  },
+  "bb7f0a6c31c29b77355bacfb1be2e45a": {
+    "id": "bb7f0a6c31c29b77355bacfb1be2e45a",
+    "source": "9to5Linux",
+    "url": "https://9to5linux.com/enlightenment-0-28-1-released-with-networking-audio-and-bluetooth-fixes",
+    "title_en": "Enlightenment 0.28.1 Released with Networking, Audio, and Bluetooth Fixes",
+    "summary_en": "Enlightenment 0.28.1 desktop environment is now available for download with various fixes and improvements to networking, audio, Bluetooth, display configuration, power management, and desktop stability.\nThe post Enlightenment 0.28.1 Released with Networking, Audio, and Bluetooth Fixes appeared first on 9to5Linux - do not reproduce this article without permission. This RSS feed is intended for readers, not scrapers.",
+    "pub_date": "Thu, 31 Dec 2026 13:46:27 +0000",
+    "title_zh": "Enlightenment 0.28.1 发布，修复网络、音频和蓝牙问题",
+    "summary_zh": "Enlightenment 0.28.1 桌面环境现已开放下载，此次更新包含多项修复与改进，涉及网络、音频、蓝牙、显示配置、电源管理以及桌面稳定性等方面。",
+    "fulltext_zh": "Enlightenment 0.28.1 桌面环境现已可供下载，此次更新包含多项修复与改进，涉及网络、音频、蓝牙、显示配置、电源管理以及桌面稳定性等方面。"
   }
 }

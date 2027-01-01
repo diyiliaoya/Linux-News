@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude AI 让 1980 年代末的 Sun Microsystems 工作站上的 Linux 重获新生 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #a78bfa1a; color: #a78bfa;
+    border: 1px solid #a78bfa30;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2027年01月01日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">其他</span>
+    <span class="source">Phoronix</span>
+  </div>
+
+  <h1>Claude AI 让 1980 年代末的 Sun Microsystems 工作站上的 Linux 重获新生</h1>
+
+  <div class="article-summary">借助 Claude AI 的协助，开发者 Daniel Palmer 修复了 Linux 内核对 1980 年代末 Sun-3 工作站的 m68k 支持，使其至少能在 QEMU 中启动并输出串口信息。这一工作属于为 Linux 测试完善更多 m68k 目标模拟的更广泛努力的一部分。</div>
+
+  <div class="article-body"><p>Claude AI 让 1980 年代末的 Sun Microsystems 工作站上的 Linux 重获新生</p><p>虽然 Linux 内核今年因缺乏活跃维护、功能过时且只会带来 LLM 噪音而放弃了许多旧硬件支持，但 Linux 复古硬件支持中仍保持活跃的一个领域是 Motorola 68000“m68k”硬件支持。得益于 AI/LLM，1980 年代末的 Sun-3 UNIX 工作站如今已在 Linux 上恢复到至少部分可用的状态。</p><p>Daniel Palmer 在 LLM（Claude）的协助下复活了 Linux 上的 Sun-3 支持。两个补丁修复了一些代码腐化问题，并让 Sun-3 支持重新工作，至少能在 QEMU 中模拟运行。Sun-3 系统使用 Motorola 68020 处理器，于 1985 年首次亮相。</p><p>Sun-3 支持至少应能工作到通过串口输出的阶段。额外的补丁让真正的串口驱动工作，并启动到基于 nolibc 的用户空间。这一由 AI/LLM 驱动的努力，是为 Linux 测试更好地模拟更多 m68k 目标的更广泛工作的一部分。Daniel Palmer 解释道：</p><p>“我正在重做我的 m68k 树中的一些内容，并添加了 SMP 等。我想要一些东西来测试我没有让所有其他机器出现回归，所以我把 qemu 和内核源码给了 claude，并告诉它‘模拟所有受支持的 m68k 机器，先尝试启动它们的原生操作系统，如果有移植版就试 netbsd，然后再试 linux。’</p><p>据我记忆，这花了几周时间（显然模拟 030 Mac 很难……），但它基本做到了。一些原生操作系统以奇怪的方式使用 MMU，它放弃了在 QEMU 中模拟其中一些。它现在相当确定能在任何带有 m68k CPU 的机器上启动 Linux。它甚至创建了 Palm Pilot 模拟器，并测试了 68000 Palm Pilot 支持。</p><p>在做 QEMU 工作的同时，它还修复了一些机器，使它们重新工作。几周前我发送了一个针对 Apollo 的补丁。</p><p>这个系列修复了 sun3，达到你应该能让某些东西通过串口打印出来的程度。”</p><p>感兴趣的人可以在 Linux 内核邮件列表上找到这项 m68k 工作。</p><p>Linux 7.5 为 ASUS NVMe 硬盘盒上的 RGB LED 引入新驱动</p><p>Linux 7.5 改进对 15 年前 ASUS Transformer 平板的支持</p><p>旧输入键盘和 2000 年代中期的 Skype/VoIP 耳机驱动在 Linux 7.5 中被淘汰</p><p>Linux 7.5 的 USB4STREAM 改进，LLM 机器人深入探究“Gadget Driver Mess”</p><p>LoongArch 在 Linux 7.5 中迎来新的 BPF JIT 功能及其他改进</p><p>Linux 7.5 为 Logitech 和 HP HyperX 耳机引入新驱动</p><p>Michael Larabel 是 Phoronix.com 的主要作者，于 2004 年创立该网站，专注于丰富 Linux 硬件体验。Michael 已撰写超过 20,000 篇文章，涵盖 Linux 硬件支持状况、Linux 性能、图形驱动及其他主题。Michael 还是 Phoronix Test Suite、Phoromatic 和 OpenBenchmarking.org 自动化基准测试软件的首席开发者。可通过以下方式关注他</p><p>KDE Plasma 展示新的“Tokamak”视觉风格</p><p>Shotcut 27.1 Alpha 引入新的 Vulkan GPU 管线、新的可选 AI 功能</p><p>微软工程师用 3 行代码几乎将 Linux 的 SMP 初始化时间减半</p><p>Linux 7.5 合并驱动覆盖限制，Torvalds：“我只是一个嗑药猴子”</p><p>Distrobox 2.0 在用 Go 重写后发布</p><p>Linux 7.5 中删除 67 行代码有助于改善 AMD Zen 4 及更早产品的性能</p><p>微软帮助优化多核系统的 Linux 启动过程</p><p>Linux 7.5 电源代码引入液体检测</p><p>同时享受无广告浏览、</p><p>单页文章视图</p><p>法律免责声明、隐私政策、Cookie</p><p>版权所有 © 2004 - 2026</p><p>所有使用的商标均为其各自所有者的财产。保留所有权利。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://www.phoronix.com/news/Linux-Sun-3-LLM-Resurrection" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
