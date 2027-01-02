@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027年值得关注的15个新兴Linux发行版 — Linux 中文速报</title>
+<style>
+
+  :root {{
+    --bg:        #0a0c14;
+    --surface:   #141822;
+    --border:    #1e2233;
+    --text:      #e8edf4;
+    --muted:     #8590a8;
+    --accent:    #4dc4f0;
+    --accent-dim:#2e6a88;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }}
+  a {{ color: var(--accent); text-decoration: none; transition: color .2s; }}
+  a:hover {{ text-decoration: underline; }}
+
+  /* Header */
+  header {{
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    background: linear-gradient(180deg, #0d1120 0%, var(--bg) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }}
+  .header-inner {{
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }}
+  .logo {{
+    font-family: var(--font-mono); font-size: 21px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.5px; text-decoration: none;
+    transition: text-shadow .2s;
+  }}
+  .logo:hover {{ text-decoration: none; text-shadow: 0 0 20px rgba(77,196,240,.25); }}
+  .logo span {{ color: var(--muted); font-weight: 400; }}
+  .tagline {{ color: var(--muted); font-size: 13px; flex: 1; }}
+  .update-time {{
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 6px;
+  }}
+
+  /* Footer */
+  footer {{
+    border-top: 1px solid var(--border); padding: 32px 24px;
+    text-align: center; font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }}
+  footer a {{ color: var(--muted); }}
+  footer a:hover {{ color: var(--accent); }}
+
+  @media (max-width: 600px) {{
+    .header-inner {{ flex-direction: column; gap: 8px; }}
+  }}
+
+
+  /* Article page */
+  .article-wrap {
+    max-width: 780px; margin: 0 auto; padding: 48px 24px 100px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--accent); text-decoration: none; }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; margin-bottom: 20px;
+  }
+  .tag {
+    padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    letter-spacing: .04em;
+    background: #3b82f61a; color: #3b82f6;
+    border: 1px solid #3b82f630;
+  }
+  .source { color: var(--muted); font-family: var(--font-mono); }
+
+  h1 {
+    font-size: 28px; font-weight: 800; line-height: 1.4;
+    color: var(--text); margin-bottom: 28px;
+    letter-spacing: -.01em;
+  }
+
+  .article-summary {
+    background: var(--surface); border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 18px 22px;
+    font-size: 14px; color: #c4cee0; line-height: 1.8;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+
+  .article-body {
+    font-size: 16px; line-height: 2; color: var(--text);
+    letter-spacing: .01em;
+  }
+  .article-body p {
+    margin-bottom: 22px;
+  }
+  .article-body p:first-child::first-letter {
+    font-size: 3em; font-weight: 700; float: left;
+    line-height: .8; margin-right: 10px; margin-top: 6px;
+    color: var(--accent);
+  }
+
+  .article-footer {
+    margin-top: 48px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-original {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #0a0c14;
+    font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-family: var(--font-mono);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-original:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(77,196,240,.25); text-decoration: none; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="../index.html">$ linux<span>-news</span></a>
+    <div class="tagline">每日聚合国外 Linux 资讯，自动翻译成中文</div>
+    <div class="update-time">更新于 2027年01月02日</div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <a class="back-link" href="../index.html">← 返回首页</a>
+
+  <div class="article-meta">
+    <span class="tag">发行版</span>
+    <span class="source">It's FOSS News</span>
+  </div>
+
+  <h1>2027年值得关注的15个新兴Linux发行版</h1>
+
+  <div class="article-summary">本文介绍了2027年值得关注的15个新兴Linux发行版及相关项目，涵盖从基于Niri合成器的Pond、声明式配置的namiOS，到macOS风格桌面PulsarOS Bitten Fruit，以及采用原子事务包管理器的独立滚动发行版等，展现了Linux桌面与系统管理的新方向。</div>
+
+  <div class="article-body"><p>2027年值得关注的15个新兴Linux发行版</p><p>从雄心勃勃的新来者到探索新方向的实验性桌面，这些Linux发行版在2027年值得你关注。</p><p>Linux世界总有有趣的事情发生。熟悉的发行版不断演进的同时，新项目也层出不穷，它们对Linux操作系统应该是什么样子有着自己的想法。</p><p>有些项目在构建自己的桌面环境和包管理器；另一些则在试验不可变系统，或将Linux带到传统上难以支持的硬件上。还有一些发行版项目以超越简单地在桌面添加聊天机器人的方式使用AI。</p><p>它们并非都已准备好日常使用，但这正是它们有趣的部分原因。以下是进入2027年时值得关注的Linux发行版及相关项目。</p><p>如果你喜欢Arch Linux的理念但不愿花数小时组装桌面环境，Pond是一个有趣的替代选择。</p><p>这个由Butterfly Interaction开发的滚动发行版使用Niri Wayland合成器，其桌面围绕彩色侧边栏、紧凑停靠栏、用于管理工作区的小地图以及以键盘为中心的启动器构建。</p><p>它的包管理器还会为各个应用程序在Pacman、Nix和Flatpak之间选择默认来源。</p><p>Pond仍被标记为alpha版本，但它已经拥有简化的安装程序、硬件检测、自动驱动设置，以及围绕Pacman事务的可启动快照。甚至还有一个Windows安装程序，旨在让双启动不再那么痛苦。</p><p>其独特的桌面设计以及让基于Niri的环境更易上手的努力，使Pond在2027年走向成熟的过程中值得关注。</p><p>namiOS的有趣之处在于它让你通过纯配置文件定义系统的程度。</p><p>这个不可变发行版将系统、用户和项目设置分离到三个声明式文件中。它还附带一个围绕niri合成器和GNOME应用构建的自定义桌面，包含平铺和滚动窗口布局、原子回滚以及每小时备份等功能。</p><p>该项目仍处于alpha阶段，namiOS的访问通过其测试者注册分发。不过，其独立的nami包管理器已公开提供给现有Linux安装使用。</p><p>它新增了分享面板和基于OCR的文本提取功能，包括从图像中选择和复制文本的能力。其对声明式配置以及兼顾人类和AI代理的工作流程的关注，使其成为一个值得关注的有趣项目。</p><p>3. PulsarOS Bitten Fruit</p><p>PulsarOS Bitten Fruit将受macOS启发的Linux桌面理念超越了熟悉的停靠栏和顶部面板。</p><p>它旨在通过自己的应用程序、全局菜单、Mission Control风格窗口管理、会话恢复以及名为Isle的交互式顶栏功能来重现整体工作流程。</p><p>它还包含用于构建原生应用的工具包，以及桌面小部件、重新设计的控制中心和通知中心。</p><p>此外还有内置应用商店、对多种包格式的支持。</p><p>Bitten Fruit仍处于alpha阶段，提供Arch和Debian版本。这是一次雄心勃勃的尝试，旨在构建完整的桌面体验，而不仅仅是又一个macOS主题的Linux配置。</p><p>这是一个从零开始构建的独立滚动发行版，拥有自己的包管理器、构建系统和系统工具。它曾被称为Serpent OS，但此后采用了新的名称和品牌。</p><p>其包管理器使用内容寻址存储，通过原子事务构建新的系统状态，允许在不使系统处于部分升级状态的情况下应用更新。</p><p>该项目还在扩展其桌面选择，Budgie加入了GNOME、KDE Plasma和COSMIC的行列，此外还有大约十几个Wayland合成器。</p></div>
+
+  <div class="article-footer">
+    <a class="btn-original" href="https://itsfoss.com/news/rising-distros-watch-2027/" target="_blank" rel="noopener">
+      阅读原文 →
+    </a>
+    <span class="note">由 DeepSeek AI 翻译，内容仅供参考</span>
+  </div>
+</div>
+
+<footer>
+  <p>数据来自 OMG! Ubuntu · It's FOSS · DistroWatch · Phoronix · Linux Today · 9to5Linux ·
+     由 DeepSeek AI 翻译</p>
+</footer>
+
+</body>
+</html>
